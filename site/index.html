@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viro Closet store prototype</title>
+<meta name="claude:search" content="A clickable prototype of the Viro Closet online shop for socks, ties, belts, undershirts and vests in Kenya. White and black storefront with a script logo, a sliding hero, trending product carousels, category stories, newsletter sign-up, blog cards and client reviews. Shoppers add items to a side cart and check out with M-Pesa or card. Like a WooCommerce fashion store home page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Karla:wght@400;600;700&family=Rosarivo&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#242424;--txt:#767676;--line:#e8e8e8;--soft:#f7f7f7;--pink:#c01157;--yel:#fbbc34;--black:#000}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.65 Karla,Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rosarivo,Georgia,serif;font-weight:400;color:var(--ink);line-height:1.2;margin:0}
+a{color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(3vw,16px)}
+.sec{padding-block:clamp(36px,5vw,70px)}
+.scr{font-family:'Dancing Script',cursive;color:#000;font-size:19px;display:block}
+.head{text-align:center;max-width:720px;margin:0 auto 28px}
+.head h2{font-size:clamp(30px,4vw,45px);margin:2px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;background:#000;color:#fff;border:1px solid #000;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:0}
+.btn.out{background:transparent;color:#000}
+.btn.light{background:#fff;color:#000;border-color:#fff}
+.btn.big{width:100%;min-height:50px}
+.note{background:#000;color:#fff;font-size:13px;text-align:center;padding:5px 16px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.hbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px;min-height:86px}
+.hsearch{display:flex;align-items:center;background:#f2f3f5;border:1px solid #e4e6e9;border-radius:10px;padding:6px 6px 6px 20px;width:100%;max-width:1080px;margin:0}
+.hsearch input{flex:1;min-width:0;border:0!important;background:none!important;font-size:16px;min-height:44px;padding:0!important;outline:none;box-shadow:none!important;color:#222}
+.hsearch input::placeholder{color:#888}
+.hsearch select{flex:none;width:auto!important;border:0!important;background:#e8e9ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center!important;border-radius:8px;min-height:46px;padding:0 40px 0 18px!important;margin:0 14px 0 10px;font-size:16px;color:#111;-webkit-appearance:none;appearance:none;cursor:pointer}
+.hsearch button{flex:none;width:58px;height:58px;margin:-4px -4px -4px 0;background:#000;color:#fff;border:0;border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.hsearch button:hover{background:#222}.hsearch button svg{width:24px;height:24px}
+.hsearch:focus-within{border-color:#000}
+.hnav{border-top:1px solid var(--line)}
+.navrow{display:flex;align-items:center;gap:22px;min-height:52px}
+.navmenu{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:0;min-height:52px;padding:0 22px;font:700 13px Karla,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-left:0}
+.navmenu:hover{background:#222}
+.hnav .menu{min-height:52px;align-items:center;justify-content:flex-start;gap:2px}
+.hnav .menu2{margin-left:auto}
+.hnav .menu>li>a{position:relative;height:52px}
+.hnav .menu>li>a::after{content:"";position:absolute;left:12px;right:12px;bottom:10px;height:2px;background:#000;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.hnav .menu>li>a:hover::after,.hnav .menu>li:focus-within>a::after{transform:scaleX(1)}
+.menu2 a{color:#666!important;font-weight:600!important}
+.car{font-style:normal;font-size:10px;margin-left:5px;display:inline-block;transition:transform .2s}.menu>li:hover .car{transform:rotate(180deg)}
+.menu>li.dd{position:relative}
+.sub.mini{left:0;transform:none;width:250px;grid-template-columns:1fr;gap:0;padding:12px 0}
+.sub.mini a{padding:0 22px!important;min-height:40px!important;display:flex!important;font-size:15px!important;text-transform:none!important;font-weight:400!important;color:#333!important;letter-spacing:0!important}
+.sub.mini a:hover{background:var(--soft);color:#000!important}
+.sub.mini li:first-child a{font-weight:700!important;color:#000!important}
+.subcta .pill,.mnav .pill{background:#000;color:#fff;font-size:10px;letter-spacing:.04em;padding:3px 7px;border-radius:20px;margin-left:8px;font-weight:700}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mnav .mhead .logo{order:0!important;height:56px;width:auto;border:0;min-height:0;display:inline-block}
+.mlab{margin:18px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#999;font-weight:700}
+.mnav .msub{background:#000;color:#fff!important;padding:0 14px;margin-top:10px;border:0!important;justify-content:space-between}.mnav .msub .pill{background:#fff;color:#000}
+.mfoot{margin-top:22px;font-size:13px;color:#777;line-height:1.6}
+/* Subscribe pop-up */
+.spop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:560px}
+.spop .sph{position:relative;background:#111;overflow:hidden}.spop .sph img{width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.85;display:block}
+.spop .sph .ov{position:absolute;inset:auto 0 0 0;padding:28px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0))}
+.spop .sph .ov .scr{color:#fff;font-size:26px}.spop .sph .ov h2{color:#fff;font-size:38px;margin:0;line-height:1.1}
+.spop .spb{padding:30px 30px 26px}
+.perks{list-style:none;padding:0;margin:14px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:#444}.perks li b{color:#000;display:block}
+.perks .ic{flex:none;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:15px}
+.spk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spk button{text-align:left;background:#fff;border:1px solid var(--line);padding:12px 14px;cursor:pointer;font:inherit;transition:border-color .15s,transform .15s}
+.spk button:hover{border-color:#000;transform:translateY(-2px)}
+.spk b{display:block;color:#000;font-size:15px}.spk small{display:block;color:#777;font-size:12px;line-height:1.4;margin:2px 0 6px}.spk .pr{font-weight:700;color:#000}.spk s{color:#999;font-size:12px;margin-left:6px}
+.spop .acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:760px){.spop{grid-template-columns:1fr;min-height:0}.spop .sph{height:200px}.perks,.spk{grid-template-columns:1fr}}
+.show-m{display:none!important}
+@media(max-width:620px){.hbar{gap:6px}.hbar .icons{gap:8px}.ib{width:38px}.icons .bdg{min-width:18px;height:18px;font-size:10px;top:0;right:-4px;border-width:1.5px}.hsearch select{display:none}.hsearch button{width:40px;height:40px}.hsearch input{font-size:14px}.hbar .logo{height:52px}}
+.logo{display:inline-block;background:none;width:auto;height:64px;text-decoration:none;line-height:0}.logo img{height:100%;width:auto;display:block}
+
+.menu{display:flex;justify-content:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li{position:static}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#333;text-decoration:none}
+.menu a:hover{color:#000}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(1100px,94vw);background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.12);list-style:none;margin:0;padding:22px 26px;display:none;z-index:5;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px 20px}
+.sub>li>a{font-weight:700!important;text-transform:uppercase!important;font-size:13px!important;color:#000!important;letter-spacing:.04em!important;padding:0!important;min-height:32px!important}
+.sub ul{list-style:none;margin:0;padding:0}
+.sub ul a{padding:0!important;min-height:30px!important}
+.menu>li:hover .sub,.menu>li:focus-within .sub{display:grid}
+.menu>li.shut .sub{display:none!important}
+.sub a{text-transform:none;font-weight:400;letter-spacing:0;font-size:15px;width:100%;min-height:38px;padding:0 20px;color:var(--txt)}
+.icons{display:flex;align-items:center;gap:14px}
+.ib{background:none;border:0;width:44px;height:44px;display:grid;place-items:center;position:relative;color:#333}
+.ib svg{width:27px;height:27px}
+.bdg{position:absolute;top:-2px;right:-6px;border:2px solid #fff;background:#000;color:#fff;font-size:11px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 4px;box-sizing:border-box}
+.ctot{font-size:13px;font-weight:700;color:#333;white-space:nowrap}
+.mtoggle{display:none;align-items:center;gap:8px;background:none;border:0;min-height:44px;font-size:13px;font-weight:700;text-transform:uppercase;color:#333}
+@media(max-width:900px){.hnav{display:none}.hsearch{order:2;flex:1 1 0;width:auto;min-width:0;padding:3px 3px 3px 12px}.hsearch input{min-height:40px;font-size:15px}.hsearch select{min-height:40px;font-size:14px;padding:0 30px 0 12px!important;margin:0 8px;background-position:right 10px center!important}.hsearch button{width:46px;height:46px;margin:-2px -2px -2px 0}.ib svg{width:22px;height:22px}.hbar{display:flex;gap:8px;min-height:72px}.logo{order:1;flex:none}.icons{order:3;gap:0;flex:none}.hbar{flex-wrap:wrap;padding-top:8px}.mtoggle{display:inline-flex;order:5;flex:1 0 100%;justify-content:flex-start;gap:10px;padding:0;margin-top:2px;border-top:1px solid var(--line);min-height:46px}.mtoggle span{display:inline;font-size:14px;letter-spacing:.06em}.menu,.ctot,.ib.hide-m{display:none}.ib[data-open-cart]{order:1}#searchBtn{order:2}}
+.mnav{position:fixed;top:0;left:0;height:100%;width:min(340px,88%);background:#fff;z-index:55;transform:translateX(-105%);box-shadow:8px 0 30px rgba(0,0,0,.12);transition:transform .25s;overflow:auto;padding:16px}
+.mnav.on{transform:none}
+.mnav a{display:flex;width:100%;min-height:46px;align-items:center;border-bottom:1px solid var(--line);text-decoration:none;color:#333;font-weight:600;text-transform:uppercase;font-size:13px}
+.mnav .sm a{padding-left:14px}
+.mnav .acc{display:flex;width:100%;min-height:46px;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid var(--line);background:none;color:#333;font-weight:600;text-transform:uppercase;font-size:13px;padding:0 4px 0 14px;text-align:left}
+.mnav .acc span{font-size:16px;transition:transform .2s}
+.mnav .acc[aria-expanded=true]{color:#000}
+.mnav .acc[aria-expanded=true] span{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.mnav .acc span{transition:none}}
+.mnav .sm a.s2{text-transform:none;font-weight:400;padding-left:30px;font-size:15px;min-height:40px}
+.subchips{margin-top:-14px;margin-bottom:24px}
+.subchips .chip{min-height:38px;font-size:13px}
+.ownbtn{background:none;border:1px dashed #bbb;color:#555;min-height:40px;padding:0 14px;font-size:13px;margin-top:14px}
+.ed{padding:26px}
+.ed h2{font-size:28px;margin-bottom:4px}
+.ecat{border:1px solid var(--line);padding:14px;margin-bottom:12px}
+.erow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.erow input{min-height:42px}
+.erow.top input{font-weight:700;color:#000}
+.esubs{padding-left:22px;border-left:2px solid var(--line)}
+.del,.mv{flex:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;font-size:18px;color:#555}
+.del:hover{color:var(--pink);border-color:var(--pink)}
+.addsub{background:none;border:0;color:#000;font-weight:700;font-size:13px;text-transform:uppercase;min-height:40px;text-decoration:underline}
+.ebar{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;padding-top:12px;border-top:1px solid var(--line)}
+.slider{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:clamp(380px,46vw,600px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.slide svg.bgart{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:relative;padding:22px;max-width:760px}
+.cap .scr{font-size:clamp(22px,2.6vw,32px);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.cap h1{font-size:clamp(34px,5.4vw,66px);color:#fff;margin:6px 0 22px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.cap .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:rgba(255,255,255,.85);display:grid;place-items:center;z-index:2;font-size:22px;color:#000}
+.arr.l{left:10px}.arr.r{right:10px}
+.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots button[aria-current=true]::after{background:#fff}
+.banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.ban{position:relative;min-height:280px;overflow:hidden;display:flex;align-items:flex-end;padding:28px;text-decoration:none}
+.ban svg{position:absolute;inset:0;width:100%;height:100%}
+.ban div{position:relative}
+.ban h3{font-size:clamp(26px,3vw,36px);margin:2px 0 12px}
+.carousel{position:relative}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.track .card{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
+@media(max-width:1000px){.track .card{flex-basis:calc((100% - 44px)/3)}}
+@media(max-width:700px){.track .card{flex-basis:calc((100% - 22px)/2)}}
+.carousel .arr{top:38%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.carousel .arr.l{left:-6px}.carousel .arr.r{right:-6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:30px 22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+.card{text-align:center}
+.pimg{position:relative;background:var(--soft);aspect-ratio:1;display:grid;place-items:center;margin-bottom:12px}
+.pimg>button.v{position:absolute;inset:0;border:0;background:none;padding:0;display:grid;place-items:center}
+.pimg svg.p{width:72%}
+.heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.08);z-index:1}
+.heart svg{width:16px}
+.heart[aria-pressed=true] path{fill:var(--pink);stroke:var(--pink)}
+.cartbtn{position:absolute;left:0;bottom:0;width:44px;height:44px;background:var(--pink);color:#fff;border:0;display:grid;place-items:center;z-index:1}
+.cartbtn svg{width:20px}
+.card h3{font-size:15px;color:#333;margin-bottom:2px}
+.card .cat{font-size:13px;color:#999}
+.card .price{color:#000;font-weight:600;margin-top:4px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.story.rev .simg{order:2}
+.simg{aspect-ratio:5/4;overflow:hidden}
+img.photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 80%}.pimg{overflow:hidden}.pimg .v{width:100%;height:100%;display:block}
+.simg>img,.ban>img.bg,.slide>img.bgart{display:block;width:100%;height:100%;object-fit:cover}
+.slide>img.bgart,.ban>img.bg{position:absolute;inset:0}.slide .dim{position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.ban .fade{position:absolute;inset:0;background:linear-gradient(to top,rgba(255,255,255,.92),rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 75%)}
+.simg svg{width:100%;height:100%;display:block}
+.story h2{font-size:clamp(30px,4vw,45px);margin:4px 0 6px}
+.story h3{font-size:20px;margin:14px 0 8px}
+.story ul{list-style:none;padding:0;margin:10px 0 18px}
+.story li{padding:3px 0}
+.story li::before{content:"✔ ";color:#000}
+@media(max-width:760px){.story{grid-template-columns:1fr}.story.rev .simg{order:0}}
+.news{background:var(--soft)}
+.news form{display:flex;max-width:540px;margin:0 auto;flex-wrap:wrap}
+.news input{flex:1 1 240px;width:auto}
+input,select{font-size:16px;border:1px solid var(--line);background:#fff;border-radius:0;padding:0 14px;min-height:46px;width:100%}
+.closer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.closer div{aspect-ratio:1;overflow:hidden}
+.closer svg{width:100%;height:100%;display:block}
+@media(max-width:760px){.closer{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px}
+.post .pi{aspect-ratio:16/10;overflow:hidden;margin-bottom:14px;position:relative}
+.post .pi svg{width:100%;height:100%;display:block}
+.post .pc{position:absolute;top:12px;left:12px;background:#000;color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;padding:2px 10px}
+.post h3{font-size:20px;margin-bottom:8px}
+.post a.more{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#000;text-decoration:none;border-bottom:2px solid #000}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px;text-align:center}
+.rev .stars{color:var(--yel);font-size:18px;letter-spacing:2px}
+.rev p{font-style:italic;margin:8px 0 12px}
+.rev b{color:var(--ink);display:block}
+.rev small{color:#999}
+#shop,#about,#contact,#subscribe,#account,#admin{display:none}
+body[data-view=shop] #home,body[data-view=about] #home,body[data-view=contact] #home,body[data-view=subscribe] #home,body[data-view=account] #home,body[data-view=admin] #home{display:none}
+body[data-view=shop] #shop,body[data-view=about] #about,body[data-view=contact] #contact,body[data-view=subscribe] #subscribe,body[data-view=account] #account,body[data-view=admin] #admin{display:block}
+.ptitle{background:var(--soft);text-align:center;padding:40px 16px}
+.ptitle h1{font-size:clamp(34px,5vw,52px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:1 1 420px;padding-bottom:4px}
+.chip{flex:none;border:1px solid var(--line);background:#fff;min-height:42px;padding:0 16px;font-size:14px;color:#333}
+.chip[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.search{flex:1 1 220px;max-width:320px}.sort{flex:0 1 200px}
+.empty{grid-column:1/-1;text-align:center;padding:40px}
+
+/* subscriptions */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;text-align:center}
+.how div{padding:18px;border:1px solid var(--line)}
+.how b{display:block;font-family:Rosarivo,Georgia,serif;font-weight:400;font-size:22px;color:#000;margin-bottom:4px}
+.save5{display:inline-block;background:var(--pink);color:#fff;font-weight:700;padding:4px 12px;font-size:14px;letter-spacing:.03em;margin-top:10px}
+.sublay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:900px){.sublay{grid-template-columns:1fr}}
+.step{margin-bottom:34px}
+.step h2{font-size:26px;margin-bottom:4px}
+.step h2 span{font-family:Karla,sans-serif;font-size:13px;font-weight:700;background:#000;color:#fff;padding:2px 9px;margin-right:10px;vertical-align:middle}
+.tabs{display:flex;gap:0;margin:14px 0 18px;border:1px solid #000;width:max-content;max-width:100%}
+.tabs button{border:0;background:#fff;min-height:44px;padding:0 18px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tabs button[aria-pressed=true]{background:#000;color:#fff}
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.pkg{border:1px solid var(--line);background:#fff;text-align:left;padding:0;display:flex;flex-direction:column}
+.pkg[aria-pressed=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset}
+.pkg .pp{background:var(--soft);aspect-ratio:16/10;position:relative;overflow:hidden}
+.pkg .pp svg{position:absolute;width:56%;bottom:-4%}
+.pkg .pp svg:first-child{left:2%}.pkg .pp svg:last-child{right:2%}
+.pkg .pt{padding:14px}
+.pkg h3{font-size:19px;margin-bottom:4px}
+.pkg ul{margin:6px 0 8px;padding-left:18px;font-size:14px}
+.pkg .pr{color:#000;font-weight:700}
+.bld{display:grid;gap:10px}
+.bi{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);padding:10px}
+.bi .mini{background:var(--soft);aspect-ratio:1;display:grid;place-items:center}
+.bi .mini svg{width:84%}
+.bi b{color:#333;font-weight:600;display:block}
+.bi select{min-height:38px;width:auto;margin-top:4px;font-size:14px;padding:0 8px}
+.freq{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.freq button{border:1px solid var(--line);background:#fff;min-height:64px;padding:8px;text-align:center}
+.freq button b{display:block;color:#000}
+.freq button small{color:#999}
+.freq button[aria-pressed=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset}
+.ssum{position:sticky;top:90px;background:var(--soft);padding:20px}
+.ssum h3{font-size:22px;margin-bottom:10px}
+.ssum .disc{color:var(--pink);font-weight:700}
+.sched{list-style:none;padding:0;margin:8px 0 14px;font-size:14px}
+.sched li{padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.mysub{border:2px solid #000;padding:22px;margin-bottom:34px;background:#fff}
+.mysub h2{font-size:28px;margin-bottom:6px}
+.mysub .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.mysub .row2 div{background:var(--soft);padding:14px}
+.mysub .row2 b{display:block;color:#000;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.edit{margin-top:14px;padding:14px;border:1px dashed #bbb}
+.sms{background:#e9f7ef;border-radius:14px;padding:14px 16px;max-width:420px;color:#1b3a28;font-size:15px;margin-top:12px}
+.tag2{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;padding:2px 8px;background:#000;color:#fff;margin-left:8px;vertical-align:middle}
+.tag2.p{background:#999}
+.subband{background:var(--soft)}
+.sotm{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:10px;margin-top:14px}
+.sotm .mini{background:#fff8e6;aspect-ratio:1;display:grid;place-items:center}.sotm .mini svg{width:84%}
+.sotm b{display:block;color:#000}.sotm .small{display:block}
+.sotm .chk{width:24px;height:24px;border:2px solid #000;display:grid;place-items:center}
+.sotm[aria-pressed=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset}
+.sotm[aria-pressed=true] .chk::after{content:"✓";font-weight:700;color:#000}
+.freq button:disabled{opacity:.45;cursor:not-allowed}
+.loyal{background:#fff8e6;padding:12px 14px;margin:0 0 12px;font-size:14px;color:#333}
+.ptsuse{display:flex;gap:10px;align-items:flex-start;background:#fff8e6;padding:10px 12px;margin:10px 0 0;font-size:14px;color:#333;cursor:pointer}.ptsuse input{width:20px;min-height:20px;margin-top:2px}
+.ptbig{font-family:Rosarivo,serif;font-size:44px;color:#000;line-height:1.1}.pthist{list-style:none;padding:0;margin:0}.pthist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.pthist .plus{color:#1d7a3a;font-weight:700}.pthist .minus{color:var(--pink);font-weight:700}
+.acctgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:30px}@media(max-width:760px){.acctgrid{grid-template-columns:1fr}}
+.bar2{height:8px;background:#f0e2bd;margin-top:8px}.bar2 i{display:block;height:100%;background:var(--yel)}
+
+footer{background:#fff;border-top:1px solid var(--line);color:var(--txt)}
+.flink{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.flink:hover{color:#000}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer h4{font-family:Karla,sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:3px 0}
+footer li a{color:var(--txt);text-decoration:none}
+.copy{border-top:1px solid var(--line);padding:16px 0;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pays{display:flex;gap:6px;flex-wrap:wrap}
+.pays span{border:1px solid var(--line);padding:2px 10px;font-size:12px;font-weight:700;color:#333}
+.tbar{position:fixed;left:0;right:0;bottom:0;height:60px;background:#fff;box-shadow:0 -1px 10px rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(4,1fr);z-index:25}
+.tbar button,.tbar a{background:none;border:0;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:600;color:#333;text-decoration:none;position:relative}
+.tbar svg{width:20px;height:20px}
+.tbar .bdg{top:4px;right:calc(50% - 20px)}
+
+.wa{position:fixed;right:14px;bottom:18px;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:26;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.wa svg{width:30px}
+@media(min-width:901px){.wa{bottom:20px}}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none}
+.shade.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:50;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dhead h2{font-family:Karla,sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.dbody{flex:1;overflow:auto;padding:16px 18px}
+.dfoot{padding:16px 18px;border-top:1px solid var(--line)}
+.x{background:transparent;border:0;font-size:26px;width:44px;height:44px;line-height:1;color:#333}
+.line{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .mini{background:var(--soft);aspect-ratio:1;display:grid;place-items:center}
+.line .mini svg{width:80%}
+.line b{color:#333;font-weight:600}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{background:none;border:0;width:38px;height:38px;font-size:17px}
+.qty span{min-width:24px;text-align:center;color:#333}
+.small{font-size:13px;color:#999}
+.tot{display:flex;justify-content:space-between;gap:10px;margin:4px 0;color:#333}
+.tot.g{font-weight:700;font-size:18px;color:#000}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;overflow:auto}
+.modal.on{display:grid}
+.box{background:#fff;width:min(900px,100%);max-height:calc(100% - 8px);overflow:auto;position:relative}
+.box .x{position:absolute;top:6px;right:6px;z-index:2}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:26px}
+.pd .pimg{margin:0}
+.ptabs{margin:0 26px;border-top:1px solid var(--line)}
+.tl{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tl button{background:none;border:0;border-bottom:2px solid transparent;padding:14px 0 12px;font:700 14px Karla,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#888;cursor:pointer}
+.tl button[aria-selected=true]{color:#000;border-color:#000}
+.tpan{padding:20px 0;color:#555;font-size:15px;line-height:1.7}.tpan h4{color:#000;margin:14px 0 6px}
+.tinfo{width:100%;border-collapse:collapse}.tinfo th,.tinfo td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tinfo th{width:34%;color:#000;background:var(--soft)}
+.stars{color:#fbbc34;letter-spacing:2px}.rsum{display:inline-flex;gap:8px;align-items:center;background:none;border:0;padding:0;margin:4px 0 8px;cursor:pointer;font:14px Karla,sans-serif;color:#777}
+.rv{border-bottom:1px solid var(--line);padding:14px 0}.rv b{color:#000}.rv .small{margin-left:6px}
+.rform{background:var(--soft);padding:16px;margin-top:18px}.rstar{display:flex;gap:4px}.rstar button{background:none;border:0;font-size:26px;line-height:1;color:#ccc;cursor:pointer;padding:0 2px}.rstar button.on{color:#fbbc34}
+.serp{border:1px solid var(--line);padding:14px 16px;margin-bottom:16px;font-family:Arial,sans-serif}.serp .u{color:#202124;font-size:13px}.serp .t{color:#1a0dab;font-size:19px;margin:4px 0}.serp .d{color:#4d5156;font-size:14px;line-height:1.5}
+.pshort{color:#555;margin:0 0 14px}
+.adm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;align-items:start}@media(max-width:900px){.adm{grid-template-columns:1fr}}
+.adbar{background:#111;color:#fff;padding:10px 16px;font-size:14px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.adbar .btn{background:#fff;color:#000;border-color:#fff;padding:8px 14px;min-height:0}
+.alist{border:1px solid var(--line);max-height:720px;overflow:auto}.arow{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit}.arow:hover,.arow[aria-current=true]{background:var(--soft)}.arow .mini svg{width:54px;height:54px}.arow b{color:#000;display:block;font-weight:600}
+.aform fieldset{border:1px solid var(--line);padding:14px 16px;margin:0 0 16px}.aform legend{font-weight:700;color:#000;padding:0 6px}.aform textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line)}
+.ztab{table-layout:fixed}.ztab th{background:none!important;width:auto!important;padding:8px 6px}.ztab td{padding:6px}.ztab input{width:100%;min-width:0}
+.lnk{background:none;border:0;padding:0;color:var(--pink);text-decoration:underline;cursor:pointer;font:inherit}
+.cmpt th{width:110px;background:var(--soft)}.cmpt td{min-width:170px;vertical-align:top}
+.cnt{float:right;font-size:12px;color:#777}.cnt.bad{color:var(--pink);font-weight:700}.row3{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.row3 input[type=color]{height:44px;padding:2px}
+.rel{padding:6px 26px 26px}.rel h3{text-align:center;font-family:Rosarivo,serif;font-weight:400;font-size:24px;margin:10px 0 18px}
+.rel .card h3{font-size:17px;line-height:1.3}.rel .grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:640px){.rel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pd{grid-template-columns:1fr}}
+.pd h2{font-size:28px;margin:4px 0 8px}
+.pd .price{font-size:22px;color:#000;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.opt{border:1px solid var(--line);background:#fff;min-width:48px;min-height:42px;padding:0 12px}
+.opt[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:26px}
+@media(max-width:700px){.co{grid-template-columns:1fr}}
+.co h2{font-size:30px;margin-bottom:14px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;color:#000;margin-bottom:4px}
+label{display:block;font-size:14px;font-weight:600;color:#333;margin:10px 0 4px}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:12px;margin:0;font-weight:400;cursor:pointer}
+.pay label:has(input:checked){border-color:#000;box-shadow:0 0 0 1px #000 inset}
+.pay input{width:20px;min-height:20px;accent-color:#000}
+.err{color:var(--pink);font-size:14px;min-height:1em}
+.sumbox{background:var(--soft);padding:18px;align-self:start}
+.sumbox h3{font-size:20px;margin-bottom:8px}
+.done{padding:40px 24px;text-align:center}
+.done h2{font-size:30px;margin:10px 0}
+.spin{width:46px;height:46px;border:3px solid var(--line);border-top-color:#000;border-radius:50%;margin:0 auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.drawer,.mnav{transition:none}}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;font-size:14px;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+</style>
+</head>
+<body data-view="home">
+<div class="note">Prototype: real products and prices from virocloset.co.ke, your real photos where your site has them, drawings elsewhere, no real payments.</div>
+<header><div class="wrap hbar">
+  <button class="mtoggle" id="openMenu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+  <a class="logo" href="#home" aria-label="Viro Closet home"><img src="img/logo-black.png" alt="Viro Closet"></a>
+  <form class="hsearch" id="hsearch" role="search"><input id="hq" type="search" placeholder="Search for products" aria-label="Search for products" autocomplete="off"><select id="hcat" aria-label="Category"><option value="all">All Categories</option></select><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+  <div class="icons">
+    <button class="ib show-m" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="ib hide-m" aria-label="Compare products" data-cmp-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14l-3-3M20 17H6l3 3"/><path d="M4 7v4M20 17v-4"/></svg><span class="bdg" data-ccnt>0</span></button>
+    <button class="ib" aria-label="Wishlist" data-wish-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span class="bdg" data-wcnt>0</span></button>
+    <button class="ib" data-open-cart aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14l-1.5 13h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="bdg" data-cnt>0</span></button>
+    <span class="ctot" id="ctot" hidden>KSh 0.00</span>
+  </div>
+</div><nav class="hnav" aria-label="Main menu"><div class="wrap navrow">
+  <button class="navmenu" data-open-menu aria-label="Open full menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+  <ul class="menu" id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#shop" data-cat="all">Shop <i class="car">▾</i></a><ul class="sub" id="sub"></ul></li>
+    <li class="dd"><a href="#shop" data-cat="boxers">Boxers <i class="car">▾</i></a><ul class="sub mini" id="subB"></ul></li>
+    <li class="dd"><a href="#shop" data-cat="socks">Socks <i class="car">▾</i></a><ul class="sub mini" id="subS"></ul></li>
+    <li><a href="#subscribe" data-subpop class="subcta">Subscribe &amp; Save <b class="pill">Save 10%</b></a></li>
+  </ul>
+  <ul class="menu menu2">
+    <li><a href="#about">About us</a></li>
+    <li><a href="#contact">Contact us</a></li>
+    <li><a href="#home" data-jump="blog">Blog</a></li>
+  </ul>
+</div></nav></header>
+
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div class="mhead"><a class="logo" href="#home" aria-label="Viro Closet home"><img src="img/logo-black.png" alt="Viro Closet"></a><button class="x" data-close aria-label="Close menu">×</button></div>
+  <a href="#home">Home</a><a href="#shop" data-cat="all">Shop all</a><a href="#shop" data-cat="boxers">Boxers</a><a href="#shop" data-cat="socks">Socks</a>
+  <a href="#subscribe" data-subpop class="msub">Subscribe &amp; Save <b class="pill">Save 10%</b></a>
+  <p class="mlab">Shop by category</p><div class="sm" id="msub"></div>
+  <p class="mlab">Viro Closet</p><a href="#about">About us</a><a href="#contact">Contact us</a><a href="#home" data-jump="blog">Blog</a>
+  <div class="mfoot">Comet Mall, Monrovia St, 2nd floor, room 23<br><a href="https://wa.me/254710867965" style="border:0;min-height:0;text-transform:none;font-weight:700;color:#000;display:inline">WhatsApp +254 710 867965</a></div>
+</nav>
+
+<main id="home">
+  <section class="slider" aria-label="Featured">
+    <div class="slides" id="slides"></div>
+    <button class="arr l" data-slide="-1" aria-label="Previous slide">‹</button><button class="arr r" data-slide="1" aria-label="Next slide">›</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="sec"><div class="wrap banners">
+    <a class="ban" href="#shop" data-cat="socks/happy" id="ban1"><div><span class="scr">Happy Socks</span><h3>February Collection</h3><span class="btn">Shop now</span></div></a>
+    <a class="ban" href="#shop" data-cat="socks/liner" id="ban2"><div><span class="scr">Light &amp; invisible</span><h3>Best Liner Socks 2025</h3><span class="btn">Shop now</span></div></a>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="scr">Shop the Latest</span><h2>Trending Products</h2><p>Upgrade your sock game with our most popular styles! These bestsellers are flying off the shelves, so grab yours before they're gone.</p></div>
+    <div class="carousel"><div class="track" id="trending"></div><button class="arr l" data-track="trending" data-d="-1" aria-label="Scroll back">‹</button><button class="arr r" data-track="trending" data-d="1" aria-label="Scroll on">›</button></div>
+  </div></section>
+
+  <section class="sec subband"><div class="wrap story rev">
+    <div class="simg" id="st4"></div>
+    <div><span class="scr">Never run out again</span><h2>Subscribe &amp; Save</h2>
+      <p>Fresh socks and boxers delivered on your schedule: monthly, quarterly, every 6 months or yearly. Pick a package or build your own, pay upfront and we remind you a week before every delivery. Gift subscriptions too, and you earn Viro Points on every box.</p>
+      <span class="save5">5% off every box, 10% off yearly</span><br><br>
+      <a class="btn" href="#subscribe">Start a subscription</a></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap story">
+    <div class="simg" id="st1"></div>
+    <div><span class="scr">Elevate Your Style &amp; Comfort</span><h2>Thigh High Socks</h2>
+      <h3>Step into Elegance – Buy Socks Online in Kenya</h3>
+      <p>Upgrade your wardrobe with our Thigh High Fashion Socks for men and women, the perfect blend of fashion, function and comfort.</p>
+      <ul><li>Ultimate comfort: soft, breathable fabric that hugs your legs without slipping</li><li>Versatile wear: casual outfits, formal looks or lounging at home</li><li>Trendy and stylish designs</li></ul>
+      <a class="btn" href="#shop" data-cat="socks/thigh">Shop thigh high socks</a></div>
+  </div></section>
+
+  <section class="sec news"><div class="wrap head" style="margin-bottom:0">
+    <span class="scr">Stay in the loop</span><h2>Join Our Newsletter Now</h2>
+    <p>Get the latest updates, discounts and style inspiration straight to your inbox. Sign up now and enjoy special offers just for our subscribers!</p>
+    <form id="newsf"><input id="nemail" type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn" type="submit">Sign up</button></form>
+    <p class="small" id="nmsg" role="status"></p>
+  </div></section>
+
+  <section class="sec"><div class="wrap story rev">
+    <div class="simg" id="st2"></div>
+    <div><span class="scr">For the Modern Gentleman</span><h2>Men’s Official Socks</h2>
+      <h3>Complete your formal look</h3>
+      <p>Crafted for the stylish Kenyan man, our collection combines comfort, class and durability for business meetings, office wear, weddings and formal events.</p>
+      <ul><li>Premium quality: soft, breathable, moisture-wicking fabric</li><li>Elegant designs: classic solids, subtle patterns and textures</li><li>Perfect fit that stays up all day</li></ul>
+      <a class="btn" href="#shop" data-cat="socks/official">Shop official socks</a></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><span class="scr">Fresh in Store</span><h2>New Arrivals</h2><p>Be the first to rock our latest collection! Explore trendy, comfortable and stylish fashion socks designed to make a statement.</p></div>
+    <div class="grid" id="newin"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="scr">#ViroCloset</span><h2>Get a Little Closer</h2><p>Get inspired by real-life looks and the latest trends. See how our customers and influencers style their favourite pairs!</p></div>
+    <div class="closer" id="closer"></div>
+    <p class="small" style="text-align:center">Your customer and influencer photos go here.</p>
+  </div></section>
+
+  <section class="sec" id="blog" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="scr">Our Blog</span><h2>Latest Articles</h2><p>From fashion tips to sock care secrets, our blog has everything you need to level up your sock game.</p></div>
+    <div class="posts" id="posts"></div>
+  </div></section>
+
+  <section class="sec" style="background:#000;color:#ccc"><div class="wrap story">
+    <div class="simg" id="st3"></div>
+    <div><span class="scr" style="color:#fff">The perfect gift</span><h2 style="color:#fff">Gift Vouchers</h2>
+      <p>Not sure what to get him? Let him choose. Choose any amount from KSh 1,500. We email the voucher to them, or you collect it at our shop. Valid for 3 months, to spend in our Comet Mall shop.</p>
+      <a class="btn light" href="#shop" data-cat="vouchers">Buy a gift voucher</a></div>
+  </div></section>
+
+  <section class="sec news"><div class="wrap">
+    <div class="head"><span class="scr">Testimonials</span><h2>Clients Reviews</h2></div>
+    <div class="revs" id="revs"></div>
+  </div></section>
+</main>
+
+<main id="shop">
+  <div class="ptitle"><span class="scr">Viro Closet</span><h1 id="shopTitle">Shop</h1></div>
+  <section class="sec"><div class="wrap">
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+      <input id="q" type="hidden">
+      <select class="sort" id="sort" aria-label="Sort products"><option value="pop">Sort by popularity</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+    </div>
+    <div class="chips subchips" id="subchips" role="group" aria-label="Subcategories"></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+</main>
+
+<main id="admin">
+  <div class="adbar"><span><b>Store admin</b> · prototype only. On the real site this sits behind your admin login and customers never see it.</span><a class="btn" href="#shop" data-cat="all">View shop</a></div>
+  <section class="sec"><div class="wrap"><div id="adm"></div></div></section>
+</main>
+
+<main id="account">
+  <div class="ptitle"><span class="scr">Thank you for shopping with us</span><h1>My Viro Points</h1></div>
+  <section class="sec"><div class="wrap"><div id="acct"></div></div></section>
+</main>
+
+<main id="subscribe">
+  <div class="ptitle"><span class="scr">Never run out again</span><h1>Subscribe &amp; Save</h1><span class="save5">5% off every box, 10% off when you pay a year upfront</span></div>
+  <section class="sec" style="padding-bottom:0"><div class="wrap">
+    <div class="how">
+      <div><b>1. Choose your box</b>A ready-made package, or build your own bundle of socks, boxers, undershirts and vests.</div>
+      <div><b>2. Pay upfront</b>Every box is paid before it ships, so delivery day is just delivery. Pay box by box or a full year at once.</div>
+      <div><b>3. We remind you</b>A message 7 days before each delivery, so you can change your address or date in time.</div>
+      <div><b>4. Earn Viro Points</b>Every purchase earns points you can spend on anything in the store. No refunds, but you can cancel any time or transfer your paid boxes to someone else.</div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div id="mysub"></div>
+    <div class="sublay">
+      <div>
+        <div class="step"><h2><span>Step 1</span>Choose your box</h2>
+          <div class="tabs" role="group" aria-label="Box type"><button data-mode="pkg" aria-pressed="true">Ready-made packages</button><button data-mode="own" aria-pressed="false">Build your own</button></div>
+          <div id="pkgs" class="pkgs"></div>
+          <div id="bld" class="bld" hidden></div>
+          <button class="sotm" id="sotm" aria-pressed="false"><span class="mini" id="sotmart"></span><span><b>Add the Sock of the Month <span class="small">+ KSh 250 per box</span></b><span class="small">A surprise pair from our newest Happy Socks designs in every box. You never get the same pair twice.</span></span><span class="chk" aria-hidden="true"></span></button>
+          <p class="small" style="margin-top:10px">Package contents, boxer and official sock prices, and the Sock of the Month price are samples to confirm.</p>
+        </div>
+        <div class="step"><h2><span>Step 2</span>How often?</h2><div class="freq" id="freq"></div></div>
+        <div class="step"><h2><span>Step 3</span>Your delivery date</h2>
+          <label for="s-date">First delivery date</label><input id="s-date" type="date" style="max-width:260px">
+          <p class="small" id="s-datenote"></p>
+        </div>
+        <div class="step"><h2><span>Step 4</span>Who is it for?</h2>
+          <div class="freq" id="who"></div>
+          <div id="glen" hidden><label style="margin-top:14px">Gift length (paid in full today)</label><div class="freq" id="glenopts"></div><p class="small">Gift subscriptions end on their own after the last box. Nothing renews.</p></div>
+        </div>
+        <div class="step" id="planstep"><h2><span>Step 5</span>How would you like to pay?</h2>
+          <div class="freq" id="plan"></div>
+          <p class="small" id="plannote"></p>
+        </div>
+      </div>
+      <aside class="ssum" id="ssum" aria-live="polite"></aside>
+    </div>
+  </div></section>
+</main>
+
+<main id="about">
+  <div class="ptitle"><span class="scr">Who we are</span><h1>About us</h1></div>
+  <section class="sec"><div class="wrap" style="max-width:760px">
+    <p>Viro Closet is a Kenyan men's fashion accessories retailer based in Nairobi. We stock fun and official socks, ties, belts, undershirts and vests that are comfortable, stylish and affordable.</p>
+    <p>Visit our shop at Comet Mall or order online and we'll deliver to you.</p>
+    <a class="btn" href="#shop" data-cat="all">Shop now</a>
+  </div></section>
+</main>
+
+<main id="contact">
+  <div class="ptitle"><span class="scr">Get in touch</span><h1>Contact us</h1></div>
+  <section class="sec"><div class="wrap" style="max-width:760px">
+    <h3 style="font-size:22px;margin-bottom:8px">Visit us</h3>
+    <p>Comet Mall (Monrovia Street), 2nd floor, room 23, next to Anniversary Towers, Nairobi.</p>
+    <h3 style="font-size:22px;margin:18px 0 8px">Call or WhatsApp</h3>
+    <p>+254 710 867965</p>
+    <a class="btn" href="https://wa.me/254710867965">Chat on WhatsApp</a>
+  </div></section>
+</main>
+
+<footer><div class="wrap sec">
+  <div class="fcols">
+    <div><a class="logo" href="#home" aria-label="Viro Closet home" style="margin-bottom:14px"><img src="img/logo-black.png" alt="Viro Closet"></a>
+      <p>Viro Closet is a Kenyan men's fashion accessories retailer.</p>
+      <p>Comet Mall (Monrovia St), 2nd floor, room 23, next to Anniversary Towers, Nairobi.<br>Phone and WhatsApp: +254 710 867965</p></div>
+    <div><h4>My account</h4><ul><li><a href="#account">My Viro Points</a></li><li><a href="#subscribe">My subscription</a></li><li><button type="button" class="flink" data-wish-open>My wishlist</button></li><li><button type="button" class="flink" data-open-cart>My cart</button></li></ul></div>
+    <div><h4>Shop</h4><ul id="fcats"></ul></div>
+    <div><h4>Useful links</h4><ul><li><a href="#about">About us</a></li><li><a href="#subscribe">Subscribe &amp; Save</a></li><li><a href="#home" data-jump="blog">Blog</a></li><li><a href="#contact">Contact us</a></li><li>Terms and Conditions</li><li>Privacy Policy</li><li>Return &amp; Exchange Policy</li></ul></div>
+  </div>
+  </div><div class="wrap"><div class="copy"><span>© Viro Closet</span><span class="pays"><span>M-PESA</span><span>VISA</span><span>Mastercard</span></span></div></div>
+</footer>
+
+<a class="wa" href="https://wa.me/254710867965" aria-label="WhatsApp us"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="cart" aria-label="Shopping cart">
+  <div class="dhead"><h2 id="dtitle">Shopping cart</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="dbody" id="lines"></div>
+  <div class="dfoot" id="cfoot"></div>
+</aside>
+<div class="modal" id="pm"><div class="box" id="pbox"></div></div>
+<div class="modal" id="cm"><div class="box" id="cbox"></div></div>
+<div class="modal" id="em"><div class="box" id="ebox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ks=n=>'KSh '+Number(n).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const DEFCATS=[
+ {id:'socks',n:'Socks',s:[['happy','Happy socks'],['boat','Boat socks'],['ankle','Ankle socks'],['lowcut',"Men's low cut socks"],['mesh','Mesh socks'],['liner','Liner socks'],['thigh','Thigh high socks'],['plain','Plain coloured socks'],['official','Official socks']]},
+ {id:'neckties',n:'Neckties',s:[['slim','Slim fit ties'],['wide8','8cm wide ties']]},
+ {id:'belts',n:'Belts',s:[['braided','Braided belts'],['leather','Leather belts']]},
+ {id:'boxers',n:'Boxers',s:[['loose','Loose fit boxers'],['fitted','Fitted boxers'],['shorts','Boxer shorts'],['yfront','Y-front boxers']]},
+ {id:'undershirts',n:'Undershirts',s:[]},
+ {id:'vests',n:'Vests',s:[]},
+ {id:'caps',n:'Caps',s:[['fedora','Fedora'],['kangol','Kangol'],['baseball','Baseball cap'],['homburg','Homburg']]},
+ {id:'vouchers',n:'Gift Vouchers',s:[]}
+].map(c=>({id:c.id,n:c.n,s:c.s.map(([id,n])=>({id,n}))}));
+const SZ=['S','M','L','XL','XXL'];
+const P=[
+{id:'a1',c:'ankle',k:'socks',n:'Ankle Socks – Black patterned print',p:250,a:'#1d1d1d',b:'#e6e6e6',pt:'print',pop:9},
+{id:'a2',c:'ankle',k:'socks',n:'Ankle Socks – Black small blocks patterned print',p:250,a:'#1d1d1d',b:'#c9c9c9',pt:'blocks',pop:7},
+{id:'a3',c:'ankle',k:'socks',n:'Ankle Socks – Green, cream argyle print',p:250,a:'#2f5d3a',b:'#efe6cf',pt:'argyle',pop:8},
+{id:'a4',c:'ankle',k:'socks',n:'Ankle Socks – Red patterned print',p:250,a:'#b3202c',b:'#f2d0a0',pt:'print',pop:6,nw:1},
+{id:'a5',c:'ankle',k:'socks',n:'Ankle Socks – Grey, green argyle print',p:250,a:'#8a8f93',b:'#3d6b48',pt:'argyle',pop:6,nw:1},
+{id:'o1',c:'boat',k:'socks',n:'Boat Socks – Navy grey striped print',p:250,a:'#1f2f55',b:'#9aa0a6',pt:'stripes',pop:7,nw:1},
+{id:'o2',c:'boat',k:'socks',n:'Boat Socks – Brown, navy polka dot',p:250,a:'#6b4a2e',b:'#1f2f55',pt:'dots',pop:6,nw:1},
+{id:'t1',c:'ties',k:'ties',n:'8cm wide cotton tie – Black',p:1200,a:'#1b1b1b',b:'#333',pop:8},
+{id:'t2',c:'ties',k:'ties',n:'8cm wide cotton tie – Green',p:1200,a:'#2e5b3c',b:'#244a30',pop:6},
+{id:'t3',c:'ties',k:'ties',n:'8cm wide cotton tie – Maroon',p:1200,a:'#6d1a2a',b:'#561321',pop:7},
+{id:'t4',c:'ties',k:'ties',n:'8cm wide cotton tie – Multicoloured',p:1200,a:'#1f4e8c',b:'#e0a526',pop:6,stripe:1},
+{id:'t5',c:'ties',k:'ties',n:'8cm wide cotton tie – Navy',p:1200,a:'#1c2b4f',b:'#15203b',pop:8},
+{id:'l1',c:'belts',k:'belts',n:'2 in 1 soft leather belt – Black/dark brown',p:1500,a:'#1c1c1c',b:'#4a2f1d',s:['32','34','36','38','40','42'],pop:8},
+{id:'l2',c:'belts',k:'belts',n:'2 in 1 soft leather belt – Black/light brown',p:1500,a:'#1c1c1c',b:'#a0703f',s:['32','34','36','38','40','42'],pop:7},
+{id:'u1',c:'undershirts',k:'undershirts',n:'3 pack mens round neck undershirts – Mixed colours',p:2500,a:'#2b2b2b',b:'#8a8f99',s:SZ,pop:9},
+{id:'u2',c:'undershirts',k:'vests',n:'3 pack mens round neck vest – White',p:1500,a:'#f4f4f4',b:'#d4d4d4',s:SZ,pop:8},
+{id:'h1',c:'happy',k:'socks',n:'Happy Socks – Yellow smiley print',p:400,a:'#fbbc34',b:'#1d1d1d',pt:'print',pop:8,nw:1,cat:'socks/happy'},
+{id:'h2',c:'happy',k:'socks',n:'Happy Socks – Red polka dot',p:400,a:'#b3202c',b:'#f4f4f4',pt:'dots',pop:7,nw:1,cat:'socks/happy'},
+{id:'f1',c:'official',k:'socks',n:'Official Socks – Navy',p:500,a:'#1c2b4f',b:'#24365f',pt:'stripes',pop:7,cat:'socks/official'},
+{id:'f2',c:'official',k:'socks',n:'Official Socks – Black',p:500,a:'#1b1b1b',b:'#2a2a2a',pt:'stripes',pop:7,cat:'socks/official'},
+{id:'x1',c:'boxers',k:'boxers',n:'Fitted Boxers – Charcoal',p:850,a:'#3a3f47',b:'#1c2b4f',s:SZ,pop:8,nw:1,cat:'boxers/fitted'},
+{id:'x2',c:'boxers',k:'boxers',n:'Loose Fit Boxers – Navy',p:850,a:'#1c2b4f',b:'#8a8f99',s:SZ,pop:7,nw:1,cat:'boxers/loose'},
+{id:'r1',c:'ankle',k:'socks',n:'Ankle Socks – Navy & cream cloudy print',p:250,a:'#1c2b4f',b:'#efe6cf',pt:'dots',pop:10,nw:1,img:'img/p-ankle-navy-cream-cloudy.jpg',size:'One size (38–44)'},
+{id:'r2',c:'ankle',k:'socks',n:'Ankle Socks – Red, blue shark print',p:250,a:'#2b5f86',b:'#b3202c',pt:'print',pop:10,nw:1,img:'img/p-ankle-red-blue-shark.jpg',size:'One size (38–44)'},
+{id:'r3',c:'boat',k:'socks',n:'Boat Socks – Black & light blue ball flowers',p:250,a:'#1d1d1d',b:'#9cc3e0',pt:'dots',pop:9,img:'img/p-boat-black-blue-flowers.jpg',size:'One size (38–44)'},
+{id:'r4',c:'boat',k:'socks',n:'Boat Socks – Black & blue triangle print',p:250,a:'#1d1d1d',b:'#3b7fb0',pt:'blocks',pop:9,img:'img/p-boat-black-blue-triangle.jpg',size:'One size (38–44)'},
+{id:'r5',c:'boat',k:'socks',n:'Boat Socks – Black and white striped print',p:250,a:'#1d1d1d',b:'#f4f4f4',pt:'stripes',pop:9,img:'img/p-boat-black-white-striped.jpg',size:'One size (38–44)'},
+{id:'r6',c:'boat',k:'socks',n:'Boat Socks – Black low battery print',p:250,a:'#1d1d1d',b:'#e0e0e0',pt:'print',pop:9,nw:1,img:'img/p-boat-low-battery.jpg',size:'One size (38–44)'},
+{id:'r7',c:'boat',k:'socks',n:'Boat Socks – Black polka dot',p:250,a:'#1d1d1d',b:'#9aa0a6',pt:'dots',pop:9,img:'img/p-boat-black-polka-dot.jpg',size:'One size (38–44)'},
+{id:'g1',c:'vouchers',k:'voucher',n:'Viro Closet Gift Voucher',p:1500,pop:5,cat:'vouchers'}
+];
+P.forEach(p=>{if(p.k==='socks')p.s=[p.size||'One size (40–45)'];p.cat=p.cat||(p.k==='vests'?'vests':{ankle:'socks/ankle',boat:'socks/boat',ties:'neckties/wide8',belts:'belts/leather',undershirts:'undershirts'}[p.c])});
+const TREND=['r1','r2','r3','r4','r5','r6','r7','l1','u1','t1','t5','l2'];
+const sh='rgba(0,0,0,.16)',hi='rgba(255,255,255,.22)';
+function pat(id,t,a,b){
+  const m={stripes:'<rect width="20" height="20" fill="'+a+'"/><rect y="12" width="20" height="6" fill="'+b+'"/>',
+   dots:'<rect width="20" height="20" fill="'+a+'"/><circle cx="5" cy="5" r="3" fill="'+b+'"/><circle cx="15" cy="15" r="3" fill="'+b+'"/>',
+   argyle:'<rect width="20" height="20" fill="'+a+'"/><path d="M10 0l10 10-10 10L0 10z" fill="'+b+'"/><path d="M0 0l20 20M20 0L0 20" stroke="#fff" stroke-width=".8" opacity=".6"/>',
+   blocks:'<rect width="20" height="20" fill="'+a+'"/><rect x="2" y="2" width="6" height="6" fill="'+b+'"/><rect x="12" y="12" width="6" height="6" fill="'+b+'"/>',
+   print:'<rect width="20" height="20" fill="'+a+'"/><circle cx="10" cy="10" r="5" fill="none" stroke="'+b+'" stroke-width="1.6"/><circle cx="8" cy="9" r=".9" fill="'+b+'"/><circle cx="12" cy="9" r=".9" fill="'+b+'"/><path d="M7.5 11.5q2.5 2 5 0" stroke="'+b+'" stroke-width="1" fill="none"/>'};
+  return '<pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse">'+m[t]+'</pattern>';
+}
+function sockShape(x,low){const top=low?60:24;return 'M'+x+' '+top+'h40v'+(110-top)+'q0 10 8 16l30 22q12 10 2 22-8 8-20 2l-48-30q-12-8-12-22z'}
+let UID=0;
+function inner(p){
+  let d='',defs='';
+  if(p.k==='socks'){const pid='pt'+p.id+'_'+(UID++);defs=pat(pid,p.pt,p.a,p.b);const low=p.c==='boat';
+    d='<g transform="translate(-18 6)" opacity=".8"><path d="'+sockShape(70,low)+'" fill="url(#'+pid+')"/></g><path d="'+sockShape(76,low)+'" fill="url(#'+pid+')"/><path d="'+sockShape(76,low)+'" fill="none" stroke="'+sh+'" stroke-width="2"/>'+(low?'':'<rect x="76" y="24" width="40" height="14" fill="'+p.a+'"/><path d="M76 31h40" stroke="'+p.b+'" stroke-width="2"/>');}
+  else if(p.k==='voucher')d='<g transform="rotate(-8 100 100)"><rect x="24" y="58" width="152" height="94" rx="8" fill="#000" transform="translate(5 6)" opacity=".18"/><rect x="24" y="58" width="152" height="94" rx="8" fill="#111"/><rect x="128" y="58" width="14" height="94" fill="#c9a227"/><rect x="24" y="98" width="152" height="12" fill="#c9a227"/><text x="72" y="90" text-anchor="middle" fill="#fff" font-family="Dancing Script,cursive" font-size="20" font-weight="700">Viro Closet</text><text x="72" y="132" text-anchor="middle" fill="#fff" font-family="Karla,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">GIFT VOUCHER</text><circle cx="135" cy="104" r="9" fill="#e0b84a"/></g>';
+  else if(p.k==='caps')d='<path d="M44 132q0-74 58-74t58 74z" fill="'+p.a+'"/><path d="M102 58v74M70 70q12 30 10 62M134 70q-12 30-10 62" stroke="'+sh+'" stroke-width="2" fill="none"/><path d="M36 132h132q14 0 22 8-10 10-40 10H48q-14 0-12-18z" fill="'+p.b+'"/><circle cx="102" cy="57" r="6" fill="'+p.b+'"/>';
+  else if(p.k==='ties')d='<path d="M86 20h28l-6 24H92z" fill="'+p.b+'"/><path d="M92 44h16l18 110-26 28-26-28z" fill="'+p.a+'"/>'+(p.stripe?'<path d="M80 80l44-12M78 112l50-13M76 144l52-13" stroke="'+p.b+'" stroke-width="7"/><path d="M79 96l46-12M77 128l50-13" stroke="#c0392b" stroke-width="4"/>':'')+'<path d="M100 44h8l18 110-26 28z" fill="'+sh+'"/><path d="M92 44l-18 110" stroke="'+hi+'" stroke-width="3"/>';
+  else if(p.k==='belts')d='<g transform="rotate(-18 100 100)"><rect x="18" y="86" width="168" height="15" rx="5" fill="'+p.a+'"/><rect x="18" y="101" width="168" height="13" rx="5" fill="'+p.b+'"/><circle cx="125" cy="100" r="3" fill="'+hi+'"/><circle cx="143" cy="100" r="3" fill="'+hi+'"/><circle cx="161" cy="100" r="3" fill="'+hi+'"/><rect x="32" y="78" width="32" height="44" rx="5" fill="none" stroke="#b8b8b8" stroke-width="6"/><path d="M48 82v36" stroke="#b8b8b8" stroke-width="4"/><rect x="70" y="83" width="12" height="34" rx="2" fill="'+p.a+'"/></g>';
+  else if(p.k==='boxers')d='<path d="M47 62h106l9 80h-54l-8-40-8 40H38z" fill="'+p.a+'"/><path d="M100 62h53l9 80h-54l-8-40z" fill="'+sh+'"/><rect x="45" y="46" width="110" height="18" rx="4" fill="'+p.b+'"/><path d="M50 55h100" stroke="'+hi+'" stroke-width="3"/>';
+  else if(p.k==='vests')d='<g transform="translate(-22 -4)" opacity=".85"><path d="M72 30h12q16 30 32 0h12q2 40 22 50v96H50V80q20-10 22-50z" fill="#e6e6e6" stroke="#cfcfcf" stroke-width="3"/></g><path d="M78 34h12q16 30 32 0h12q2 40 22 50v96H56V84q20-10 22-50z" fill="'+p.a+'" stroke="'+p.b+'" stroke-width="3"/><path d="M106 64q16-2 16-30h12q2 40 22 50v96h-50z" fill="'+sh+'" opacity=".5"/>';
+  else d='<g transform="translate(-26 -6)" opacity=".9"><path d="M70 34l18-5q12 14 24 0l18 5 38 25-13 26-15-8v98H60V77l-15 8-13-26z" fill="'+p.b+'"/></g><path d="M78 40l18-5q12 14 24 0l18 5 38 25-13 26-15-8v98H68V83l-15 8-13-26z" fill="'+p.a+'"/><path d="M96 35q12 16 24 0" fill="none" stroke="#555" stroke-width="4"/><path d="M108 50l30-15 38 25-13 26-15-8v98h-40z" fill="'+sh+'"/>';
+  return '<defs>'+defs+'</defs>'+d;
+}
+function art(p,cls='p'){if(p.img)return '<img class="photo '+cls+'" src="'+p.img+'" alt="'+esc(p.n||'')+'" loading="lazy">';return '<svg class="'+cls+'" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="62" ry="7" fill="'+sh+'"/>'+inner(p)+'</svg>'}
+const byId=id=>P.find(p=>p.id===id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let TREE=load('vcl_cats',null)||structuredClone(DEFCATS);
+if(!load('vcl_vadd',false)){if(!TREE.some(c=>c.id==='vouchers'))TREE.push({id:'vouchers',n:'Gift Vouchers',s:[]});save('vcl_vadd',true);if(load('vcl_cats',null))save('vcl_cats',TREE)}
+const isV=l=>byId(l.id).k==='voucher';
+const unit=l=>isV(l)?+String(l.size).replace(/,/g,''):byId(l.id).p;
+const onlyV=()=>cart.length>0&&cart.every(isV);
+const VMIN=1500;
+const priceTxt=p=>p.k==='voucher'?'From '+ks(VMIN):ks(p.p);
+const vExpiry=()=>{const d=new Date();d.setMonth(d.getMonth()+3);return d.toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric'})};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dParse=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const dNice=v=>v===ymd(new Date())?'today':dParse(v).toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+const maxSend=()=>{const d=new Date();d.setMonth(d.getMonth()+3);d.setDate(d.getDate()-1);return ymd(d)};
+const emailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+const findCat=path=>{const [t,sb]=String(path).split('/');const top=TREE.find(c=>c.id===t);return {top,sub:top&&sb?top.s.find(x=>x.id===sb):null}};
+const catName=path=>{const f=findCat(path);return f.sub?f.sub.n:f.top?f.top.n:''};
+const catLabel=p=>{const f=findCat(p.cat);return f.top?f.top.n+(f.sub?', '+f.sub.n:''):''};
+const inCat=(p,c)=>c==='all'||p.cat===c||p.cat.startsWith(c+'/');
+let cart=load('vcl_cart',[]).filter(l=>byId(l.id)&&(!isV(l)||(unit(l)>=1500&&l.gift&&l.gift.email)));
+let wish=load('vcl_wish',[]).filter(byId);
+const icoCart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>';
+const icoHeart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="none" stroke="#333" stroke-width="2"/></svg>';
+const multi=p=>p.k==='voucher'||(p.s&&p.s.length>1);
+function card(p){
+  return '<article class="card"><div class="pimg"><button class="v" data-pv="'+p.id+'" aria-label="View '+esc(p.n)+'">'+art(p)+'</button>'+
+   '<button class="heart" data-wish="'+p.id+'" aria-pressed="'+wish.includes(p.id)+'" aria-label="Add to wishlist">'+icoHeart+'</button>'+
+   '<button class="cartbtn" data-'+(multi(p)?'pv':'add')+'="'+p.id+'" aria-label="'+(multi(p)?'Select options':'Add to cart')+'">'+icoCart+'</button></div>'+
+   '<h3>'+esc(p.n)+'</h3><div class="cat">'+esc(catLabel(p))+'</div><div class="price">'+priceTxt(p)+'</div></article>';
+}
+const SL=[['Step up your sock game with Viro Closet!','Viro Closet – Your Go-To Sock Store!',['#d9d4cf','#bdb6ae'],['a1','a4','a3'],'img/hero-1.jpg'],
+ ['Step into Comfort & Style!','Upgrade your sock collection with Viro Closet',['#c9c1b8','#9d958c'],['o1','a5','o2'],'img/hero-3.jpg'],
+ ['All Socks, All Styles!','Find your fit today!',['#cfc8d2','#a79fac'],['a2','a3','a4'],'img/hero-2.jpg']];
+function legs(ids,i){
+  return ids.map((id,j)=>{const p=byId(id),pid='hs'+i+j,x=330+j*200;
+    return '<defs>'+pat(pid,p.pt,p.a,p.b)+'</defs><g transform="translate('+x+' 0)"><path d="M40 -10q-6 160 0 260" stroke="#7a5238" stroke-width="64" stroke-linecap="round" fill="none"/><path d="M8 190h64v120q0 20 18 30l40 18q20 12 8 30-8 10-30 6l-90-28q-16-6-16-26z" fill="url(#'+pid+')"/><rect x="8" y="188" width="64" height="20" fill="'+p.a+'"/></g>'}).join('');
+}
+$('slides').innerHTML=SL.map((s,i)=>'<div class="slide" id="slide'+i+'">'+(s[4]?'<img class="bgart" src="'+s[4]+'" alt=""'+(i?' loading="lazy"':'')+'><span class="dim"></span>':'<svg class="bgart" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+s[2][0]+'"/><stop offset="1" stop-color="'+s[2][1]+'"/></linearGradient></defs><rect width="1200" height="600" fill="url(#hg'+i+')"/>'+legs(s[3],i)+'<ellipse cx="600" cy="610" rx="720" ry="120" fill="#fff" opacity=".9"/><rect width="1200" height="600" fill="#000" opacity=".2"/></svg>')+'<div class="cap"><span class="scr">'+s[0]+'</span><h1>'+s[1]+'</h1><div class="row"><a class="btn light" href="#shop" data-cat="all">Shop now</a><a class="btn out" style="color:#fff;border-color:#fff" href="#home" data-jump="blog">View more</a></div></div></div>').join('');
+$('dots').innerHTML=SL.map((_,i)=>'<button data-dot="'+i+'" aria-label="Slide '+(i+1)+'" aria-current="'+(i===0)+'"></button>').join('');
+let cur=0;
+const go=i=>{cur=(i+SL.length)%SL.length;const el=$('slides');el.scrollTo({left:cur*el.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('slides').addEventListener('scroll',()=>{const el=$('slides'),i=Math.round(el.scrollLeft/el.clientWidth);cur=i;$('dots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))},{passive:true});
+document.querySelectorAll('[data-slide]').forEach(b=>b.addEventListener('click',()=>go(cur+ +b.dataset.slide)));
+$('dots').addEventListener('click',e=>{const b=e.target.closest('[data-dot]');if(b)go(+b.dataset.dot)});
+setInterval(()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.body.dataset.view==='home'&&!document.hidden)go(cur+1)},6000);
+let gid=0;
+const bg=(c1,c2,ins)=>{const g='bg'+(gid++);return '<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="600" height="400" fill="url(#'+g+')"/>'+ins+'</svg>'};
+const put=(p,x,y,s,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+inner(p)+'</g>';
+$('ban1').insertAdjacentHTML('afterbegin','<img class="bg" src="img/ban-happy.jpg" alt="" loading="lazy"><span class="fade"></span>');
+$('ban2').insertAdjacentHTML('afterbegin','<img class="bg" src="img/ban-liner.jpg" alt="" loading="lazy"><span class="fade"></span>');
+$('st1').innerHTML='<img src="img/story-thigh.jpg" alt="Black thigh high socks" loading="lazy" style="object-position:center 70%">';
+$('st2').innerHTML='<img src="img/story-official.jpg" alt="Argyle socks worn with trousers" loading="lazy" style="object-position:center 75%">';
+$('st3').innerHTML=bg('#1d1d1d','#2c2c2c',put(byId('g1'),110,30,1.9,0));
+const CL=[['#f2d7b6','a4'],['#d7e3d9','a3'],['#d9d9de','o1'],['#efe1c6','o2'],['#e3d9e6','a2'],['#dfe8ee','a5']];
+$('closer').innerHTML=CL.map((c,i)=>'<div>'+bg(c[0],c[0],put({...byId(c[1]),id:'cl'+i},150,20,1.8,i%2?8:-8))+'</div>').join('');
+const PO=[['Guides','The Ultimate Guide to Choosing the Right Socks for Every Occasion','#e9e3dc','t3'],['Style','Socks in Kenya: The Complete Guide to Types, Prices, Sizes & Buying Online','#e3e7ec','a3'],['Tips','Styling Socks: 7 Easy Ways to Upgrade Your Outfit','#efe3d6','a4']];
+$('posts').innerHTML=PO.map((x,i)=>'<article class="post"><div class="pi">'+bg(x[2],x[2],put({...byId(x[3]),id:'po'+i},190,0,1.6,-6))+'<span class="pc">'+x[0]+'</span></div><h3>'+x[1]+'</h3><a class="more" href="#home" data-jump="blog">Continue reading</a></article>').join('');
+const RV=[['I absolutely love the quality of these socks! They’re super comfortable, stylish, and last wash after wash. My favorite purchase so far!','Michelle K'],['Finally found socks that don’t slip and feel amazing all day. Whether I’m at work or working out, these socks never disappoint!','Brian O'],['I love the trendy and unique designs! The Happy Socks collection is my go-to for adding personality to my outfits. Plus, fast delivery!','Sandra M']];
+$('revs').innerHTML=RV.map(r=>'<div class="rev"><div class="stars">★★★★★</div><p>“'+r[0]+'”</p><b>'+r[1]+'</b><small>Happy Client</small></div>').join('');
+function drawMenus(){
+  const mini=(id,el)=>{const c=TREE.find(t=>t.id===id);if(!$(el))return;$(el).innerHTML=c?'<li><a href="#shop" data-cat="'+c.id+'">All '+esc(c.n.toLowerCase())+'</a></li>'+c.s.map(x=>'<li><a href="#shop" data-cat="'+c.id+'/'+x.id+'">'+esc(x.n)+'</a></li>').join(''):''};mini('boxers','subB');mini('socks','subS');
+  if($('hcat')){const v=$('hcat').value;$('hcat').innerHTML='<option value="all">All Categories</option>'+TREE.map(t=>'<option value="'+t.id+'">'+esc(t.n)+'</option>').join('');$('hcat').value=TREE.some(t=>t.id===v)?v:'all'}
+  $('sub').innerHTML=TREE.map(c=>'<li><a href="#shop" data-cat="'+c.id+'">'+esc(c.n)+'</a>'+(c.s.length?'<ul>'+c.s.map(x=>'<li><a href="#shop" data-cat="'+c.id+'/'+x.id+'">'+esc(x.n)+'</a></li>').join('')+'</ul>':'')+'</li>').join('');
+  $('fcats').innerHTML=TREE.map(c=>'<li><a href="#shop" data-cat="'+c.id+'">'+esc(c.n)+'</a></li>').join('');
+  $('msub').innerHTML=TREE.map(c=>c.s.length?'<button class="acc" aria-expanded="false" data-acc>'+esc(c.n)+'<span aria-hidden="true">▾</span></button><div class="accp" hidden><a class="s2" href="#shop" data-cat="'+c.id+'">All '+esc(c.n.toLowerCase())+'</a>'+c.s.map(x=>'<a class="s2" href="#shop" data-cat="'+c.id+'/'+x.id+'">'+esc(x.n)+'</a>').join('')+'</div>':'<a href="#shop" data-cat="'+c.id+'">'+esc(c.n)+'</a>').join('');
+}
+let cat='all',q='',sort='pop';
+function render(){
+  const t=q.trim().toLowerCase();
+  if(cat!=='all'&&!findCat(cat).top)cat='all';
+  const top=cat.split('/')[0],tc=findCat(top).top;
+  $('chips').innerHTML=[['all','All products'],...TREE.map(c=>[c.id,c.n])].map(([k,v])=>'<button class="chip" data-chip="'+k+'" aria-pressed="'+(k===top||(k==='all'&&cat==='all'))+'">'+esc(v)+'</button>').join('');
+  $('subchips').innerHTML=tc&&tc.s.length?[[top,'All '+tc.n.toLowerCase()],...tc.s.map(x=>[top+'/'+x.id,x.n])].map(([k,v])=>'<button class="chip" data-chip="'+k+'" aria-pressed="'+(k===cat)+'">'+esc(v)+'</button>').join(''):'';
+  $('subchips').hidden=!(tc&&tc.s.length);
+  let list=P.filter(p=>inCat(p,cat)&&(!t||(p.n+' '+catLabel(p)).toLowerCase().includes(t)));
+  list.sort(sort==='lo'?(x,y)=>x.p-y.p:sort==='hi'?(x,y)=>y.p-x.p:(x,y)=>y.pop-x.pop);
+  $('shopTitle').textContent=cat==='all'?'Shop':catName(cat);
+  $('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+(t?'No products were found matching “'+esc(q)+'”.':'New styles in this category are coming soon. <a href="#shop" data-cat="all">See all products</a>.')+'</div>';
+}
+function drawCards(){$('trending').innerHTML=TREND.map(id=>card(byId(id))).join('');$('newin').innerHTML=P.filter(p=>p.nw).map(card).join('');render()}
+function setCat(c){cat=c;render()}
+['chips','subchips'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(b)setCat(b.dataset.chip)}));
+/* category editor (prototype: saves in this browser only) */
+let draft=null;
+const slug=n=>(n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cat')+'-'+Math.random().toString(36).slice(2,6);
+function openEditor(){draft=structuredClone(TREE);drawEditor();show('em')}
+function drawEditor(){
+  $('ebox').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="ed"><h2>Edit shop categories</h2><p class="small">Rename, add, remove or reorder categories and subcategories. Products in a removed category stay in the shop under All products.</p>'+
+  draft.map((c,i)=>'<div class="ecat"><div class="erow top"><input aria-label="Category name" data-ec="'+i+'" value="'+esc(c.n)+'"><button class="mv" data-emv="'+i+'" data-d="-1" aria-label="Move up">↑</button><button class="mv" data-emv="'+i+'" data-d="1" aria-label="Move down">↓</button><button class="del" data-edel="'+i+'" aria-label="Remove category">×</button></div>'+
+   '<div class="esubs">'+c.s.map((x,j)=>'<div class="erow"><input aria-label="Subcategory name" data-es="'+i+'/'+j+'" value="'+esc(x.n)+'"><button class="del" data-esdel="'+i+'/'+j+'" aria-label="Remove subcategory">×</button></div>').join('')+
+   '<button class="addsub" data-eadd="'+i+'">+ Add subcategory</button></div></div>').join('')+
+  '<button class="btn out" data-eaddtop style="margin:4px 0 16px">+ Add category</button><p class="err" id="eerr"></p>'+
+  '<div class="ebar"><button class="btn" data-esave>Save changes</button><button class="btn out" data-close>Cancel</button><button class="btn out" data-ereset style="margin-left:auto">Restore original list</button></div>'+
+  '<p class="small">In this prototype, changes are saved in this browser only. On the live shop you would edit categories in the shop\'s admin area.</p></div>';
+}
+$('ebox').addEventListener('input',e=>{const t=e.target;if(t.dataset.ec)draft[t.dataset.ec].n=t.value;if(t.dataset.es){const [i,j]=t.dataset.es.split('/');draft[i].s[j].n=t.value}});
+$('ebox').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.edel!==undefined){draft.splice(+t.dataset.edel,1);drawEditor()}
+  if(t.dataset.esdel){const [i,j]=t.dataset.esdel.split('/');draft[i].s.splice(j,1);drawEditor()}
+  if(t.dataset.eadd!==undefined){draft[t.dataset.eadd].s.push({id:slug('new'),n:''});drawEditor();const ins=$('ebox').querySelectorAll('[data-es^="'+t.dataset.eadd+'/"]');ins[ins.length-1].focus()}
+  if(t.dataset.emv!==undefined){const i=+t.dataset.emv,k=i+ +t.dataset.d;if(k>=0&&k<draft.length){[draft[i],draft[k]]=[draft[k],draft[i]];drawEditor()}}
+  if(t.hasAttribute('data-eaddtop')){draft.push({id:slug('new'),n:'',s:[]});drawEditor();const ins=$('ebox').querySelectorAll('[data-ec]');ins[ins.length-1].focus()}
+  if(t.hasAttribute('data-ereset')){draft=structuredClone(DEFCATS);drawEditor()}
+  if(t.hasAttribute('data-esave')){
+    draft.forEach(c=>{c.n=c.n.trim();c.s=c.s.filter(x=>x.n.trim()).map(x=>({id:x.id,n:x.n.trim()}))});
+    if(draft.some(c=>!c.n)){$('eerr').textContent='Every category needs a name. Remove empty ones or give them a name.';return}
+    TREE=draft;save('vcl_cats',TREE);drawMenus();drawCards();hide();toast('Categories saved');
+  }
+});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+$('sort').addEventListener('change',e=>{sort=e.target.value;render()});
+$('searchBtn').addEventListener('click',()=>{location.hash='shop';setTimeout(()=>$('hq').focus(),80)});
+let selSize=null,selQty=1;
+/* ===== Product details: description, info, reviews, related ===== */
+const SEO={"a1": {"name": "Ankle Socks – Black patterned print", "short": "Comfortable cotton-blend ankle socks in a black patterned print. One size fits shoe sizes 40 to 45.", "long": ["Add a touch of style to every step with our black patterned print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Black Patterned Print | Viro Closet Kenya", "desc": "Buy black patterned print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/ankle-socks-black-patterned-print/", "live": 1}, "a2": {"name": "Ankle Socks – Black small blocks patterned print", "short": "Comfortable cotton-blend ankle socks in a black small blocks patterned print. One size fits shoe sizes 40 to 45.", "long": ["Add a touch of style to every step with our black small blocks patterned print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Black Small Blocks Patterned Print | Viro Closet", "desc": "Buy black small blocks patterned print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/ankle-socks-black-small-blocjs-patterned-print/", "live": 1}, "a3": {"name": "Ankle Socks – Green, cream argyle print", "short": "Comfortable cotton-blend ankle socks in a green, cream argyle print. One size fits shoe sizes 40 to 45.", "long": ["Add a touch of style to every step with our green, cream argyle print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Green, Cream Argyle Print | Viro Closet Kenya", "desc": "Buy green, cream argyle print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/ankle-socks-greencream-argyle-print/", "live": 1}, "a4": {"name": "Ankle Socks – Red patterned print", "short": "Comfortable cotton-blend ankle socks in a red patterned print. One size fits shoe sizes 40 to 45.", "long": ["Add a touch of style to every step with our red patterned print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Red Patterned Print | Viro Closet Kenya", "desc": "Buy red patterned print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/ankle-socks-red-patterned-print/", "live": 1}, "a5": {"name": "Ankle Socks – Grey, green argyle print", "short": "Comfortable cotton-blend ankle socks in a grey, green argyle print. One size fits shoe sizes 40 to 45.", "long": ["Add a touch of style to every step with our grey, green argyle print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Grey, Green Argyle Print | Viro Closet Kenya", "desc": "Buy grey, green argyle print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/ankle-socks-greygreen-argyle-print/", "live": 1}, "o1": {"name": "Boat Socks – Navy grey striped print", "short": "Low-cut boat socks in navy grey striped print that stay hidden in loafers and sneakers. One size 40 to 45.", "long": ["Our navy grey striped print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 40 to 45. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Navy Grey Striped Print | Viro Closet Kenya", "desc": "Navy grey striped print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/boat-socks-navy-grey-striped-print/"}, "o2": {"name": "Boat Socks – Brown, navy polka dot", "short": "Low-cut boat socks in brown, navy polka dot that stay hidden in loafers and sneakers. One size 40 to 45.", "long": ["Our brown, navy polka dot boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 40 to 45. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Brown, Navy Polka Dot | Viro Closet Kenya", "desc": "Brown, navy polka dot boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 40-45. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/boat-socks-brown-navy-polka-dot/"}, "t1": {"name": "8cm wide cotton tie – Black", "short": "Classic 8cm wide cotton tie in black. Knots neatly for the office, weddings and events.", "long": ["Our black cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.", "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.", "Dry clean or gentle hand wash. Hang to keep its shape."], "tags": ["mens ties", "cotton tie", "8cm tie", "neckties Kenya", "office tie", "wedding tie"], "title": "Black Cotton Tie 8cm | Viro Closet Kenya", "desc": "Buy a black 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/8cm-wide-cotton-tie-black/", "live": 1}, "t2": {"name": "8cm wide cotton tie – Green", "short": "Classic 8cm wide cotton tie in green. Knots neatly for the office, weddings and events.", "long": ["Our green cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.", "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.", "Dry clean or gentle hand wash. Hang to keep its shape."], "tags": ["mens ties", "cotton tie", "8cm tie", "neckties Kenya", "office tie", "wedding tie"], "title": "Green Cotton Tie 8cm | Viro Closet Kenya", "desc": "Buy a green 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/8cm-wide-cotton-tie-green/", "live": 1}, "t3": {"name": "8cm wide cotton tie – Maroon", "short": "Classic 8cm wide cotton tie in maroon. Knots neatly for the office, weddings and events.", "long": ["Our maroon cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.", "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.", "Dry clean or gentle hand wash. Hang to keep its shape."], "tags": ["mens ties", "cotton tie", "8cm tie", "neckties Kenya", "office tie", "wedding tie"], "title": "Maroon Cotton Tie 8cm | Viro Closet Kenya", "desc": "Buy a maroon 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/8cm-wide-cotton-tie-maroon/", "live": 1}, "t4": {"name": "8cm wide cotton tie – Multicoloured", "short": "Classic 8cm wide cotton tie in multicoloured. Knots neatly for the office, weddings and events.", "long": ["Our multicoloured cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.", "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.", "Dry clean or gentle hand wash. Hang to keep its shape."], "tags": ["mens ties", "cotton tie", "8cm tie", "neckties Kenya", "office tie", "wedding tie"], "title": "Multicoloured Cotton Tie 8cm | Viro Closet Kenya", "desc": "Buy a multicoloured 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/8cm-wide-cotton-tie-multicoloured/", "live": 1}, "t5": {"name": "8cm wide cotton tie – Navy", "short": "Classic 8cm wide cotton tie in navy. Knots neatly for the office, weddings and events.", "long": ["Our navy cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.", "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.", "Dry clean or gentle hand wash. Hang to keep its shape."], "tags": ["mens ties", "cotton tie", "8cm tie", "neckties Kenya", "office tie", "wedding tie"], "title": "Navy Cotton Tie 8cm | Viro Closet Kenya", "desc": "Buy a navy 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/8cm-wide-cotton-tie-navy/", "live": 1}, "l1": {"name": "2 in 1 soft leather belt – Black/dark brown", "short": "Reversible 2 in 1 soft leather belt, black/dark brown. One belt for all your shoes. Waist 32 to 42.", "long": ["Get two belts in one with our reversible soft leather belt in black/dark brown. Simply turn the buckle to switch colours and match any pair of shoes.", "The soft leather is comfortable to wear all day and works with both formal and casual trousers.", "Available in waist sizes 32 to 42 inches."], "tags": ["leather belt", "reversible belt", "2 in 1 belt", "mens belts Kenya", "black and brown belt", "office belt"], "title": "2 in 1 Leather Belt Black/Dark Brown | Viro Closet", "desc": "Reversible 2 in 1 soft leather belt, black/dark brown, at KSh 1,500. Two colours in one, waist 32-42. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/2-in-1-soft-leather-belts-black-dark-brown/", "live": 1}, "l2": {"name": "2 in 1 soft leather belt – Black/light brown", "short": "Reversible 2 in 1 soft leather belt, black/light brown. One belt for all your shoes. Waist 32 to 42.", "long": ["Get two belts in one with our reversible soft leather belt in black/light brown. Simply turn the buckle to switch colours and match any pair of shoes.", "The soft leather is comfortable to wear all day and works with both formal and casual trousers.", "Available in waist sizes 32 to 42 inches."], "tags": ["leather belt", "reversible belt", "2 in 1 belt", "mens belts Kenya", "black and brown belt", "office belt"], "title": "2 in 1 Leather Belt Black/Light Brown | Viro Closet", "desc": "Reversible 2 in 1 soft leather belt, black/light brown, at KSh 1,500. Two colours in one, waist 32-42. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/2-in-1-soft-leather-belts-black-light-brown/", "live": 1}, "u1": {"name": "3 pack mens round neck undershirts – Mixed colours", "short": "A 3 pack of soft cotton round neck undershirts in mixed colours. Sizes S to XXL.", "long": ["Our 3 pack of round neck undershirts is made from soft, breathable cotton that feels good against your skin.", "Wear them under your shirts to absorb sweat and keep your shirts looking fresh for longer, or on their own around the house.", "Available in sizes S, M, L, XL and XXL. Machine wash warm."], "tags": ["undershirts", "mens undershirts", "round neck undershirt", "cotton undershirt", "3 pack undershirts", "undershirts Kenya"], "title": "3 Pack Round Neck Undershirts | Viro Closet", "desc": "3 pack mens round neck cotton undershirts, mixed colours, at KSh 2,500. Sizes S-XXL. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/3-pack-mens-round-neck-undershirts-mixed-colours-4/", "live": 1}, "u2": {"name": "3 pack mens round neck vest – White", "short": "A 3 pack of white cotton round neck vests. Light and cool. Sizes S to XXL.", "long": ["Stay cool with our 3 pack of white round neck vests. Light, sleeveless and made from breathable cotton.", "Ideal under shirts on warm days, for the gym, or for relaxing at home.", "Available in sizes S, M, L, XL and XXL. Machine wash warm."], "tags": ["mens vests", "white vest", "cotton vest", "sleeveless vest", "3 pack vests", "vests Kenya"], "title": "3 Pack White Round Neck Vests | Viro Closet", "desc": "3 pack white cotton round neck vests for men at KSh 1,500. Light, cool, sizes S-XXL. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/3-pack-mens-round-neck-vest-white-4/", "live": 1}, "h1": {"name": "Happy Socks – Yellow smiley print", "short": "Bright, fun happy socks with a yellow smiley print. Soft cotton blend, one size 40 to 45.", "long": ["Show off your personality with our yellow smiley print happy socks. Bold colours and playful patterns make any outfit more fun, at work or on the weekend.", "Made from a soft, breathable cotton blend with a reinforced heel and toe, they are as comfortable as they are eye-catching. They also make a great gift.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["happy socks", "fun socks", "colourful socks", "novelty socks", "gift for him", "socks Kenya"], "title": "Happy Socks Yellow Smiley Print | Viro Closet Kenya", "desc": "Fun yellow smiley print happy socks for men at KSh 400. Bright, comfortable and a great gift. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/happy-socks-yellow-smiley-print/"}, "h2": {"name": "Happy Socks – Red polka dot", "short": "Bright, fun happy socks with a red polka dot. Soft cotton blend, one size 40 to 45.", "long": ["Show off your personality with our red polka dot happy socks. Bold colours and playful patterns make any outfit more fun, at work or on the weekend.", "Made from a soft, breathable cotton blend with a reinforced heel and toe, they are as comfortable as they are eye-catching. They also make a great gift.", "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."], "tags": ["happy socks", "fun socks", "colourful socks", "novelty socks", "gift for him", "socks Kenya"], "title": "Happy Socks Red Polka Dot | Viro Closet Kenya", "desc": "Fun red polka dot happy socks for men at KSh 400. Bright, comfortable and a great gift. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/happy-socks-red-polka-dot/"}, "f1": {"name": "Official Socks – Navy", "short": "Smart plain navy official socks for suits and office shoes. Mid-calf, one size 40 to 45.", "long": ["Complete your office look with our navy official socks. Their clean, plain finish goes with suits, trousers and formal shoes.", "Mid-calf length means no skin shows when you sit or cross your legs. The soft, breathable fabric keeps you comfortable through long working days.", "One size fits shoe sizes 40 to 45. Machine wash cold."], "tags": ["official socks", "dress socks", "office socks", "formal socks", "mens socks Kenya", "socks Nairobi"], "title": "Official Socks Navy | Viro Closet Kenya", "desc": "Navy official dress socks for men at KSh 500. Plain, mid-calf and comfortable for the office. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/official-socks-navy/"}, "f2": {"name": "Official Socks – Black", "short": "Smart plain black official socks for suits and office shoes. Mid-calf, one size 40 to 45.", "long": ["Complete your office look with our black official socks. Their clean, plain finish goes with suits, trousers and formal shoes.", "Mid-calf length means no skin shows when you sit or cross your legs. The soft, breathable fabric keeps you comfortable through long working days.", "One size fits shoe sizes 40 to 45. Machine wash cold."], "tags": ["official socks", "dress socks", "office socks", "formal socks", "mens socks Kenya", "socks Nairobi"], "title": "Official Socks Black | Viro Closet Kenya", "desc": "Black official dress socks for men at KSh 500. Plain, mid-calf and comfortable for the office. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/official-socks-black/"}, "x1": {"name": "Fitted Boxers – Charcoal", "short": "Fitted charcoal boxers in soft stretch cotton. Sizes S to XXL.", "long": ["Our charcoal fitted boxers have a close, supportive fit that stays in place all day.", "Made from soft cotton with stretch, with a comfortable waistband that does not dig in or roll down.", "Available in sizes S, M, L, XL and XXL. Machine wash warm with similar colours."], "tags": ["mens boxers", "fitted boxers", "cotton boxers", "underwear Kenya", "boxers Nairobi", "mens underwear"], "title": "Fitted Boxers Charcoal | Viro Closet", "desc": "Fitted charcoal boxers for men at KSh 850. Soft stretch cotton, sizes S-XXL. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/fitted-boxers-charcoal/"}, "x2": {"name": "Loose Fit Boxers – Navy", "short": "Loose fit navy boxers in soft stretch cotton. Sizes S to XXL.", "long": ["Our navy loose fit boxers have a relaxed, airy cut that keeps you cool all day.", "Made from soft cotton with stretch, with a comfortable waistband that does not dig in or roll down.", "Available in sizes S, M, L, XL and XXL. Machine wash warm with similar colours."], "tags": ["mens boxers", "loose fit boxers", "cotton boxers", "underwear Kenya", "boxers Nairobi", "mens underwear"], "title": "Loose Fit Boxers Navy | Viro Closet", "desc": "Loose fit navy boxers for men at KSh 850. Soft stretch cotton, sizes S-XXL. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/loose-fit-boxers-navy/"}, "g1": {"name": "Viro Closet Gift Voucher", "short": "Let them choose. A gift voucher from KSh 1,500, valid for 3 months, to spend in our Comet Mall shop.", "long": ["Not sure what to buy? A Viro Closet gift voucher lets them pick their favourite socks, ties, belts, boxers and more.", "You choose the value, from KSh 1,500. We email the voucher on the date you choose, such as a birthday, or you can collect it at our shop.", "Vouchers are valid for 3 months from the day of purchase and can be spent in store only, at Comet Mall, Monrovia St, 2nd floor, room 23, Nairobi. They cannot be used online."], "tags": ["gift voucher", "gift card", "gift for him", "birthday gift Kenya", "Viro Closet voucher", "Nairobi gift shop"], "title": "Gift Voucher from KSh 1,500 | Viro Closet", "desc": "Viro Closet gift voucher from KSh 1,500, emailed or collected. Valid 3 months, to spend in our Comet Mall shop in Nairobi.", "url": "https://www.virocloset.co.ke/product/viro-closet-gift-voucher/"}, "r1": {"name": "Ankle Socks – Navy & cream cloudy print", "short": "Comfortable cotton-blend ankle socks in a navy & cream cloudy print. One size fits shoe sizes 38 to 44.", "long": ["Add a touch of style to every step with our navy & cream cloudy print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 38 to 44. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Navy & Cream Cloudy Print | Viro Closet Kenya", "desc": "Buy navy & cream cloudy print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/liner-socks/", "live": 1}, "r2": {"name": "Ankle Socks – Red, blue shark print", "short": "Comfortable cotton-blend ankle socks in a red, blue shark print. One size fits shoe sizes 38 to 44.", "long": ["Add a touch of style to every step with our red, blue shark print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.", "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.", "One size fits shoe sizes 38 to 44. Machine wash cold, inside out."], "tags": ["ankle socks", "mens ankle socks", "patterned socks", "socks Kenya", "socks Nairobi", "buy socks online Kenya"], "title": "Ankle Socks Red, Blue Shark Print | Viro Closet Kenya", "desc": "Buy red, blue shark print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/ankle-socks/", "live": 1}, "r3": {"name": "Boat Socks – Black & light blue ball flowers", "short": "Low-cut boat socks in black & light blue ball flowers that stay hidden in loafers and sneakers. One size 38 to 44.", "long": ["Our black & light blue ball flowers boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 38 to 44. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Black & Light Blue Ball Flowers | Viro Closet", "desc": "Black & light blue ball flowers boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/liner-socks-3/", "live": 1}, "r4": {"name": "Boat Socks – Black & blue triangle print", "short": "Low-cut boat socks in black & blue triangle print that stay hidden in loafers and sneakers. One size 38 to 44.", "long": ["Our black & blue triangle print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 38 to 44. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Black & Blue Triangle Print | Viro Closet Kenya", "desc": "Black & blue triangle print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/liner-socks-8/", "live": 1}, "r5": {"name": "Boat Socks – Black and white striped print", "short": "Low-cut boat socks in black and white striped print that stay hidden in loafers and sneakers. One size 38 to 44.", "long": ["Our black and white striped print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 38 to 44. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Black And White Striped Print | Viro Closet Kenya", "desc": "Black and white striped print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/black-and-white-striped-liner-socks/", "live": 1}, "r6": {"name": "Boat Socks – Black low battery print", "short": "Low-cut boat socks in black low battery print that stay hidden in loafers and sneakers. One size 38 to 44.", "long": ["Our black low battery print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 38 to 44. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Black Low Battery Print | Viro Closet Kenya", "desc": "Black low battery print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/low-battery-liner-socks/", "live": 1}, "r7": {"name": "Boat Socks – Black polka dot", "short": "Low-cut boat socks in black polka dot that stay hidden in loafers and sneakers. One size 38 to 44.", "long": ["Our black polka dot boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.", "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.", "One size fits shoe sizes 38 to 44. Machine wash cold."], "tags": ["boat socks", "no show socks", "loafer socks", "low cut socks", "socks Kenya", "socks Nairobi"], "title": "Boat Socks Black Polka Dot | Viro Closet Kenya", "desc": "Black polka dot boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.", "url": "https://www.virocloset.co.ke/product/liner-socks-2/", "live": 1}};
+const DOC_T=document.title,DOC_D=(document.querySelector('meta[name=description]')||{}).content||'';
+/* ===== Store admin: add and edit products with SEO ===== */
+const KIND={socks:'socks',neckties:'ties',belts:'belts',boxers:'boxers',undershirts:'undershirts',vests:'vests',caps:'caps',vouchers:'voucher'};
+const slugify=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let ADM=load('vcl_admin',{add:[],edit:{}});
+function applyAdmin(){
+  ADM.add.forEach(x=>{if(!byId(x.id))P.push(Object.assign({},x))});
+  Object.entries(ADM.edit).forEach(([id,e])=>{const p=byId(id);if(p)Object.assign(p,e.p)});
+  Object.entries(ADM.edit).concat(ADM.add.map(x=>[x.id,{seo:x.seo}])).forEach(([id,e])=>{if(e.seo)SEO[id]=Object.assign({},SEO[id]||{},e.seo,{name:byId(id).n})});
+}
+applyAdmin();
+let aSel=null;
+function catOpts(sel){return TREE.map(t=>'<option value="'+t.id+'"'+(sel===t.id?' selected':'')+'>'+esc(t.n)+'</option>'+t.s.map(s=>'<option value="'+t.id+'/'+s.id+'"'+(sel===t.id+'/'+s.id?' selected':'')+'>&nbsp;&nbsp;'+esc(t.n)+' › '+esc(s.n)+'</option>').join('')).join('')}
+function drawAdmin(){
+  const list=P.filter(p=>p.k!=='voucher');
+  if(aSel==='zones')return drawZones(list);
+  if(aSel==='disc')return drawDisc(list);
+  const p=aSel==='new'?{id:'',n:'',p:'',cat:'socks/happy',a:'#1c2b4f',b:'#fbbc34',pt:'stripes',s:null}:aSel?byId(aSel):null;
+  const S=p&&SEO[p.id]||{short:'',long:[],tags:[],title:'',desc:'',url:''};
+  $('adm').innerHTML='<div class="adm"><div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" data-adm="new">+ Add new product</button><button class="btn out" data-edit-cats>Edit categories</button><button class="btn out" data-adm="zones">Delivery fees</button><button class="btn out" data-adm="disc">Discount codes</button></div>'+
+   '<p class="small">'+list.length+' products. Click one to edit it.</p><div class="alist">'+list.map(x=>'<button class="arow" data-aedit="'+x.id+'" aria-current="'+(aSel===x.id)+'"><span class="mini">'+art(x,'')+'</span><span><b>'+esc(x.n)+'</b><span class="small">'+esc(catLabel(x))+'</span></span><span>'+ks(x.p)+'</span></button>').join('')+'</div></div>'+
+   '<div>'+(!p?'<div class="loyal" style="padding:20px"><b>Add or edit a product</b><br>Choose a product on the left, or press <b>Add new product</b>. Each product has its details, descriptions and SEO settings in one form.</div>':
+   '<form class="aform" id="aform" novalidate><h2 style="margin-top:0">'+(aSel==='new'?'Add new product':'Edit product')+'</h2>'+
+   '<fieldset><legend>Product details</legend><label for="ap-n">Product name *</label><input id="ap-n" value="'+esc(p.n)+'">'+
+   '<div class="row3"><div><label for="ap-cat">Category *</label><select id="ap-cat">'+catOpts(p.cat)+'</select></div><div><label for="ap-p">Price (KSh) *</label><input id="ap-p" type="number" min="1" inputmode="numeric" value="'+esc(p.p)+'"></div></div>'+
+   '<label for="ap-s">Sizes (separate with commas, leave empty for one size)</label><input id="ap-s" placeholder="S, M, L, XL, XXL" value="'+esc(p.s&&p.s.length>1?p.s.join(', '):'')+'">'+
+   '<div class="row3"><div><label for="ap-a">Main colour (for the picture)</label><input id="ap-a" type="color" value="'+esc(p.a||'#1c2b4f')+'"></div><div><label for="ap-b">Second colour</label><input id="ap-b" type="color" value="'+esc(p.b||'#fbbc34')+'"></div></div>'+
+   '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="ap-nw" style="width:20px;min-height:20px"'+(p.nw?' checked':'')+'> Show in New Arrivals</label><p class="small">On the real site you upload product photos here.</p></fieldset>'+
+   '<fieldset><legend>Descriptions</legend><label for="ap-short">Short description <span class="cnt" id="c-short"></span></label><textarea id="ap-short" rows="2" placeholder="One or two lines shown under the price">'+esc(S.short||'')+'</textarea>'+
+   '<label for="ap-long">Long description (leave a blank line between paragraphs)</label><textarea id="ap-long" rows="6" placeholder="Shown in the Description tab">'+esc((S.long||[]).join('\n\n'))+'</textarea></fieldset>'+
+   '<fieldset><legend>SEO</legend><p class="small" style="margin-top:0">Preview on Google:</p><div class="serp" id="aserp"></div>'+
+   '<label for="ap-title">Meta title <span class="cnt" id="c-title"></span></label><input id="ap-title" value="'+esc(S.title||'')+'">'+
+   '<label for="ap-desc">Meta description <span class="cnt" id="c-desc"></span></label><textarea id="ap-desc" rows="3">'+esc(S.desc||'')+'</textarea>'+
+   '<label for="ap-url">Meta URL</label><input id="ap-url" value="'+esc(S.url||'')+'" placeholder="Filled in from the product name">'+
+   '<label for="ap-tags">Meta tags (keywords, separate with commas)</label><input id="ap-tags" value="'+esc((S.tags||[]).join(', '))+'"></fieldset>'+
+   '<div class="err" id="aerr"></div><button class="btn big" type="submit">'+(aSel==='new'?'Add product to shop':'Save changes')+'</button> <button class="btn out" type="button" data-adm="cancel">Cancel</button>'+
+   (aSel!=='new'&&p.id.startsWith('n')?' <button class="btn out" type="button" data-adm="del" style="color:var(--pink);border-color:var(--pink)">Remove product</button>':'')+
+   '<p class="small">Saved in this browser only (prototype).</p></form>')+'</div></div>';
+  if(p)aPreview();
+}
+function drawDisc(list){
+  const st=d=>!d.on?'Paused':d.exp&&d.exp<ymd(new Date())?'Expired':d.limit&&d.used>=d.limit?'Used up':'Active';
+  $('adm').innerHTML='<div class="adm"><div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" data-adm="new">+ Add new product</button><button class="btn out" data-edit-cats>Edit categories</button><button class="btn out" data-adm="zones">Delivery fees</button><button class="btn out" data-adm="disc" aria-pressed="true">Discount codes</button></div><p class="small">'+list.length+' products. Click one to edit it.</p><div class="alist">'+list.map(x=>'<button class="arow" data-aedit="'+x.id+'"><span class="mini">'+art(x,'')+'</span><span><b>'+esc(x.n)+'</b><span class="small">'+esc(catLabel(x))+'</span></span><span>'+ks(x.p)+'</span></button>').join('')+'</div></div>'+
+  '<div class="aform"><h2 style="margin-top:0">Discount codes</h2><p class="small">Create a code, share it with customers (SMS, Instagram, WhatsApp), and they type it at checkout. Codes work on shop products, not on gift vouchers or delivery fees.</p>'+
+  (DISC.length?'<table class="tinfo"><tr><th style="width:auto">Code</th><th style="width:auto">Discount</th><th style="width:auto">Status</th><th style="width:auto"></th></tr>'+DISC.map((d,i)=>'<tr><td><b style="color:#000">'+esc(d.code)+'</b>'+(d.note?'<br><span class="small">'+esc(d.note)+'</span>':'')+'</td><td>'+discTxt(d)+(d.min?'<br><span class="small">Min. order '+ks(d.min).replace('.00','')+'</span>':'')+(d.exp?'<br><span class="small">Until '+dNice(d.exp)+'</span>':'')+'</td><td>'+st(d)+'<br><span class="small">Used '+(d.used||0)+(d.limit?' of '+d.limit:'')+' times</span></td><td style="white-space:nowrap"><button type="button" class="btn out" data-dtog="'+i+'" style="padding:6px 10px;min-height:0">'+(d.on?'Pause':'Turn on')+'</button> <button type="button" class="btn out" data-ddel="'+i+'" aria-label="Delete code" style="padding:6px 10px;min-height:0">×</button></td></tr>').join('')+'</table>':'<p>No codes yet.</p>')+
+  '<fieldset style="margin-top:18px"><legend>Create a discount code</legend><div class="row3"><div><label for="dc-code">Code *</label><input id="dc-code" placeholder="e.g. XMAS20" style="text-transform:uppercase" autocomplete="off"></div><div><label for="dc-note">Note for you (optional)</label><input id="dc-note" placeholder="e.g. Christmas promo"></div></div>'+
+  '<div class="row3"><div><label for="dc-type">Type of discount</label><select id="dc-type"><option value="pct">Percentage off (%)</option><option value="fix">Fixed amount off (KSh)</option></select></div><div><label for="dc-val">Value *</label><input id="dc-val" type="number" min="1" inputmode="numeric" placeholder="e.g. 20"></div></div>'+
+  '<div class="row3"><div><label for="dc-min">Minimum order (KSh, optional)</label><input id="dc-min" type="number" min="0" inputmode="numeric" placeholder="0"></div><div><label for="dc-exp">Expiry date (optional)</label><input id="dc-exp" type="date" min="'+ymd(new Date())+'"></div></div>'+
+  '<label for="dc-lim">Maximum number of uses (optional, leave empty for unlimited)</label><input id="dc-lim" type="number" min="1" inputmode="numeric" style="max-width:200px">'+
+  '<div class="err" id="dcerr"></div><button type="button" class="btn big" data-adm="dsave">Create code</button></fieldset><p class="small">Saved in this browser only (prototype).</p></div></div>';
+}
+$('adm').addEventListener('click',e=>{const b=e.target.closest('[data-adm="disc"],[data-adm="dsave"],[data-dtog],[data-ddel]');if(!b)return;
+  if(b.dataset.adm==='disc'){aSel='disc';drawAdmin();return}
+  if(b.dataset.dtog!==undefined){const d=DISC[+b.dataset.dtog];d.on=d.on?0:1;save('vcl_disc',DISC);drawAdmin();toast(d.on?'Code turned on':'Code paused');return}
+  if(b.dataset.ddel!==undefined){DISC.splice(+b.dataset.ddel,1);save('vcl_disc',DISC);drawAdmin();toast('Code deleted');return}
+  const code=$('dc-code').value.trim().toUpperCase().replace(/\s+/g,''),type=$('dc-type').value,val=Math.round(+$('dc-val').value),min=Math.max(0,Math.round(+$('dc-min').value||0)),exp=$('dc-exp').value,lim=Math.max(0,Math.round(+$('dc-lim').value||0));
+  const er=!code?'Please enter a code.':!/^[A-Z0-9_-]{3,20}$/.test(code)?'Use 3 to 20 letters or numbers, no spaces.':DISC.some(d=>d.code===code)?'That code already exists.':!(val>0)?'Please enter the discount value.':type==='pct'&&val>90?'A percentage discount can be at most 90%.':'';
+  if(er){$('dcerr').textContent=er;return}
+  DISC.unshift({code,type,val,min,exp,limit:lim,used:0,on:1,note:$('dc-note').value.trim()});save('vcl_disc',DISC);drawAdmin();toast('Code '+code+' created');
+});
+let zDraft=null;
+function drawZones(list){
+  zDraft=zDraft||structuredClone(ZONES);
+  const row=(z,i)=>'<tr><td><input data-z="'+i+'" data-f="1" value="'+esc(z[1])+'" aria-label="Areas"'+(z[4]==='p'?' readonly':'')+'></td><td><input data-z="'+i+'" data-f="2" type="number" min="0" step="50" value="'+z[2]+'" aria-label="Fee"></td><td><input data-z="'+i+'" data-f="3" value="'+esc(z[3])+'" aria-label="Delivery time"></td><td>'+(z[4]==='n'?'<button type="button" class="btn out" data-zdel="'+i+'" aria-label="Remove zone" style="padding:6px 10px;min-height:0">×</button>':'')+'</td></tr>';
+  const sec=(k,l,note)=>'<h3 style="margin:18px 0 6px">'+l+'</h3>'+(note?'<p class="small" style="margin:0 0 6px">'+note+'</p>':'')+'<table class="tinfo ztab"><colgroup><col><col style="width:100px"><col style="width:150px"><col style="width:52px"></colgroup><tr><th>Areas</th><th>Fee (KSh)</th><th>Delivery time</th><th></th></tr>'+zDraft.map((z,i)=>[z,i]).filter(([z])=>(z[4]||'n')===k).map(([z,i])=>row(z,i)).join('')+'</table>';
+  $('adm').innerHTML='<div class="adm"><div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" data-adm="new">+ Add new product</button><button class="btn out" data-edit-cats>Edit categories</button><button class="btn out" data-adm="zones" aria-pressed="true">Delivery fees</button><button class="btn out" data-adm="disc">Discount codes</button></div><p class="small">'+list.length+' products. Click one to edit it.</p><div class="alist">'+list.map(x=>'<button class="arow" data-aedit="'+x.id+'"><span class="mini">'+art(x,'')+'</span><span><b>'+esc(x.n)+'</b><span class="small">'+esc(catLabel(x))+'</span></span><span>'+ks(x.p)+'</span></button>').join('')+'</div></div>'+
+  '<div class="aform"><h2 style="margin-top:0">Delivery fees</h2><p class="small">Shoppers pick their area at checkout and the fee is added to their order. The Nairobi areas below are examples grouped by distance from Comet Mall: change them to match your riders\' prices.</p>'+
+  sec('n','Within Nairobi','Fees from KSh 250 to 1,200 depending on the area.')+'<button type="button" class="btn out" data-adm="zadd" style="margin-top:10px">+ Add Nairobi area</button>'+sec('o','Outside Nairobi','One flat fee for courier delivery to any town.')+sec('p','Pick up','Free collection from the shop.')+
+  '<div class="err" id="zerr"></div><button class="btn big" data-adm="zsave">Save delivery fees</button> <button class="btn out" data-adm="zreset">Reset to examples</button> <button class="btn out" data-adm="cancel">Cancel</button><p class="small">Saved in this browser only (prototype).</p></div></div>';
+}
+$('adm').addEventListener('change',e=>{const t=e.target;if(t.dataset.z!==undefined&&zDraft){const f=+t.dataset.f;zDraft[+t.dataset.z][f]=f===2?Math.max(0,Math.round(+t.value||0)):t.value}});
+$('adm').addEventListener('click',e=>{const b=e.target.closest('[data-adm],[data-zdel]');if(!b||aSel!=='zones'&&b.dataset.adm!=='zones')return;
+  document.querySelectorAll('#adm [data-z]').forEach(t=>{const f=+t.dataset.f;zDraft[+t.dataset.z][f]=f===2?Math.max(0,Math.round(+t.value||0)):t.value});
+  if(b.dataset.zdel!==undefined){zDraft.splice(+b.dataset.zdel,1);drawZones(P.filter(p=>p.k!=='voucher'));return}
+  const a=b.dataset.adm;
+  if(a==='zones'){aSel='zones';zDraft=null;drawAdmin();return}
+  if(a==='zadd'){const at=zDraft.map(z=>z[4]||'n').lastIndexOf('n')+1;zDraft.splice(at,0,['z'+Date.now().toString(36),'New area',500,'Same day','n']);drawZones(P.filter(p=>p.k!=='voucher'));return}
+  if(a==='zreset'){zDraft=structuredClone(DEFZONES);drawZones(P.filter(p=>p.k!=='voucher'));return}
+  if(a==='zsave'){const bad=zDraft.find(z=>!String(z[1]).trim());if(bad){$('zerr').textContent='Every zone needs area names.';return}
+    ZONES=structuredClone(zDraft);save('vcl_zones',ZONES);zDraft=null;aSel=null;drawAdmin();toast('Delivery fees saved')}
+});
+function aPreview(){
+  const n=$('ap-n').value.trim(),t=$('ap-title').value.trim(),d=$('ap-desc').value.trim();let u=$('ap-url').value.trim();
+  if(!u||$('ap-url').dataset.auto){u='https://www.virocloset.co.ke/product/'+slugify(n||'new-product')+'/';$('ap-url').value=u;$('ap-url').dataset.auto=1}
+  const c=(id,len,max)=>{$(id).textContent=len+' / '+max;$(id).classList.toggle('bad',len>max)};
+  c('c-title',t.length,60);c('c-desc',d.length,160);c('c-short',$('ap-short').value.trim().length,160);
+  $('aserp').innerHTML='<div class="u">'+esc(u)+'</div><div class="t">'+esc(t||(n?n+' | Viro Closet':'Your meta title'))+'</div><div class="d">'+esc(d||'Your meta description appears here.')+'</div>';
+}
+$('adm').addEventListener('input',e=>{if(e.target.id==='ap-url')delete e.target.dataset.auto;if($('aform')){aPreview();$('aerr').textContent=''}});
+$('adm').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-aedit]');if(ed){aSel=ed.dataset.aedit;drawAdmin();if(innerWidth<900)$('aform').scrollIntoView();return}
+  const b=e.target.closest('[data-adm]');if(!b)return;const a=b.dataset.adm;
+  if(a==='new'){aSel='new';drawAdmin();const u=$('ap-url');u.value='';u.dataset.auto=1;aPreview();if(innerWidth<900)$('aform').scrollIntoView()}
+  if(a==='cancel'){aSel=null;drawAdmin()}
+  if(a==='del'){const id=aSel;ADM.add=ADM.add.filter(x=>x.id!==id);const i=P.findIndex(x=>x.id===id);if(i>=0)P.splice(i,1);delete SEO[id];save('vcl_admin',ADM);aSel=null;drawCards();drawAdmin();toast('Product removed')}
+});
+$('adm').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('ap-n').value.trim(),pr=Math.round(+$('ap-p').value),cat=$('ap-cat').value,sz=$('ap-s').value.split(',').map(x=>x.trim()).filter(Boolean);
+  const er=!n?'Please enter the product name.':!(pr>0)?'Please enter a price.':'';$('aerr').textContent=er;if(er)return;
+  const top=cat.split('/')[0],k=KIND[top]||'socks';
+  const pp={n,p:pr,cat,k,c:cat.split('/')[1]||top,a:$('ap-a').value,b:$('ap-b').value,nw:$('ap-nw').checked?1:0,s:k==='socks'?['One size (40–45)']:(sz.length?sz:null)};
+  if(k==='socks')pp.pt=(byId(aSel)||{}).pt||'stripes';
+  const seo={short:$('ap-short').value.trim(),long:$('ap-long').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),title:$('ap-title').value.trim()||n+' | Viro Closet',desc:$('ap-desc').value.trim(),url:$('ap-url').value.trim(),tags:$('ap-tags').value.split(',').map(x=>x.trim()).filter(Boolean)};
+  if(aSel==='new'){const id='n'+Date.now().toString(36);const np=Object.assign({id,pop:5},pp,{seo});ADM.add.push(np);P.push(Object.assign({},np));SEO[id]=Object.assign({name:n},seo);aSel=id;toast('Product added to the shop')}
+  else{const ix=ADM.add.findIndex(x=>x.id===aSel);if(ix>=0)Object.assign(ADM.add[ix],pp,{seo});else ADM.edit[aSel]={p:pp,seo};Object.assign(byId(aSel),pp);SEO[aSel]=Object.assign({name:n},seo);toast('Changes saved')}
+  save('vcl_admin',ADM);drawCards();drawAdmin();
+});
+function setMeta(t,d){document.title=t;let m=document.querySelector('meta[name=description]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=d}
+const SUBTXT={happy:'Bright, fun prints that add personality to any outfit. Perfect for casual days, weekends and as a gift.',boat:'Cut low so they stay hidden inside loafers, boat shoes and sneakers, while keeping your feet fresh.',ankle:'Sit just above the ankle bone: neat with sneakers and casual shoes, and they stay up all day.',official:'Smart, plain socks that go with suits and office shoes. Mid-calf length so no skin shows when you sit.',fitted:'A close, supportive fit that stays in place under trousers and suits.',loose:'A relaxed, airy cut for all-day comfort in warm weather.'};
+const DESC={
+ socks:p=>['Soft, breathable socks made to keep you comfortable from morning to evening.',SUBTXT[(p.cat||'').split('/')[1]]||'',"Reinforced heel and toe for longer wear, and a ribbed cuff that holds without squeezing."],
+ ties:p=>['A classic 8cm wide cotton tie with a smooth finish that knots neatly and holds its shape.','Wear it to the office, weddings and special events. Pairs well with white, blue and pastel shirts.'],
+ belts:p=>['A 2 in 1 reversible soft leather belt: one side black, the other brown, so one belt matches all your shoes.','Turn the buckle to switch colours. Works with both formal and casual trousers.'],
+ boxers:p=>['Soft, stretchy boxers that move with you and keep you cool all day.',SUBTXT[(p.cat||'').split('/')[1]]||'','Comfortable waistband that does not dig in or roll down.'],
+ undershirts:p=>['A 3 pack of round neck undershirts in soft, breathable cotton.','Wear them under shirts to absorb sweat and keep your shirt looking fresh, or on their own at home.'],
+ vests:p=>['A 3 pack of classic round neck vests: light, sleeveless and cool.','Ideal under shirts on warm days, or for lounging and sports.'],
+ voucher:p=>['Not sure what to buy? Let them choose. A Viro Closet gift voucher can be spent on anything in our physical shop at Comet Mall, Monrovia St, 2nd floor, room 23. It cannot be used on the website.','You choose the value (from KSh 1,500), and we email it on the date you pick or keep it ready for collection. Valid for 3 months from the day of purchase.']
+};
+const INFO={
+ socks:[['Material','Cotton blend with stretch'],['Size','One size, fits shoe sizes 40 to 45'],['Care','Machine wash cold, inside out. Do not iron the print.']],
+ ties:[['Material','Cotton'],['Width','8cm'],['Care','Dry clean or gentle hand wash. Hang to keep its shape.']],
+ belts:[['Material','Soft leather'],['Colours','Reversible, two colours in one belt'],['Sizes','Waist 32 to 42 inches']],
+ boxers:[['Material','Cotton with stretch'],['Sizes','S, M, L, XL, XXL'],['Care','Machine wash warm with similar colours.']],
+ undershirts:[['Material','Cotton'],['Pack','3 undershirts'],['Sizes','S, M, L, XL, XXL'],['Care','Machine wash warm.']],
+ vests:[['Material','Cotton'],['Pack','3 vests'],['Sizes','S, M, L, XL, XXL'],['Care','Machine wash warm.']],
+ caps:[['Fit','One size, adjustable'],['Care','Spot clean only.']],
+ voucher:[['Value','From KSh 1,500, you choose'],['Valid for','3 months from the day of purchase'],['Where to use it','In store only, at our Comet Mall shop. Not valid for online orders.'],['Delivery','By email on your chosen date, or collect at the shop']]
+};
+const RNAMES=['Brian O.','Kevin M.','Dennis K.','Wanjiru N.','Collins O.','Faith W.','Peter K.','Mercy A.','James M.','Ian G.','Grace N.','Victor O.'];
+const RTXT={
+ socks:['Very comfortable and the colours have not faded after many washes.','Fit well and stay up all day. Will order more.','Great quality for the price. Delivery was quick.'],
+ ties:['Looks very smart and knots nicely. Got compliments at work.','Good quality cotton, exactly like the picture.','Bought for my husband, he loves it.'],
+ belts:['Two belts in one, great value. The leather is soft.','Fits perfectly and the buckle feels solid.','I wear it to work almost every day.'],
+ boxers:['Soft and the waistband does not roll. Very comfortable.','True to size. Ordering a few more.','Good fabric, keeps cool in the heat.'],
+ undershirts:['Good thick cotton, not see through.','Great value for a 3 pack. Fit is true to size.','Keeps my shirts fresh all day.'],
+ vests:['Light and cool, perfect for Nairobi weather.','Good value for 3. Washes well.','Comfortable and fits well under shirts.'],
+ caps:['Fits well and looks sharp.','Good quality, exactly as pictured.','My new favourite cap.'],
+ voucher:['Bought one for my brother\'s birthday, he was very happy.','Easy to buy and it arrived on the exact date I picked.','Perfect last minute gift.']
+};
+let REVS=load('vcl_rev',{}),rStar=5;
+const hsh=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+function sampleRevs(p){const h=hsh(p.id),t=RTXT[p.k]||RTXT.socks,n=2+(h%2);return Array.from({length:n},(_,i)=>({name:RNAMES[(h+i*5)%RNAMES.length],r:i===1&&h%3===0?4:5,t:t[(h+i)%t.length],d:'',sample:1}))}
+const revsOf=p=>(REVS[p.id]||[]).concat(sampleRevs(p));
+const starTxt=r=>'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r));
+function avgOf(p){const r=revsOf(p);return r.reduce((a,x)=>a+x.r,0)/r.length}
+function relOf(p){const top=p.cat.split('/')[0];return P.filter(x=>x.id!==p.id&&x.k!=='voucher').sort((a,b)=>((b.cat.split('/')[0]===top)-(a.cat.split('/')[0]===top))||((b.cat===p.cat)-(a.cat===p.cat))||(b.pop-a.pop)).slice(0,4)}
+function revPanel(p){const r=revsOf(p);
+  return '<h4>'+r.length+' review'+(r.length===1?'':'s')+' for '+esc(p.n)+'</h4>'+r.map(x=>'<div class="rv"><span class="stars" aria-label="'+x.r+' out of 5">'+starTxt(x.r)+'</span><br><b>'+esc(x.name)+'</b><span class="small">'+(x.sample?'Sample review':dNice(x.d))+'</span><div>'+esc(x.t)+'</div></div>').join('')+
+  '<div class="rform"><h4 style="margin-top:0">Add a review</h4><label>Your rating *</label><div class="rstar">'+[1,2,3,4,5].map(i=>'<button type="button" data-rstar="'+i+'" class="'+(i<=rStar?'on':'')+'" aria-label="'+i+' star'+(i>1?'s':'')+'">★</button>').join('')+'</div>'+
+  '<label for="r-name">Your name *</label><input id="r-name" autocomplete="name" value="'+esc(form.name||'')+'"><label for="r-text">Your review *</label><textarea id="r-text" rows="3" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line)"></textarea><div class="err" id="rerr"></div><button class="btn" data-rsub="'+p.id+'">Submit review</button></div>'}
+function moreHTML(p){const S=SEO[p.id],d=S&&S.long&&S.long.length?S.long:(DESC[p.k]||DESC.socks)(p).filter(Boolean),info=INFO[p.k]||[];
+  const sizes=p.s&&p.s.length>1&&p.k!=='belts'?[['Sizes available',p.s.join(', ')]]:[];
+  return '<div class="ptabs"><div class="tl" role="tablist"><button role="tab" data-ptab="d" aria-selected="true">Description</button><button role="tab" data-ptab="i" aria-selected="false">Additional information</button><button role="tab" data-ptab="r" aria-selected="false">Reviews ('+revsOf(p).length+')</button>'+'</div>'+
+  '<div class="tpan" id="ptab-d">'+d.map(x=>'<p>'+x+'</p>').join('')+'</div>'+
+  '<div class="tpan" id="ptab-i" hidden><table class="tinfo">'+info.concat(p.k==='belts'?[['Waist sizes',p.s.join(', ')+' inches']]:[]).map(([a,b])=>'<tr><th>'+a+'</th><td>'+b+'</td></tr>').join('')+'</table></div>'+
+  '<div class="tpan" id="ptab-r" hidden>'+revPanel(p)+'</div>'+'</div>'+
+  '<div class="rel"><h3>Related products</h3><div class="grid">'+relOf(p).map(card).join('')+'</div></div>'}
+function ptab(k){document.querySelectorAll('#pbox [data-ptab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ptab===k));['d','i','r','s'].forEach(x=>{if($('ptab-'+x))$('ptab-'+x).hidden=x!==k})}
+$('pbox').addEventListener('click',e=>{
+  const tb=e.target.closest('[data-ptab]');if(tb)return ptab(tb.dataset.ptab);
+  if(e.target.closest('[data-rsum]')){ptab('r');$('ptab-r').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const st=e.target.closest('[data-rstar]');if(st){rStar=+st.dataset.rstar;document.querySelectorAll('#pbox [data-rstar]').forEach(b=>b.classList.toggle('on',+b.dataset.rstar<=rStar));return}
+  const rs=e.target.closest('[data-rsub]');if(rs){const p=byId(rs.dataset.rsub),nm=$('r-name').value.trim(),tx=$('r-text').value.trim();
+    const er=!nm?'Please enter your name.':tx.length<3?'Please write a few words about the product.':'';if(er){$('rerr').textContent=er;return}
+    (REVS[p.id]=REVS[p.id]||[]).unshift({name:nm,r:rStar,t:tx,d:ymd(new Date())});save('vcl_rev',REVS);rStar=5;
+    $('ptab-r').innerHTML=revPanel(p);document.querySelector('#pbox [data-ptab="r"]').textContent='Reviews ('+revsOf(p).length+')';
+    const a=avgOf(p),n=revsOf(p).length;document.querySelector('#pbox [data-rsum]').innerHTML='<span class="stars">'+starTxt(a)+'</span>'+a.toFixed(1)+' ('+n+' reviews)';toast('Thank you for your review!')}
+});
+function openProduct(id){
+  const p=byId(id);selSize=p.s&&p.s.length===1?p.s[0]:null;selQty=1;
+  $('pbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="pd"><div class="pimg">'+art(p)+'</div><div>'+
+   '<div class="small">'+esc(catLabel(p))+'</div><h2>'+esc(p.n)+'</h2><button class="rsum" data-rsum><span class="stars">'+starTxt(avgOf(p))+'</span>'+avgOf(p).toFixed(1)+' ('+revsOf(p).length+' reviews)</button><div class="price" id="pprice">'+priceTxt(p)+'</div>'+(SEO[p.id]&&p.k!=='voucher'?'<p class="pshort">'+esc(SEO[p.id].short)+'</p>':'')+
+   (p.k==='voucher'?'<p>Give the gift of style. Vouchers can be used in store only, at our Comet Mall shop (not on the website), and are valid for 3 months from the day of purchase.</p>'+
+   '<label for="g-amt">Voucher value (KSh) *</label><input id="g-amt" type="number" inputmode="numeric" min="1500" step="50" placeholder="Minimum 1,500">'+
+   '<div class="opts">'+[1500,2000,3000,5000,10000].map(v=>'<button class="opt" data-amt="'+v+'">'+v.toLocaleString('en-KE')+'</button>').join('')+'</div>'+
+   '<fieldset style="margin:6px 0 0"><legend>Who is it for?</legend><label for="g-to">Recipient\'s full name *</label><input id="g-to" autocomplete="off">'+
+   '<label for="g-phone">Recipient\'s phone number *</label><input id="g-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="07XX XXX XXX">'+
+   '<label for="g-email">Recipient\'s email address *</label><input id="g-email" type="email" autocomplete="off" placeholder="name@email.com">'+
+   '<label for="g-msg">Your message (optional)</label><input id="g-msg" maxlength="160" placeholder="Happy birthday!"></fieldset>'+
+   '<fieldset style="margin:14px 0"><legend>How should we deliver the voucher?</legend><div class="pay">'+
+   '<label><input type="radio" name="gdel" value="email" checked><span><b style="color:#000">Send it to the recipient\'s email</b><br><span class="small">Sent as soon as payment is confirmed.</span></span></label>'+
+   '<label><input type="radio" name="gdel" value="collect"><span><b style="color:#000">Collect it at our shop</b><br><span class="small">Comet Mall, Monrovia St, 2nd floor, room 23. Bring your order number.</span></span></label></div>'+
+   '<div id="g-datew"><label for="g-date">Date to send the voucher *</label><input id="g-date" type="date" min="'+ymd(new Date())+'" max="'+maxSend()+'" value="'+ymd(new Date())+'"><p class="small" style="margin:4px 0 0">Pick today or any date in the next 3 months, such as a birthday.</p></div></fieldset>':
+   multi(p)?'<label>'+(p.k==='belts'?'Waist size (inches)':'Size')+'</label><div class="opts" id="sizes">'+p.s.map(s=>'<button class="opt" data-size="'+s+'" aria-pressed="false">'+s+'</button>').join('')+'</div>':p.s?'<p class="small">'+p.s[0]+'</p>':'')+
+   '<label>Quantity</label><div class="qty" style="margin-bottom:16px"><button data-pq="-1" aria-label="Less">−</button><span id="pq">1</span><button data-pq="1" aria-label="More">+</button></div>'+
+   '<div class="err" id="perr"></div><button class="btn big" data-padd="'+p.id+'">Add to cart</button>'+(p.k==='voucher'?'':'<button class="btn out" data-cmp="'+p.id+'" aria-pressed="'+CMP.includes(p.id)+'" style="width:100%;margin-top:10px">'+(CMP.includes(p.id)?'✓ In compare':'Compare')+'</button>')+
+   '<p class="small" style="margin-top:12px">'+(p.k==='voucher'?'Pay with M-Pesa or card at checkout. No delivery fee.':'Pay with M-Pesa or card at checkout. Delivery across Kenya.')+'</p></div></div>'+moreHTML(p);
+  rStar=5;show('pm');$('pbox').scrollTop=0;if(SEO[p.id])setMeta(SEO[p.id].title,SEO[p.id].desc);
+}
+$('pbox').addEventListener('change',e=>{if(e.target.name==='gdel')$('g-datew').hidden=e.target.value!=='email'});
+$('pbox').addEventListener('input',e=>{if(e.target.id==='g-amt'){const v=+e.target.value;$('pprice').textContent=v?ks(v):priceTxt(byId('g1'));$('perr').textContent=v&&v<VMIN?'The voucher value must be at least KSh 1,500.':''}});
+$('pbox').addEventListener('click',e=>{
+  const am=e.target.closest('[data-amt]');if(am){$('g-amt').value=am.dataset.amt;$('g-amt').dispatchEvent(new Event('input',{bubbles:true}))}
+  const s=e.target.closest('[data-size]');if(s){selSize=s.dataset.size;$('sizes').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===s));$('perr').textContent=''}
+  const pq=e.target.closest('[data-pq]');if(pq){selQty=Math.max(1,Math.min(20,selQty+ +pq.dataset.pq));$('pq').textContent=selQty}
+  const a=e.target.closest('[data-padd]');if(a){e.stopPropagation();const p=byId(a.dataset.padd);
+    if(p.k==='voucher'){const amt=Math.round(+$('g-amt').value||0);
+      const g={to:$('g-to').value.trim(),phone:$('g-phone').value.trim(),email:$('g-email').value.trim(),msg:$('g-msg').value.trim(),del:document.querySelector('input[name=gdel]:checked').value,date:$('g-date').value};
+      const err=!amt?'Please enter the voucher value.':amt<VMIN?'The voucher value must be at least KSh 1,500. Please enter KSh 1,500 or more.':!g.to?'Please enter the recipient\'s name.':!phoneOk(g.phone)?'Please enter the recipient\'s Kenyan phone number, e.g. 0712 345 678.':!emailOk(g.email)?'Please enter a valid email address for the recipient.':g.del==='email'&&!g.date?'Please choose the date to send the voucher.':g.del==='email'&&(g.date<ymd(new Date())||g.date>maxSend())?'Please choose a send date between today and '+dNice(maxSend())+'.':'';
+      if(err){$('perr').textContent=err;return}
+      cart.push({id:p.id,size:String(amt),n:selQty,gift:g});saveCart();toast('Gift voucher added to your cart');hide();openCart('cart');return}
+    if(multi(p)&&!selSize){$('perr').textContent='Please select a size.';return}
+    add(p.id,selSize,selQty);hide();openCart('cart')}
+});
+function add(id,size,n=1){
+  const p=byId(id);size=size||(p.s?p.s[0]:null);
+  const l=cart.find(x=>x.id===id&&x.size===size);if(l)l.n+=n;else cart.push({id,size,n});
+  saveCart();toast('“'+p.n+'” has been added to your cart');
+}
+function saveCart(){save('vcl_cart',cart);drawCart()}
+const sub=()=>cart.reduce((s,l)=>s+unit(l)*l.n,0);
+let cartMode='cart';
+function drawCart(){
+  const n=cart.reduce((s,l)=>s+l.n,0);
+  document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=n);
+  document.querySelectorAll('[data-wcnt]').forEach(e=>e.textContent=wish.length);
+  $('ctot').textContent=ks(sub());
+  if(cartMode==='wish'){$('dtitle').textContent='Wishlist';
+    $('lines').innerHTML=wish.length?wish.map(id=>{const p=byId(id);return '<div class="line"><div class="mini">'+art(p)+'</div><div><b>'+esc(p.n)+'</b><div class="small">'+priceTxt(p)+'</div></div><button class="btn" style="padding:0 12px" data-'+(multi(p)?'pv':'add')+'="'+p.id+'">Add</button></div>'}).join(''):'<div class="empty">Your wishlist is empty. Tap the heart on any product to save it.</div>';
+    $('cfoot').innerHTML='';return}
+  $('dtitle').textContent='Shopping cart';
+  if(!cart.length){$('lines').innerHTML='<div class="empty">No products in the cart.<br><br><a class="btn" href="#shop" data-cat="all">Return to shop</a></div>';$('cfoot').innerHTML='';return}
+  $('lines').innerHTML=cart.map((l,i)=>{const p=byId(l.id);return '<div class="line"><div class="mini">'+art(p)+'</div><div><b>'+esc(p.n)+'</b><div class="small">'+(l.gift?'Value '+ks(unit(l))+' · For '+esc(l.gift.to)+' · '+(l.gift.del==='collect'?'Collect at shop':'By email '+(l.gift.date?(l.gift.date===ymd(new Date())?'today':'on '+dParse(l.gift.date).toLocaleDateString('en-KE',{day:'numeric',month:'short'})):'')):(multi(p)?'Size '+l.size+' · ':'')+ks(p.p))+'</div><div class="qty" style="margin-top:6px"><button data-q="'+i+'" data-d="-1" aria-label="Less">−</button><span>'+l.n+'</span><button data-q="'+i+'" data-d="1" aria-label="More">+</button></div></div><div style="text-align:right"><b>'+ks(unit(l)*l.n)+'</b><br><button class="x" style="font-size:13px;width:auto;color:#999" data-rm="'+i+'">Remove</button></div></div>'}).join('');
+  $('cfoot').innerHTML='<div class="tot g"><span>Subtotal:</span><span>'+ks(sub())+'</span></div><p class="small" style="margin:4px 0 12px">Delivery is worked out at checkout.</p><button class="btn big" id="toCheckout">Checkout</button>';
+}
+$('lines').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]');if(q){const l=cart[q.dataset.q];l.n+= +q.dataset.d;if(l.n<1)cart.splice(q.dataset.q,1);saveCart()}
+  const r=e.target.closest('[data-rm]');if(r){cart.splice(r.dataset.rm,1);saveCart()}
+});
+$('cfoot').addEventListener('click',e=>{if(e.target.id==='toCheckout')openCheckout()});
+function openCart(mode){cartMode=mode;drawCart();$('cart').classList.add('on');$('shade').classList.add('on')}
+/* Delivery zones: [id, areas, fee, delivery time, group n=Nairobi o=outside p=pick up]. Nairobi areas are placeholders until the owner confirms. Editable in #admin. */
+const DEFZONES=[['cbd','Nairobi CBD & Upper Hill',250,'Same day','n'],['n1','Westlands, Parklands, Ngara, Kilimani, Hurlingham, South B & C',350,'Same day','n'],['n2',"Lavington, Kileleshwa, Eastleigh, Buruburu, Lang'ata, Madaraka, Industrial Area",450,'Same day','n'],['n3','Karen, Runda, Gigiri, Kasarani, Roysambu, Embakasi, Donholm, Umoja',650,'Same day or next day','n'],['n4','Rongai, Kitengela, Ruaka, Syokimau, Utawala, Kahawa',900,'Next day','n'],['n5','Ruiru, Juja, Ngong, Kikuyu, Limuru, Athi River',1200,'Next day','n'],['ke','Outside Nairobi (courier to any town in Kenya)',450,'1 to 3 days','o'],['pick','Pick up at Comet Mall, room 23',0,'Ready in 2 hours','p']];
+let ZONES=load('vcl_zones',null)||structuredClone(DEFZONES);
+const zoneOf=id=>ZONES.find(z=>z[0]===id)||ZONES[0];
+function zoneOpts(sel,noPick){const g=[['n','Within Nairobi'],['o','Outside Nairobi'],['p','Pick up']].filter(x=>!(noPick&&x[0]==='p'));
+  return g.map(([k,l])=>{const zs=ZONES.filter(z=>(z[4]||'n')===k);return zs.length?'<optgroup label="'+l+'">'+zs.map(z=>'<option value="'+z[0]+'"'+(z[0]===sel?' selected':'')+'>'+esc(z[1])+' · '+(z[2]?ks(z[2]).replace('.00',''):'Free')+(noPick?'':' · '+esc(z[3]))+'</option>').join('')+'</optgroup>':''}).join('')}
+let form=Object.assign({name:'',phone:'',email:'',zone:'nbo',addr:'',pay:'mpesa'},load('vcl_form',{}));
+const fee=()=>onlyV()?0:zoneOf(form.zone)[2];
+/* ===== Viro Points: earn 1 point per KSh PT_PER spent, 1 point = KSh PT_VAL ===== */
+const PT_PER=100,PT_VAL=1;
+let PTS=load('vcl_pts',{bal:0,hist:[]});
+const ptsFor=amt=>Math.max(0,Math.floor(amt/PT_PER));
+function earn(amt,why){const n=ptsFor(amt);if(n>0){PTS.bal+=n;PTS.hist.unshift({d:ymd(new Date()),n,why});save('vcl_pts',PTS)}return n}
+function spend(n,why){n=Math.min(n,PTS.bal);if(n>0){PTS.bal-=n;PTS.hist.unshift({d:ymd(new Date()),n:-n,why});save('vcl_pts',PTS)}return n}
+const ptsBox=(id,max)=>PTS.bal>0&&max>0?'<label class="ptsuse"><input type="checkbox" id="'+id+'"><span><b style="color:#000">Use my Viro Points</b><br>You have '+PTS.bal+' point'+(PTS.bal===1?'':'s')+', worth '+ks(PTS.bal*PT_VAL)+'.</span></label>':'';
+function drawAcct(){
+  $('acct').innerHTML='<div class="acctgrid"><div><div class="loyal" style="padding:20px"><span class="small">Your balance</span><div class="ptbig">'+PTS.bal+' points</div><p style="margin:4px 0 0">Worth <b style="color:#000">'+ks(PTS.bal*PT_VAL)+'</b> off anything in the store, including subscriptions and gift vouchers.</p></div>'+
+  '<h3>How it works</h3><ul><li>Earn 1 point for every '+ks(PT_PER).replace('.00','')+' you spend on products and subscription boxes.</li><li>1 point = '+ks(PT_VAL).replace('.00','')+'. Tick <b>Use my Viro Points</b> at checkout to spend them.</li><li>No points on delivery fees or on buying gift vouchers (the person who spends the voucher in our shop earns them).</li></ul><a class="btn" href="#shop" data-cat="all">Shop now</a></div>'+
+  '<div><h3>Points history</h3>'+(PTS.hist.length?'<ul class="pthist">'+PTS.hist.slice(0,30).map(h=>'<li><span>'+esc(h.why)+'<br><span class="small">'+dNice(h.d)+'</span></span><span class="'+(h.n>0?'plus':'minus')+'">'+(h.n>0?'+':'')+h.n+'</span></li>').join('')+'</ul>':'<p class="small">No points yet. Your first order starts earning.</p>')+'</div></div>';
+}
+function openCheckout(){
+  if(!cart.length)return;hideAll();const ov=onlyV(),hv=cart.some(isV);if(form.pay==='cod')form.pay='mpesa';
+  $('cbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><form class="co" id="cof" novalidate><div>'+
+  '<h2>Checkout</h2>'+
+  '<fieldset><legend>Billing details</legend><label for="f-name">Full name *</label><input id="f-name" autocomplete="name" value="'+esc(form.name)+'">'+
+  '<label for="f-phone">Phone (M-Pesa number) *</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" value="'+esc(form.phone)+'">'+
+  '<label for="f-email">Email address (optional)</label><input id="f-email" type="email" autocomplete="email" value="'+esc(form.email)+'"></fieldset>'+
+  (ov?'<fieldset><legend>Delivery</legend><p>'+cart.map(l=>l.gift.del==='collect'?'Voucher for '+esc(l.gift.to)+': collect at our Comet Mall shop.':'Voucher for '+esc(l.gift.to)+': emailed to '+esc(l.gift.email)+(l.gift.date?' '+(l.gift.date===ymd(new Date())?'today':'on '+dNice(l.gift.date)):'')+'.').join('<br>')+'</p><p class="small">No delivery fee for vouchers.</p></fieldset>':'<fieldset><legend>Delivery</legend><label for="f-zone">Delivery area *</label><select id="f-zone">'+zoneOpts(form.zone)+'</select>'+
+  '<label for="f-addr">Street, building or landmark</label><input id="f-addr" value="'+esc(form.addr)+'"></fieldset>')+
+  '<fieldset><legend>Discount code</legend><div style="display:flex;gap:8px"><input id="f-code" autocomplete="off" placeholder="Enter your code" style="text-transform:uppercase" value="'+(dcode?esc(dcode.code):'')+'" aria-label="Discount code"><button type="button" class="btn" id="f-apply" style="flex:none">Apply</button></div><div class="small" id="f-cmsg" role="status" style="margin-top:6px">'+(dcode?'Code applied: '+discTxt(dcode)+'. <button type="button" class="lnk" id="f-cdel">Remove</button>':'')+'</div></fieldset>'+
+  '<fieldset><legend>Payment</legend><div class="pay">'+
+  [['mpesa','M-Pesa','We send a payment prompt to your phone. Enter your PIN to pay.'],['card','Debit or credit card','Visa or Mastercard.']].map(o=>'<label><input type="radio" name="pay" value="'+o[0]+'"'+(form.pay===o[0]?' checked':'')+'><span><b style="color:#000">'+o[1]+'</b><br><span class="small">'+o[2]+'</span></span></label>').join('')+
+  '<p class="small">All orders are paid in full at checkout.</p>'+'</div>'+ptsBox('f-pts',sub()+fee())+'</fieldset><div class="err" id="cerr"></div><button class="btn big" type="submit" id="place">Place order</button><p class="small">Outside Nairobi: flat KSh 450. Nairobi fees depend on your area.</p></div>'+
+  '<div class="sumbox" id="sumbox"></div></form>';
+  show('cm');drawSum();
+  $('cof').addEventListener('input',e=>{if(e.target.id==='f-code')return;readForm();drawSum()});
+  $('cof').addEventListener('keydown',e=>{if(e.target.id==='f-code'&&e.key==='Enter'){e.preventDefault();$('f-apply').click()}});
+  $('cof').addEventListener('click',e=>{
+    if(e.target.id==='f-apply'){const [d,er]=discCheck($('f-code').value);const m=$('f-cmsg');
+      if(!d){dcode=null;m.innerHTML='<span style="color:var(--pink)">'+esc(er)+'</span>'}else{dcode=d;$('f-code').value=d.code;m.innerHTML='Code applied: '+discTxt(d)+'. <button type="button" class="lnk" id="f-cdel">Remove</button>'}drawSum()}
+    if(e.target.id==='f-cdel'){dcode=null;$('f-code').value='';$('f-cmsg').textContent='';drawSum()}
+  });
+  $('cof').addEventListener('submit',place);
+}
+function readForm(){form={name:$('f-name').value,phone:$('f-phone').value,email:$('f-email').value,zone:$('f-zone')?$('f-zone').value:form.zone,addr:$('f-addr')?$('f-addr').value:form.addr,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'mpesa'};save('vcl_form',{name:form.name,phone:form.phone,zone:form.zone,addr:form.addr})}
+const vSub=()=>cart.filter(l=>l.gift).reduce((t,l)=>t+unit(l)*l.n,0);
+/* ===== Discount codes (created in #admin) ===== */
+const DEFDISC=[{code:'WELCOME10',type:'pct',val:10,min:1000,exp:'',limit:0,used:0,on:1,note:'Example code'}];
+let DISC=load('vcl_disc',null)||structuredClone(DEFDISC),dcode=null;
+const discBase=()=>Math.max(0,sub()-vSub());
+function discCheck(c){const d=DISC.find(x=>x.code===String(c||'').trim().toUpperCase());
+  if(!d)return [null,'That code is not valid. Please check the spelling.'];
+  if(!d.on)return [null,'This code is no longer active.'];
+  if(d.exp&&d.exp<ymd(new Date()))return [null,'This code expired on '+dNice(d.exp)+'.'];
+  if(d.limit&&d.used>=d.limit)return [null,'This code has reached its usage limit.'];
+  if(!discBase())return [null,'Discount codes cannot be used on gift vouchers.'];
+  if(d.min&&discBase()<d.min)return [null,'This code needs an order of at least '+ks(d.min)+' (gift vouchers not counted).'];
+  return [d,''];}
+const discTxt=d=>d.type==='pct'?d.val+'% off':ks(d.val).replace('.00','')+' off';
+function discAmt(){if(!dcode)return 0;const [d]=discCheck(dcode.code);if(!d)return 0;const b=discBase();return d.type==='pct'?Math.round(b*d.val/100):Math.min(d.val,b)}
+const ptsUsed=()=>$('f-pts')&&$('f-pts').checked?Math.min(PTS.bal,Math.floor((sub()+fee()-discAmt())/PT_VAL)):0;
+const ptsEarn=()=>ptsFor(Math.max(0,discBase()-discAmt()-ptsUsed()*PT_VAL));
+function drawSum(){
+  const s=sub(),f=fee(),dsc=discAmt(),u=ptsUsed(),due=s+f-dsc-u*PT_VAL,ea=ptsEarn();
+  $('sumbox').innerHTML='<h3>Your order</h3>'+cart.map(l=>{const p=byId(l.id);return '<div class="tot small"><span>'+esc(p.n)+(l.gift?' (for '+esc(l.gift.to)+')':multi(p)?' ('+l.size+')':'')+' × '+l.n+'</span><span>'+ks(unit(l)*l.n)+'</span></div>'}).join('')+
+  '<hr style="border:0;border-top:1px solid var(--line)"><div class="tot"><span>Subtotal</span><span>'+ks(s)+'</span></div><div class="tot"><span>Delivery</span><span>'+(f?ks(f):'Free')+'</span></div>'+(dsc?'<div class="tot" style="color:var(--pink);font-weight:700"><span>Discount ('+esc(dcode.code)+')</span><span>−'+ks(dsc)+'</span></div>':'')+(u?'<div class="tot" style="color:var(--pink);font-weight:700"><span>Viro Points ('+u+')</span><span>−'+ks(u*PT_VAL)+'</span></div>':'')+'<div class="tot g"><span>Total</span><span>'+ks(due)+'</span></div>'+(ea?'<p class="small">You earn '+ea+' Viro Point'+(ea===1?'':'s')+' with this order.</p>':'');
+  $('place').textContent=due<=0?'Place order (paid with points)':form.pay==='mpesa'?'Pay '+ks(due)+' with M-Pesa':'Place order · '+ks(due);
+}
+const phoneOk=v=>/^(?:\+?254|0)(?:7|1)\d{8}$/.test(v.replace(/[\s-]/g,''));
+function place(e){
+  e.preventDefault();readForm();
+  const bad=!form.name.trim()?'Please enter your name.':!phoneOk(form.phone)?'Please enter a Kenyan phone number, e.g. 0712 345 678.':!onlyV()&&form.zone!=='pick'&&!form.addr.trim()?'Please tell us where to deliver.':'';
+  $('cerr').textContent=bad;if(bad)return;
+  const ov=onlyV(),gl=cart.filter(l=>l.gift),gifts=gl.map(l=>l.gift.to),exp=vExpiry(),vtxt=gl.map(l=>'Voucher for '+esc(l.gift.to)+' ('+ks(unit(l))+'): '+(l.gift.del==='collect'?'ready to collect at our Comet Mall shop. Bring your order number.':'will be emailed to '+esc(l.gift.email)+(l.gift.date?' '+(l.gift.date===ymd(new Date())?'today':'on '+dNice(l.gift.date)):'')+'.')).join('<br>')+(gl.length?'<br>Valid until <b style="color:#000">'+exp+'</b>.':''),dsc=discAmt(),dc=dsc?dcode.code:'',u=ptsUsed(),ea=ptsEarn(),total=sub()+fee()-dsc-u*PT_VAL,no=String(1000+Math.floor(Math.random()*9000)),z=zoneOf(form.zone);
+  const finish=()=>{
+    if(dc){const d=DISC.find(x=>x.code===dc);if(d){d.used=(d.used||0)+1;save('vcl_disc',DISC)}dcode=null}
+    if(u)spend(u,'Used on order '+no);const got=earn(Math.max(0,discBase()-dsc-u*PT_VAL),'Order '+no);
+    cart=[];saveCart();
+    $('cbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="done"><svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#000"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h2>Thank you. Your order has been received.</h2><p>Order number <b style="color:#000">'+no+'</b> · Total '+ks(total)+(dsc?' (you saved '+ks(dsc)+' with '+esc(dc)+')':'')+(u?' (after '+u+' points)':'')+'</p>'+(got?'<p>You earned <b style="color:#000">'+got+' Viro Points</b>. Balance: '+PTS.bal+' points. <a href="#account" style="color:var(--pink)">See my points</a></p>':'')+'<p>'+(ov?vtxt:(gl.length?vtxt+'</p><p>':'')+(form.zone==='pick'?'We will text you when it is ready for pick up at Comet Mall.':'Expected delivery: '+z[3].toLowerCase()+'. We will call or text '+esc(form.phone)+' when your rider is on the way.'))+'</p><a class="btn" href="#shop" data-cat="all">Continue shopping</a></div>';
+  };
+  if(form.pay==='mpesa'&&total>0){
+    $('cbox').innerHTML='<div class="done"><div class="spin"></div><h2>Check your phone</h2><p>We sent an M-Pesa request for <b style="color:#000">'+ks(total)+'</b> to '+esc(form.phone)+'. Enter your M-Pesa PIN to complete payment.</p><p class="small">In this demo it confirms by itself in a few seconds.</p></div>';
+    setTimeout(finish,3200);
+  }else finish();
+}
+function show(id){$(id).classList.add('on');$('shade').classList.add('on')}
+function hide(){setMeta(DOC_T,DOC_D);['pm','cm','em'].forEach(i=>$(i).classList.remove('on'));if(!$('cart').classList.contains('on'))$('shade').classList.remove('on')}
+function hideAll(){setMeta(DOC_T,DOC_D);['pm','cm','em','cart','mnav'].forEach(i=>$(i).classList.remove('on'));$('shade').classList.remove('on')}
+$('msub').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';$('msub').querySelectorAll('[data-acc]').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.hidden=true});b.setAttribute('aria-expanded',open);b.nextElementSibling.hidden=!open});
+$('openMenu').addEventListener('click',()=>{$('mnav').classList.add('on');$('shade').classList.add('on')});
+$('shade').addEventListener('click',hideAll);
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-edit-cats]')){e.preventDefault();return openEditor()}
+  if(t.closest('[data-open-cart]'))return openCart('cart');
+  if(t.closest('[data-wish-open]'))return openCart('wish');
+  const j=t.closest('[data-jump]');if(j){e.preventDefault();hideAll();if(document.body.dataset.view!=='home')location.hash='home';setTimeout(()=>$(j.dataset.jump).scrollIntoView(),80);return}
+  const c=t.closest('a[data-cat]');if(c){const li=c.closest('.menu>li');if(li){li.classList.add('shut');document.activeElement.blur();li.addEventListener('mouseleave',()=>li.classList.remove('shut'),{once:true})}q='';$('q').value='';setCat(c.dataset.cat);hideAll();if(location.hash==='#shop')window.scrollTo(0,0)}
+  if(t.closest('[data-close]')||t.closest('.mnav a'))hideAll();
+  const v=t.closest('[data-pv]');if(v)openProduct(v.dataset.pv);
+  const a=t.closest('[data-add]');if(a){add(a.dataset.add);if(cartMode==='wish'&&$('cart').classList.contains('on'))drawCart()}
+  const w=t.closest('[data-wish]');if(w){const id=w.dataset.wish,i=wish.indexOf(id);if(i<0){wish.push(id);toast('Added to your wishlist')}else wish.splice(i,1);save('vcl_wish',wish);document.querySelectorAll('[data-wish="'+id+'"]').forEach(b=>b.setAttribute('aria-pressed',wish.includes(id)));drawCart()}
+  if(t.classList.contains('modal'))hide();
+  const tr=t.closest('[data-track]');if(tr){const el=$(tr.dataset.track);el.scrollBy({left:el.clientWidth*.75*+tr.dataset.d,behavior:'smooth'})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideAll()});
+$('newsf').addEventListener('submit',e=>{e.preventDefault();$('nmsg').textContent='Thanks for signing up! (In this demo nothing is sent.)';$('nemail').value=''});
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+
+/* ===== Subscribe & Save ===== */
+const SOTM_P=250;
+const BI=[
+ {id:'sa',n:'Ankle socks (pair)',p:250,k:'socks',c:'ankle',pt:'argyle',a:'#2f5d3a',b:'#efe6cf',sz:null},
+ {id:'sb',n:'Boat socks (pair)',p:250,k:'socks',c:'boat',pt:'stripes',a:'#1f2f55',b:'#9aa0a6',sz:null},
+ {id:'sh',n:'Happy socks (pair)',p:400,k:'socks',c:'happy',pt:'dots',a:'#b3202c',b:'#f4f4f4',sz:null},
+ {id:'so',n:'Official socks (pair)',p:500,k:'socks',c:'official',pt:'stripes',a:'#1c2b4f',b:'#24365f',sz:null},
+ {id:'bx',n:'Boxers (single)',p:850,k:'boxers',a:'#3a3f47',b:'#1c2b4f',sz:SZ,prof:'boxers'},
+ {id:'us',n:'Round neck undershirts (3 pack)',p:2500,k:'undershirts',a:'#2b2b2b',b:'#8a8f99',sz:SZ,prof:'undershirts'},
+ {id:'vs',n:'Round neck vests (3 pack)',p:1500,k:'vests',a:'#f4f4f4',b:'#d4d4d4',sz:SZ,prof:'vests'}
+];
+const biById=id=>BI.find(x=>x.id===id);
+const PKG=[
+ {id:'p1',n:'Sock Drawer Refresh',items:[['sa',3],['sb',3]],pics:['sa','sb']},
+ {id:'p2',n:'The Essentials',items:[['sa',5],['bx',3]],pics:['sa','bx']},
+ {id:'p3',n:'Office Ready',items:[['so',5],['us',1],['bx',5]],pics:['so','us']},
+ {id:'p4',n:'The Full Refresh',items:[['sh',5],['so',5],['bx',5],['vs',1]],pics:['sh','bx']}
+];
+const FREQ=[['m','Monthly',1,'Every month'],['q','Quarterly',3,'Every 3 months'],['h','Semi-annually',6,'Every 6 months'],['y','Annually',12,'Once a year']];
+const fq=k=>FREQ.find(f=>f[0]===k);
+const addMonths=(v,n)=>{const d=dParse(v),day=d.getDate();const t=new Date(d.getFullYear(),d.getMonth()+n,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(day,last));return ymd(t)};
+const addDays=(v,n)=>{const d=dParse(v);d.setDate(d.getDate()+n);return ymd(d)};
+const dShort=v=>dParse(v).toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const minFirst=()=>addDays(ymd(new Date()),2);
+let PROF=load('vcl_sizes',{});
+let sb={mode:'pkg',pkg:'p2',own:{sa:3,bx:2},sizes:{},freq:'m',date:addDays(ymd(new Date()),14),plan:'each',sotm:false,who:'me',glen:6};
+let MY=load('vcl_sub',null);
+if(MY){MY.plan=MY.plan||'each';MY.prepaidLeft=MY.prepaidLeft??1;MY.delivered=MY.delivered||0;MY.who=MY.who||'me';MY.sotm=!!MY.sotm}
+const boxItems=()=>sb.mode==='pkg'?PKG.find(x=>x.id===sb.pkg).items:Object.entries(sb.own).filter(([,q])=>q>0);
+const boxTotal=items=>items.reduce((t,[id,q])=>t+biById(id).p*q,0);
+const sizeNeeded=items=>items.filter(([id])=>biById(id).sz).map(([id])=>id);
+const sizeOf=id=>sb.sizes[id]||(sb.who==='me'?PROF[biById(id).prof]:'')||'';
+/* pricing: rate 5%, or 10% when a year or more is paid upfront */
+function quote(o){
+  const m=fq(o.freq)[2],base=boxTotal(o.items)+(o.sotm?SOTM_P:0);
+  const count=o.who==='gift'?Math.max(1,Math.floor(o.glen/m)):o.plan==='year'?Math.max(1,12/m):1;
+  const year=o.who==='gift'?o.glen>=12:(o.plan==='year'||o.freq==='y');
+  const rate=year?0.10:0.05,per=base-Math.round(base*rate);
+  return {base,rate,per,count,m};
+}
+const pct=r=>Math.round(r*100)+'%';
+function drawPkgs(){
+  $('pkgs').innerHTML=PKG.map(k=>'<button class="pkg" data-pkg="'+k.id+'" aria-pressed="'+(sb.pkg===k.id)+'"><div class="pp">'+k.pics.map(id=>art(biById(id),'')).join('')+'</div><div class="pt"><h3>'+k.n+'</h3><ul>'+k.items.map(([id,q])=>'<li>'+q+' × '+biById(id).n+'</li>').join('')+'</ul><span class="pr">'+ks(boxTotal(k.items)*0.95)+'</span> <span class="small" style="text-decoration:line-through">'+ks(boxTotal(k.items))+'</span><div class="small">per box with 5% off</div></div></button>').join('');
+}
+function drawBld(){
+  $('bld').innerHTML=BI.map(x=>'<div class="bi"><div class="mini">'+art(x)+'</div><div><b>'+x.n+'</b><span class="small">'+ks(x.p)+(x.guess?' (price to confirm)':'')+'</span></div><div class="qty"><button data-bq="'+x.id+'" data-d="-1" aria-label="Fewer">−</button><span>'+(sb.own[x.id]||0)+'</span><button data-bq="'+x.id+'" data-d="1" aria-label="More">+</button></div></div>').join('');
+}
+function drawChoices(){
+  $('freq').innerHTML=FREQ.map(f=>'<button data-fq="'+f[0]+'" aria-pressed="'+(sb.freq===f[0])+'"><b>'+f[1]+'</b><small>'+f[3]+'</small></button>').join('');
+  $('who').innerHTML=[['me','For me','Renews until you cancel'],['gift','A gift','Paid in full, ends on its own']].map(w=>'<button data-who="'+w[0]+'" aria-pressed="'+(sb.who===w[0])+'"><b>'+w[1]+'</b><small>'+w[2]+'</small></button>').join('');
+  $('glen').hidden=sb.who!=='gift';
+  $('glenopts').innerHTML=[3,6,12].map(n=>{const c=Math.floor(n/fq(sb.freq)[2]),off=n<fq(sb.freq)[2];return '<button data-glen="'+n+'" aria-pressed="'+(sb.glen===n)+'"'+(off?' disabled':'')+'><b>'+n+' months</b><small>'+(off?'Too short for '+fq(sb.freq)[1].toLowerCase():c+' box'+(c>1?'es':'')+', '+(n>=12?'10% off':'5% off'))+'</small></button>'}).join('');
+  $('planstep').hidden=sb.who==='gift';
+  const yearly=sb.freq==='y';
+  $('plan').innerHTML=[['each','Pay box by box','5% off. Each box is charged 7 days before it ships'],['year','Pay a full year upfront','10% off. One payment covers 12 months']].map(p=>'<button data-plan="'+p[0]+'" aria-pressed="'+(yearly?p[0]==='year':sb.plan===p[0])+'"'+(yearly&&p[0]==='each'?' disabled':'')+'><b>'+p[1]+'</b><small>'+p[2]+'</small></button>').join('');
+  $('plannote').textContent=yearly?'Annual boxes are always paid a year upfront, so you get 10% off.':'Either way, every box is paid before it leaves our shop. Unpaid boxes are not dispatched.';
+  $('sotm').setAttribute('aria-pressed',sb.sotm);
+}
+function schedule(first,k,n){const m=fq(k)[2];return Array.from({length:n},(_,i)=>addMonths(first,m*i))}
+function drawSSum(){
+  const items=boxItems(),q=quote({items,freq:sb.freq,plan:sb.plan,sotm:sb.sotm,who:sb.who,glen:sb.glen}),f=fq(sb.freq);
+  const need=sizeNeeded(items);
+  const dates=sb.date?schedule(sb.date,sb.freq,Math.min(3,sb.who==='gift'?q.count:3)):[];
+  const chargeTxt=sb.who==='gift'?'Gift: '+q.count+' box'+(q.count>1?'es':'')+' over '+sb.glen+' months, all paid today. Nothing renews.':(sb.plan==='year'||sb.freq==='y')?'Covers '+q.count+' box'+(q.count>1?'es':'')+' (12 months). Renews yearly; we charge 7 days before the first box of the next year.':'Covers your first box. Each later box is charged automatically 7 days before delivery, together with your reminder.';
+  $('ssum').innerHTML='<h3>Your subscription</h3>'+
+   (items.length?items.map(([id,n])=>'<div class="tot small"><span>'+n+' × '+biById(id).n+'</span><span>'+ks(biById(id).p*n)+'</span></div>').join(''):'<p class="small">Add at least one item to your bundle.</p>')+
+   (sb.sotm?'<div class="tot small"><span>Sock of the Month</span><span>'+ks(SOTM_P)+'</span></div>':'')+
+   (need.length?'<div style="margin-top:8px">'+need.map(id=>'<label for="sz-'+id+'" style="margin:6px 0 2px">Size for '+biById(id).n.split(' (')[0].toLowerCase()+'</label><select id="sz-'+id+'" data-sz="'+id+'">'+['','S','M','L','XL','XXL'].map(z=>'<option value="'+z+'"'+(sizeOf(id)===z?' selected':'')+'>'+(z||'Choose size')+'</option>').join('')+'</select>').join('')+(sb.who==='gift'?'<p class="small">Choose the recipient\'s sizes.</p>':Object.keys(PROF).length?'<p class="small">Filled in from your saved sizes.</p>':'')+'</div>':'')+
+   '<hr style="border:0;border-top:1px solid var(--line)"><div class="tot"><span>Box value</span><span>'+ks(q.base)+'</span></div><div class="tot disc"><span>Subscriber discount ('+pct(q.rate)+')</span><span>−'+ks(q.base-q.per)+'</span></div><div class="tot"><span>Per box</span><span>'+ks(q.per)+'</span></div>'+
+   '<div class="tot g"><span>Pay today'+(q.count>1?' ('+q.count+' boxes)':'')+'</span><span>'+ks(q.per*q.count)+'</span></div><p class="small">Plus delivery for your area, shown at checkout. '+chargeTxt+'</p>'+
+   '<p style="margin:12px 0 4px;color:#000"><b>'+f[1]+'</b>, first delivery '+(sb.date?dShort(sb.date):'not set')+'</p>'+
+   (dates.length?'<ul class="sched">'+dates.map((d,i)=>'<li><span>'+(i?'Box '+(i+1):'First box')+': '+dShort(d)+'</span></li>').join('')+(dates[1]?'<li><span class="small">Reminder 7 days before each, e.g. '+dShort(addDays(dates[1],-7))+'</span></li>':'')+'</ul>':'')+
+   '<p class="small">Earn Viro Points on every box you pay for. No refunds: if you cancel, your paid boxes are still delivered, or you can transfer them to someone else.</p>'+
+   '<div class="err" id="serr"></div><button class="btn big" id="subGo"'+(items.length?'':' disabled')+'>'+(sb.who==='gift'?'Continue to gift checkout':'Subscribe and pay')+'</button>';
+}
+function drawSubPage(){
+  $('s-date').min=minFirst();$('s-date').value=sb.date;
+  const day=sb.date?dParse(sb.date).getDate():null;
+  if(sb.who==='gift'&&sb.glen<fq(sb.freq)[2])sb.glen=fq(sb.freq)[2];
+  const mons=sb.date?schedule(sb.date,sb.freq,12/fq(sb.freq)[2]).map(d=>dParse(d).toLocaleDateString('en-KE',{month:'long'})):[];
+  const nth=day?day+(day%10===1&&day!==11?'st':day%10===2&&day!==12?'nd':day%10===3&&day!==13?'rd':'th'):'';
+  $('s-datenote').textContent=sb.date?({m:'One box every month, on the '+nth+'.',q:'One box every 3 months (4 a year): '+mons.join(', ')+', on the '+nth+'.',h:'One box every 6 months (2 a year): '+mons.join(' and ')+', on the '+nth+'.',y:'One box a year, every '+nth+' of '+mons[0]+'.'}[sb.freq])+(day>28&&sb.freq!=='y'?' In shorter months it comes on the last day.':'')+' A reminder goes out 7 days before each delivery.':'';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===sb.mode));
+  $('pkgs').hidden=sb.mode!=='pkg';$('bld').hidden=sb.mode!=='own';
+  drawPkgs();drawBld();drawChoices();drawSSum();drawMy();
+}
+$('sotmart').innerHTML=art({id:'sotm',k:'socks',c:'happy',pt:'print',a:'#fbbc34',b:'#1d1d1d'});
+$('subscribe').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||t.closest('#mysub'))return;
+  if(t.dataset.mode){sb.mode=t.dataset.mode;drawSubPage()}
+  if(t.dataset.pkg){sb.pkg=t.dataset.pkg;drawSubPage()}
+  if(t.dataset.bq){const id=t.dataset.bq;sb.own[id]=Math.max(0,Math.min(30,(sb.own[id]||0)+ +t.dataset.d));drawSubPage()}
+  if(t.dataset.fq){sb.freq=t.dataset.fq;drawSubPage()}
+  if(t.dataset.who){sb.who=t.dataset.who;drawSubPage()}
+  if(t.dataset.glen){sb.glen=+t.dataset.glen;drawSubPage()}
+  if(t.dataset.plan){sb.plan=t.dataset.plan;drawSubPage()}
+  if(t.id==='sotm'){sb.sotm=!sb.sotm;drawSubPage()}
+  if(t.id==='subGo')subCheckout();
+});
+$('subscribe').addEventListener('change',e=>{
+  if(e.target.id==='s-date'){sb.date=e.target.value;drawSubPage()}
+  if(e.target.dataset.sz){sb.sizes[e.target.dataset.sz]=e.target.value}
+});
+function subCheckout(){
+  const items=boxItems(),need=sizeNeeded(items).filter(id=>!sizeOf(id));
+  const err=!items.length?'Please add at least one item.':need.length?'Please choose a size for '+biById(need[0]).n.split(' (')[0].toLowerCase()+'.':!sb.date?'Please choose your first delivery date.':sb.date<minFirst()?'Please choose a first delivery date from '+dShort(minFirst())+'.':'';
+  $('serr').textContent=err;if(err)return;
+  const sizes={};sizeNeeded(items).forEach(id=>sizes[id]=sizeOf(id));
+  const gift=sb.who==='gift',plan=sb.freq==='y'?'year':sb.plan;
+  const q=quote({items,freq:sb.freq,plan,sotm:sb.sotm,who:sb.who,glen:sb.glen}),f=fq(sb.freq);
+  $('cbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><form class="co" id="sof" novalidate><div><h2>'+(gift?'Gift subscription checkout':'Start your subscription')+'</h2>'+
+  '<fieldset><legend>Your details</legend><label for="s-name">Full name *</label><input id="s-name" autocomplete="name" value="'+esc(form.name)+'"><label for="s-phone">Phone (M-Pesa number) *</label><input id="s-phone" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(form.phone)+'" placeholder="07XX XXX XXX"><label for="s-email">Email address *</label><input id="s-email" type="email" autocomplete="email" value="'+esc(form.email||'')+'"></fieldset>'+
+  (gift?'<fieldset><legend>Who is the gift for?</legend><label for="g2-to">Recipient\'s full name *</label><input id="g2-to" autocomplete="off"><label for="g2-phone">Recipient\'s phone number *</label><input id="g2-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="07XX XXX XXX"><label for="g2-msg">Gift message (optional)</label><input id="g2-msg" maxlength="160" placeholder="Enjoy fresh socks all year!"></fieldset>':'')+
+  '<fieldset><legend>'+(gift?'Recipient\'s delivery address':'Delivery address')+'</legend><label for="s-zone">Delivery area *</label><select id="s-zone">'+zoneOpts(form.zone,1)+'</select><label for="s-addr">Street, building or landmark *</label><input id="s-addr" value="'+(gift?'':esc(form.addr))+'"></fieldset>'+
+  '<fieldset><legend>Send '+(gift?'delivery reminders to the recipient':'my reminders')+' by</legend><div class="pay">'+[['sms','SMS'],['whatsapp','WhatsApp'],['email','Email']].map((o,i)=>'<label><input type="radio" name="srem" value="'+o[0]+'"'+(i===0?' checked':'')+'><span><b style="color:#000">'+o[1]+'</b></span></label>').join('')+'</div></fieldset>'+
+  '<fieldset><legend>Payment</legend><div class="pay"><label><input type="radio" name="spay" value="mpesa" checked><span><b style="color:#000">M-Pesa</b><br><span class="small">'+(gift?'Pay the full gift today.':plan==='year'?'Pay for the year today. Renewal is paid by M-Pesa 7 days before the next year starts.':'Pay the first box today. Later boxes are paid automatically by an M-Pesa standing order (M-Pesa Ratiba), 7 days before each delivery.')+'</span></span></label><label><input type="radio" name="spay" value="card"><span><b style="color:#000">Debit or credit card</b><br><span class="small">'+(gift?'Pay the full gift today.':'Pay today. Your card is charged automatically 7 days before each '+(plan==='year'?'yearly renewal':'later box')+'.')+'</span></span></label></div><p class="small">Every box is paid before it ships. If a payment does not go through, that box waits until it is paid.</p>'+ptsBox('s-pts',1)+'<p class="small"><b style="color:#000">No refunds.</b> You can cancel any time and your paid boxes are still delivered, or transfer them to someone else.</p></fieldset>'+
+  '<div class="err" id="scerr"></div><button class="btn big" type="submit" id="splace">Subscribe</button></div><div class="sumbox" id="ssumbox"></div></form>';
+  const sPts=tot=>$('s-pts')&&$('s-pts').checked?Math.min(PTS.bal,Math.floor(tot/PT_VAL)):0;
+  const sumb=()=>{const z=zoneOf($('s-zone').value),full=(q.per+z[2])*q.count,u=sPts(full),tot=full-u*PT_VAL,ea=ptsFor(q.per*q.count-u*PT_VAL);
+    $('ssumbox').innerHTML='<h3>'+(q.count>1?q.count+' boxes, paid today':'First box')+'</h3>'+items.map(([id,n])=>'<div class="tot small"><span>'+n+' × '+biById(id).n+(sizes[id]?' ('+sizes[id]+')':'')+'</span><span>'+ks(biById(id).p*n)+'</span></div>').join('')+(sb.sotm?'<div class="tot small"><span>Sock of the Month</span><span>'+ks(SOTM_P)+'</span></div>':'')+
+    '<hr style="border:0;border-top:1px solid var(--line)"><div class="tot"><span>Box value</span><span>'+ks(q.base)+'</span></div><div class="tot" style="color:var(--pink);font-weight:700"><span>Discount ('+pct(q.rate)+')</span><span>−'+ks(q.base-q.per)+'</span></div><div class="tot"><span>Delivery per box</span><span>'+ks(z[2])+'</span></div>'+(q.count>1?'<div class="tot"><span>Number of boxes</span><span>× '+q.count+'</span></div>':'')+(u?'<div class="tot" style="color:var(--pink);font-weight:700"><span>Viro Points ('+u+')</span><span>−'+ks(u*PT_VAL)+'</span></div>':'')+'<div class="tot g"><span>Pay today</span><span>'+ks(tot)+'</span></div>'+(ea?'<p class="small">You earn '+ea+' Viro Points with this payment.</p>':'')+'<p class="small">'+f[1]+', first box '+dShort(sb.date)+'.</p>';
+    $('splace').textContent=tot<=0?(gift?'Send gift (paid with points)':'Subscribe (paid with points)'):(gift?'Pay for gift ':'Subscribe and pay ')+ks(tot)};
+  show('cm');sumb();
+  $('sof').addEventListener('change',sumb);
+  $('sof').addEventListener('submit',ev=>{ev.preventDefault();
+    const d={name:$('s-name').value.trim(),phone:$('s-phone').value.trim(),email:$('s-email').value.trim(),zone:$('s-zone').value,addr:$('s-addr').value.trim(),rem:document.querySelector('input[name=srem]:checked').value,pay:document.querySelector('input[name=spay]:checked').value};
+    const g=gift?{to:$('g2-to').value.trim(),phone:$('g2-phone').value.trim(),msg:$('g2-msg').value.trim()}:null;
+    const er=!d.name?'Please enter your name.':!phoneOk(d.phone)?'Please enter a Kenyan phone number, e.g. 0712 345 678.':!emailOk(d.email)?'Please enter a valid email address.':gift&&!g.to?'Please enter the recipient\'s name.':gift&&!phoneOk(g.phone)?'Please enter the recipient\'s Kenyan phone number.':!d.addr?'Please tell us where to deliver.':'';
+    $('scerr').textContent=er;if(er)return;
+    form=Object.assign(form,{name:d.name,phone:d.phone,email:d.email});save('vcl_form',{name:d.name,phone:d.phone,zone:form.zone,addr:form.addr});
+    if(!gift){Object.entries(sizes).forEach(([id,z])=>PROF[biById(id).prof]=z);save('vcl_sizes',PROF)}
+    const z=zoneOf(d.zone),full=(q.per+z[2])*q.count,u=sPts(full),tot=full-u*PT_VAL;
+    let got=0;
+    const done=()=>{
+      MY={no:'S'+(1000+Math.floor(Math.random()*9000)),items,sizes,name:sb.mode==='pkg'?PKG.find(x=>x.id===sb.pkg).n:'My own bundle',freq:sb.freq,next:sb.date,zone:d.zone,addr:d.addr,rem:d.rem,pay:d.pay,phone:d.phone,email:d.email,status:'active',started:ymd(new Date()),plan,sotm:sb.sotm,who:sb.who,gift:g,glen:sb.glen,prepaidLeft:q.count,delivered:0};
+      save('vcl_sub',MY);
+      if(u)spend(u,'Used on subscription '+MY.no);got=earn(q.per*q.count-u*PT_VAL,'Subscription '+MY.no+(q.count>1?' ('+q.count+' boxes)':' (box 1)'));
+      $('cbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><div class="done"><svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#000"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h2>'+(gift?'Your gift is set up!':'You are subscribed!')+'</h2><p>Subscription <b style="color:#000">'+MY.no+'</b> · '+esc(MY.name)+', '+f[1].toLowerCase()+'.</p><p>You paid '+ks(tot)+' for '+q.count+' box'+(q.count>1?'es':'')+', with '+pct(q.rate)+' off. '+(gift?esc(g.to)+'\'s first box arrives':'Your first box arrives')+' on <b style="color:#000">'+dShort(MY.next)+'</b>.</p>'+(got?'<p>You earned <b style="color:#000">'+got+' Viro Points</b>.</p>':'')+'<a class="btn" href="#subscribe" data-close>See my subscription</a></div>';
+      drawSubPage();
+    };
+    if(d.pay==='mpesa'&&tot>0){$('cbox').innerHTML='<div class="done"><div class="spin"></div><h2>Check your phone</h2><p>We sent an M-Pesa request for <b style="color:#000">'+ks(tot)+'</b> to '+esc(d.phone)+'. Enter your M-Pesa PIN to complete payment.</p><p class="small">In this demo it confirms by itself in a few seconds.</p></div>';setTimeout(done,3000)}else done();
+  });
+}
+let myEdit='',myOwn={};
+function myQuote(){return quote({items:MY.items,freq:MY.freq,plan:MY.plan,sotm:MY.sotm,who:MY.who,glen:MY.glen})}
+function drawMy(){
+  if(!MY){$('mysub').innerHTML='';return}
+  const f=fq(MY.freq),z=zoneOf(MY.zone),q=myQuote(),each=q.per+z[2];
+  const remd=addDays(MY.next,-7),remTxt={sms:'SMS',whatsapp:'WhatsApp',email:'email'}[MY.rem];
+  const ended=MY.status==='ended',canc=MY.status==='cancelled',paused=MY.status==='paused';
+  const st=MY.transfer&&MY.status==='active'?'<span class="tag2 p">Transferred to '+esc(MY.transfer.to)+'</span>':MY.cancelled&&MY.status==='active'?'<span class="tag2 p">Ends after paid boxes</span>':paused?'<span class="tag2 p">Paused</span>':canc?'<span class="tag2 p">Cancelled</span>':ended?'<span class="tag2 p">Completed</span>':'<span class="tag2">Active</span>';
+  const payTxt=MY.prepaidLeft>0?'Paid ✓':MY.cancelled?'No more charges':MY.prepaidLeft>0?'Paid ✓':(MY.plan==='year'?'Renewal ':'')+'Charged automatically on '+dShort(remd);
+  const paidNote=MY.prepaidLeft>0?MY.prepaidLeft+' paid box'+(MY.prepaidLeft>1?'es':'')+' left':(MY.plan==='year'?'Year renews: '+ks(each*q.count):ks(each)+' per box');
+  const who=MY.transfer?esc(MY.transfer.to):MY.who==='gift'?esc(MY.gift.to):'';
+  const nextPts=ptsFor(q.per*(MY.plan==='year'?q.count:1));
+  const msg='Hi '+(who||esc(form.name?form.name.split(' ')[0]:'there'))+', your Viro Closet '+esc(MY.name)+' box arrives on '+dShort(MY.next)+' at '+esc(MY.addr)+'. '+(MY.prepaidLeft>0?'It is already paid.':'Today we charge '+ks(each)+' for it.')+' Need to change the date or address? Reply CHANGE or visit virocloset.co.ke/my-subscription';
+  const live=!canc&&!ended;
+  $('mysub').innerHTML='<div class="mysub"><span class="scr">'+(MY.transfer?'Now delivering to '+who:MY.who==='gift'?'Gift for '+who:'Welcome back')+'</span><h2>My subscription '+st+'</h2><p class="small">'+esc(MY.no)+' · '+esc(MY.name)+': '+MY.items.map(([id,n])=>n+' × '+biById(id).n+(MY.sizes[id]?' ('+MY.sizes[id]+')':'')).join(', ')+(MY.sotm?', plus Sock of the Month':'')+'</p>'+
+   (!live?'<p>'+(ended&&MY.transfer?'All paid boxes have been delivered to '+who+'. This subscription has ended.':ended?'All '+MY.delivered+' gift boxes have been delivered.':'This subscription is cancelled.')+' You can start a new one below.</p><div class="acts"><button class="btn out" data-my="clear">Remove</button></div>':
+   '<div class="row2"><div><span class="small">Next delivery</span><b>'+(paused?'Paused':dShort(MY.next))+'</b></div><div><span class="small">Payment for next box</span><b>'+(paused?'None while paused':payTxt)+'</b><span class="small">'+paidNote+'</span></div><div><span class="small">Reminder by '+remTxt+'</span><b>'+(paused?'None while paused':dShort(remd))+'</b></div><div><span class="small">How often</span><b>'+f[1]+'</b><span class="small">'+(MY.who==='gift'?'Gift, '+MY.glen+' months':MY.plan==='year'?'Paid yearly, 10% off':'Paid box by box, 5% off')+'</span></div></div>'+
+   '<div class="loyal"><b>Viro Points:</b> you have '+PTS.bal+' point'+(PTS.bal===1?'':'s')+' (worth '+ks(PTS.bal*PT_VAL)+'). '+(MY.cancelled?'':'Your next paid box earns about '+nextPts+' more. ')+'Spend them on anything in the store. <a href="#account" style="color:var(--pink)">See my points</a></div>'+
+   '<p class="small">Delivering to: '+esc(MY.addr)+', '+z[1]+'</p>'+
+   '<div class="acts"><button class="btn" data-my="date">Change date</button><button class="btn out" data-my="addr">Change address</button><button class="btn out" data-my="box">Change box</button><button class="btn out" data-my="sizes">My sizes</button>'+(MY.who==='gift'||MY.transfer?'':'<button class="btn out" data-my="freq">Change how often</button>')+'<button class="btn out" data-my="skip">Skip next delivery</button>'+(MY.who==='gift'?'':(MY.cancelled?'':'<button class="btn out" data-my="pause">'+(paused?'Resume':'Pause')+'</button><button class="btn out" data-my="cancel">Cancel</button>'))+(MY.prepaidLeft>0&&!MY.transfer?'<button class="btn out" data-my="transfer">Transfer to someone else</button>':'')+'<button class="btn out" data-my="preview">Preview reminder</button><button class="btn out" data-my="deliver" title="Demo only">Mark next box delivered (demo)</button></div>'+
+   (myEdit==='date'?'<div class="edit"><label for="my-date">New delivery date</label><input id="my-date" type="date" min="'+minFirst()+'" value="'+MY.next+'" style="max-width:240px"><p class="small">Later deliveries follow from this date.</p><button class="btn" data-my="savedate">Save date</button></div>':'')+
+   (myEdit==='addr'?'<div class="edit"><label for="my-zone">Delivery area</label><select id="my-zone">'+zoneOpts(MY.zone,1)+'</select><label for="my-addr">Street, building or landmark</label><input id="my-addr" value="'+esc(MY.addr)+'"><br><br><button class="btn" data-my="saveaddr">Save address</button></div>':'')+
+   (myEdit==='box'?'<div class="edit"><p class="small">Swap what comes in your next unpaid box. '+(MY.prepaidLeft>0?'Prepaid boxes keep their value: if the new box costs more, we charge the difference before it ships.':'')+'</p><div class="bld">'+BI.map(x=>'<div class="bi"><div class="mini">'+art(x)+'</div><div><b>'+x.n+'</b><span class="small">'+ks(x.p)+'</span></div><div class="qty"><button data-my="oq" data-id="'+x.id+'" data-d="-1" aria-label="Fewer">−</button><span>'+(myOwn[x.id]||0)+'</span><button data-my="oq" data-id="'+x.id+'" data-d="1" aria-label="More">+</button></div></div>').join('')+'</div><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="my-sotm" style="width:20px;min-height:20px"'+(MY.sotm?' checked':'')+'> Include Sock of the Month (+'+ks(SOTM_P)+')</label><br><button class="btn" data-my="savebox">Save box</button></div>':'')+
+   (myEdit==='sizes'?'<div class="edit"><p class="small">Saved once, used for every box.</p><div class="row2" style="margin:0">'+[['boxers','Boxers'],['undershirts','Undershirts'],['vests','Vests']].map(([k,l])=>'<div><label for="pf-'+k+'" style="margin-top:0">'+l+'</label><select id="pf-'+k+'">'+['','S','M','L','XL','XXL'].map(s=>'<option'+((PROF[k]||'')===s?' selected':'')+' value="'+s+'">'+(s||'Not set')+'</option>').join('')+'</select></div>').join('')+'</div><p class="small">Socks are one size (40–45).</p><button class="btn" data-my="savesizes">Save sizes</button></div>':'')+
+   (myEdit==='freq'?'<div class="edit"><div class="freq">'+FREQ.map(x=>'<button data-my="setfreq" data-f="'+x[0]+'" aria-pressed="'+(MY.freq===x[0])+'"><b>'+x[1]+'</b><small>'+x[3]+'</small></button>').join('')+'</div></div>':'')+
+   (myEdit==='cancel'?'<div class="edit"><p><b style="color:#000">Our policy is no refunds.</b> '+(MY.prepaidLeft>0?'You have '+MY.prepaidLeft+' paid box'+(MY.prepaidLeft>1?'es':'')+' left. If you cancel, '+(MY.prepaidLeft>1?'they':'it')+' will still be delivered to you and no more payments will be taken. Or you can transfer '+(MY.prepaidLeft>1?'them':'it')+' to someone else.':'You have no paid boxes waiting, so nothing more will be delivered or charged.')+'</p><button class="btn" data-my="docancel" style="background:var(--pink);border-color:var(--pink)">'+(MY.prepaidLeft>0?'Cancel, deliver my paid boxes to me':'Yes, cancel')+'</button> '+(MY.prepaidLeft>0?'<button class="btn out" data-my="transfer">Transfer to someone else</button> ':'')+'<button class="btn out" data-my="none">Keep my subscription</button></div>':'')+
+   (myEdit==='transfer'?'<div class="edit"><p>Transfer your '+MY.prepaidLeft+' remaining paid box'+(MY.prepaidLeft>1?'es':'')+' to someone else. They get the same box on the same dates, and '+(MY.who==='gift'?'nothing renews.':'your subscription stops renewing, so no more payments are taken from you.')+' This cannot be undone.</p><label for="tr-to">Their full name *</label><input id="tr-to" autocomplete="off"><label for="tr-phone">Their phone number *</label><input id="tr-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="07XX XXX XXX"><label for="tr-zone">Their delivery area *</label><select id="tr-zone">'+zoneOpts(MY.zone,1)+'</select><label for="tr-addr">Their street, building or landmark *</label><input id="tr-addr" autocomplete="off">'+(sizeNeeded(MY.items).length?'<p class="small">Sizes: '+sizeNeeded(MY.items).map(id=>biById(id).n.split(' (')[0]+' '+(MY.sizes[id]||'-')).join(', ')+'. Change them with My sizes if needed.</p>':'')+'<p class="small">If their delivery area costs more, we ask you for the difference before the next box ships.</p><div class="err" id="trerr"></div><button class="btn" data-my="dotransfer">Transfer my boxes</button> <button class="btn out" data-my="none">Back</button></div>':'')+
+   (myEdit==='preview'?'<div class="sms">'+msg+'</div><p class="small">Sent by '+remTxt+' on '+dShort(remd)+', 7 days before delivery.</p>':''))+
+   '</div>';
+}
+$('mysub').addEventListener('click',e=>{
+  const t=e.target.closest('[data-my]');if(!t)return;const a=t.dataset.my,m=fq(MY.freq)[2];
+  if(['date','addr','freq','cancel','preview','box','sizes','transfer'].includes(a)){myEdit=myEdit===a?'':a;if(a==='box')myOwn=Object.fromEntries(MY.items)}
+  if(a==='none')myEdit='';
+  if(a==='oq'){myOwn[t.dataset.id]=Math.max(0,Math.min(30,(myOwn[t.dataset.id]||0)+ +t.dataset.d))}
+  if(a==='savebox'){const it=Object.entries(myOwn).filter(([,n])=>n>0);if(!it.length){toast('Add at least one item');return}MY.items=it;MY.sotm=$('my-sotm').checked;MY.name=PKG.find(k=>JSON.stringify(k.items)===JSON.stringify(it))?.n||'My own bundle';it.forEach(([id])=>{const b=biById(id);if(b.sz)MY.sizes[id]=MY.sizes[id]||PROF[b.prof]||'M'});myEdit='';toast('Box updated')}
+  if(a==='savesizes'){['boxers','undershirts','vests'].forEach(k=>{const v=$('pf-'+k).value;if(v)PROF[k]=v;else delete PROF[k]});save('vcl_sizes',PROF);MY.items.forEach(([id])=>{const b=biById(id);if(b.sz&&PROF[b.prof])MY.sizes[id]=PROF[b.prof]});myEdit='';toast('Sizes saved')}
+  if(a==='savedate'){const v=$('my-date').value;if(v&&v>=minFirst()){MY.next=v;myEdit='';toast('Delivery date updated')}}
+  if(a==='saveaddr'){const v=$('my-addr').value.trim();if(v){MY.addr=v;MY.zone=$('my-zone').value;myEdit='';toast('Address updated')}}
+  if(a==='setfreq'){MY.freq=t.dataset.f;if(MY.freq==='y')MY.plan='year';myEdit='';toast('Schedule updated')}
+  if(a==='skip'){MY.next=addMonths(MY.next,m);toast(MY.prepaidLeft>0?'Skipped. Your paid box moves to the next date':'Next delivery skipped, nothing charged')}
+  if(a==='pause'){MY.status=MY.status==='paused'?'active':'paused';if(MY.status==='active'&&MY.next<minFirst())MY.next=addMonths(MY.next,m);toast(MY.status==='paused'?'Subscription paused':'Subscription resumed')}
+  if(a==='transfer'&&myEdit!=='transfer')myEdit='transfer';
+  if(a==='dotransfer'){const to=$('tr-to').value.trim(),ph=$('tr-phone').value.trim(),ad=$('tr-addr').value.trim();
+    const er=!to?'Please enter their name.':!phoneOk(ph)?'Please enter their Kenyan phone number, e.g. 0712 345 678.':!ad?'Please tell us where to deliver.':'';
+    if(er){$('trerr').textContent=er;return}
+    MY.transfer={to,phone:ph,from:MY.who==='gift'?MY.gift.to:(form.name||''),date:ymd(new Date())};MY.zone=$('tr-zone').value;MY.addr=ad;MY.cancelled=true;if(MY.status==='paused')MY.status='active';myEdit='';toast('Done. Your paid boxes now go to '+to)}
+  if(a==='docancel'){MY.status=MY.prepaidLeft>0?'active':'cancelled';MY.cancelled=true;if(MY.prepaidLeft===0)MY.status='cancelled';myEdit='';toast('Subscription cancelled')}
+  if(a==='deliver'){
+    if(MY.status==='paused'){toast('Resume first to receive boxes');return}
+    const q=myQuote(),z=zoneOf(MY.zone);
+    let chg='';if(MY.prepaidLeft<=0){const amt=MY.plan==='year'?(q.per+z[2])*q.count:(q.per+z[2]);MY.prepaidLeft=MY.plan==='year'?q.count:1;const g=earn(q.per*MY.prepaidLeft,'Subscription '+MY.no+' payment');chg='Charged '+ks(amt)+' a week before'+(g?', +'+g+' points':'')+'. '}
+    MY.delivered++;MY.prepaidLeft--;
+    if(MY.prepaidLeft<=0&&(MY.who==='gift'||MY.cancelled))MY.status=MY.who==='gift'||MY.transfer?'ended':'cancelled';
+    else MY.next=addMonths(MY.next,m);
+    toast((chg||'')+'Box '+MY.delivered+' delivered'+(MY.transfer?' to '+MY.transfer.to:''));
+  }
+  if(a==='clear'){MY=null;try{localStorage.removeItem('vcl_sub')}catch(er){};drawMy();return}
+  save('vcl_sub',MY);drawMy();
+});
+$('st4').innerHTML='<img src="img/story-subscribe.jpg" alt="Putting on fresh socks" loading="lazy" style="object-position:center 70%">';
+
+if(innerWidth<620)$('hq').placeholder='Search';
+$('hq').addEventListener('input',e=>{if(!e.target.value&&q){q='';$('q').value='';render()}});
+$('hsearch').addEventListener('submit',e=>{e.preventDefault();q=$('hq').value.trim();$('q').value=q;hideAll();if(location.hash!=='#shop')location.hash='shop';setCat($('hcat').value);window.scrollTo(0,0)});
+/* ===== Compare products ===== */
+let CMP=load('vcl_cmp',[]).filter(id=>byId(id));
+function cmpCount(){document.querySelectorAll('[data-ccnt]').forEach(e=>e.textContent=CMP.length)}
+function toggleCmp(id){const i=CMP.indexOf(id);if(i>=0){CMP.splice(i,1);toast('Removed from compare')}else{if(CMP.length>=4){toast('You can compare up to 4 products');return}CMP.push(id);toast('Added to compare ('+CMP.length+')')}save('vcl_cmp',CMP);cmpCount();document.querySelectorAll('[data-cmp="'+id+'"]').forEach(b=>{b.setAttribute('aria-pressed',CMP.includes(id));b.textContent=CMP.includes(id)?'✓ In compare':'Compare'})}
+function openCmp(){
+  const ps=CMP.map(byId).filter(Boolean);
+  $('pbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><div style="padding:26px"><h2 style="margin-top:0">Compare products</h2>'+(!ps.length?'<p>Nothing to compare yet. Open a product and tap <b>Compare</b> to add it (up to 4).</p><a class="btn" href="#shop" data-cat="all">Browse the shop</a>':
+   '<div style="overflow-x:auto"><table class="tinfo cmpt"><tr><th></th>'+ps.map(p=>'<td><div class="pimg" style="aspect-ratio:1;margin:0 0 8px">'+art(p)+'</div><b style="color:#000">'+esc(p.n)+'</b></td>').join('')+'</tr>'+
+   [['Price',p=>ks(p.p)],['Category',p=>esc(catLabel(p))],['Sizes',p=>esc((p.s||['One size']).join(', '))],['Rating',p=>'<span class="stars">'+starTxt(avgOf(p))+'</span> '+avgOf(p).toFixed(1)],['About',p=>esc((SEO[p.id]&&SEO[p.id].short)||'')]].map(([l,f])=>'<tr><th>'+l+'</th>'+ps.map(p=>'<td>'+f(p)+'</td>').join('')+'</tr>').join('')+
+   '<tr><th></th>'+ps.map(p=>'<td><button class="btn" data-'+(multi(p)?'pv':'add')+'="'+p.id+'" style="width:100%">'+(multi(p)?'Choose size':'Add to cart')+'</button><button class="lnk" data-cmp="'+p.id+'" data-cmprm style="margin-top:8px">Remove</button></td>').join('')+'</tr></table></div>')+'</div>';
+  show('pm');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-cmp-open]')){e.preventDefault();hideAll();openCmp();return}
+  const c=e.target.closest('[data-cmp]');if(c){e.stopPropagation();toggleCmp(c.dataset.cmp);if(c.hasAttribute('data-cmprm'))openCmp()}
+},true);
+cmpCount();
+function openSubPop(){
+  const pk=PKG.map(k=>{const t=boxTotal(k.items);return '<button type="button" data-subpkg="'+k.id+'"><b>'+esc(k.n)+'</b><small>'+k.items.map(([id,n])=>n+' × '+biById(id).n.replace(/ \((pair|single|3 pack)\)/,'').toLowerCase()).join(', ')+'</small><span class="pr">'+ks(Math.round(t*0.95)).replace('.00','')+'</span><s>'+ks(t).replace('.00','')+'</s><small style="display:inline;margin-left:4px">/ box</small></button>'}).join('');
+  $('pbox').innerHTML='<button class="x" data-close aria-label="Close" style="z-index:3;background:#fff">×</button><div class="spop"><div class="sph"><img src="img/story-subscribe.jpg" alt=""><div class="ov"><span class="scr">Never run out again</span><h2>Subscribe &amp; Save</h2></div></div>'+
+   '<div class="spb"><h2 style="margin:0 0 4px;font-size:28px">Fresh socks &amp; boxers, on your schedule</h2><p class="small" style="margin:0">Pick a box, choose how often, and we deliver. Monthly, quarterly, every 6 months or yearly.</p>'+
+   '<ul class="perks"><li><span class="ic">%</span><span><b>5% off every box</b>10% when you pay a year upfront</span></li><li><span class="ic">✓</span><span><b>Paid upfront</b>Delivery day is just delivery</span></li><li><span class="ic" style="font-size:12px;font-weight:700">7d</span><span><b>Reminder 7 days before</b>Change date or address in time</span></li><li><span class="ic">★</span><span><b>Earn Viro Points</b>On every box you pay for</span></li></ul>'+
+   '<p style="margin:0 0 8px;font-weight:700;color:#000">Choose a ready-made box</p><div class="spk">'+pk+'</div>'+
+   '<div class="acts2"><button type="button" class="btn" data-subown>Build your own box</button><a class="btn out" href="#subscribe" data-close>See all options</a></div>'+
+   '<p class="small" style="margin:12px 0 0">Gift subscriptions available. No refunds: cancel any time and your paid boxes still arrive, or transfer them to someone else.</p></div></div>';
+  hideAll();show('pm');$('pbox').scrollTop=0;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-subpop]')){e.preventDefault();e.stopPropagation();openSubPop();return}
+  if(e.target.closest('[data-open-menu]')){e.preventDefault();$('mnav').classList.add('on');$('shade').classList.add('on');return}
+  const k=e.target.closest('[data-subpkg]');if(k){sb.mode='pkg';sb.pkg=k.dataset.subpkg;hideAll();if(location.hash==='#subscribe')route();else location.hash='subscribe';return}
+  if(e.target.closest('[data-subown]')){sb.mode='own';hideAll();if(location.hash==='#subscribe')route();else location.hash='subscribe'}
+},true);
+function route(){
+  const v=(location.hash||'#home').slice(1);
+  document.body.dataset.view=['shop','about','contact','subscribe','account','admin'].includes(v)?v:'home';if(v==='admin')drawAdmin();
+  if(v==='subscribe')drawSubPage();if(v==='account')drawAcct();
+  hideAll();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+drawMenus();drawCards();drawCart();route();
+}
+</script>
+</body>
+</html>
