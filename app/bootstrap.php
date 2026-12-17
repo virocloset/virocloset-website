@@ -54,9 +54,26 @@ function vc_installed(): bool
 {
     if (!vc_config()) return false;
     try {
-        return (int) vc_db()->query('SELECT COUNT(*) FROM admins')->fetchColumn() > 0;
+        $ok = (int) vc_db()->query('SELECT COUNT(*) FROM admins')->fetchColumn() > 0;
     } catch (Throwable $e) {
         return false;
+    }
+    if ($ok) vc_migrate();
+    return $ok;
+}
+
+// Small database updates for new features, run once.
+function vc_migrate(): void
+{
+    static $done = false;
+    if ($done) return;
+    $done = true;
+    $v = (int) vc_setting('schema_version', 1);
+    if ($v < 2) {
+        $db = vc_db();
+        $cols = array_column($db->query('SHOW COLUMNS FROM orders')->fetchAll(), 'Field');
+        if (!in_array('pay_ref', $cols, true)) $db->exec("ALTER TABLE orders ADD pay_ref VARCHAR(80) NOT NULL DEFAULT '', ADD paid_at DATETIME NULL, ADD INDEX (pay_ref)");
+        vc_set_setting('schema_version', 2);
     }
 }
 
@@ -231,3 +248,74 @@ const VC_STATUSES = [
     'delivered' => 'Delivered / collected',
     'cancelled' => 'Cancelled',
 ];
+
+/* ---------- Paystack ---------- */
+
+function vc_paystack(): ?array
+{
+    $k = vc_setting('paystack', null);
+    return (is_array($k) && !empty($k['secret'])) ? $k : null;
+}
+
+function vc_paystack_call(string $method, string $path, ?array $body = null): array
+{
+    $k = vc_paystack();
+    if (!$k) throw new RuntimeException('Paystack is not connected.');
+    $ch = curl_init((getenv('VC_PAYSTACK_BASE') ?: 'https://api.paystack.co') . $path);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_TIMEOUT => 25,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $k['secret'], 'Content-Type: application/json'],
+    ]);
+    if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
+    $raw = curl_exec($ch);
+    $err = curl_error($ch);
+    curl_close($ch);
+    $j = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($j)) throw new RuntimeException('Could not reach Paystack. ' . $err);
+    if (empty($j['status'])) throw new RuntimeException('Paystack said: ' . ($j['message'] ?? 'unknown error'));
+    return $j['data'] ?? [];
+}
+
+function vc_site_url(): string
+{
+    $host = preg_replace('/[^A-Za-z0-9.:-]/', '', $_SERVER['HTTP_HOST'] ?? 'virocloset.com');
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    return ($https ? 'https' : 'http') . '://' . $host;
+}
+
+// Starts a Paystack payment for an order and returns the page to send the customer to.
+function vc_paystack_start(array $order): string
+{
+    $email = filter_var($order['email'], FILTER_VALIDATE_EMAIL) ? $order['email'] : preg_replace('/\D/', '', $order['phone']) . '@customers.virocloset.com';
+    $ref = $order['order_no'] . '-' . bin2hex(random_bytes(3));
+    $d = vc_paystack_call('POST', '/transaction/initialize', [
+        'email' => $email,
+        'amount' => (int) $order['total'] * 100,
+        'currency' => 'KES',
+        'reference' => $ref,
+        'callback_url' => vc_site_url() . '/api/paystack-return.php',
+        'channels' => $order['pay_method'] === 'card' ? ['card'] : ['mobile_money', 'card'],
+        'metadata' => ['order_no' => $order['order_no'], 'phone' => $order['phone'], 'name' => $order['name']],
+    ]);
+    vc_db()->prepare('UPDATE orders SET pay_ref = ? WHERE id = ?')->execute([$ref, $order['id']]);
+    return (string) $d['authorization_url'];
+}
+
+// Asks Paystack whether a payment went through, and marks the order paid. Returns the order.
+function vc_paystack_confirm(string $ref): ?array
+{
+    $st = vc_db()->prepare('SELECT * FROM orders WHERE pay_ref = ?');
+    $st->execute([$ref]);
+    $o = $st->fetch();
+    if (!$o) return null;
+    if ($o['status'] !== 'awaiting_payment') return $o;
+    $d = vc_paystack_call('GET', '/transaction/verify/' . rawurlencode($ref));
+    if (($d['status'] ?? '') === 'success' && (int) ($d['amount'] ?? 0) >= (int) $o['total'] * 100 && strtoupper($d['currency'] ?? '') === 'KES') {
+        $note = trim(($o['admin_note'] ?? '') . "\nPaid on Paystack (" . ($d['channel'] ?? '') . '), reference ' . $ref);
+        vc_db()->prepare("UPDATE orders SET status = 'paid', paid_at = NOW(), admin_note = ? WHERE id = ? AND status = 'awaiting_payment'")->execute([$note, $o['id']]);
+        $o['status'] = 'paid';
+    }
+    return $o;
+}

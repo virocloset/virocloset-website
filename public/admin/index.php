@@ -92,6 +92,18 @@ if ($p === 'orders') {
 
 if ($p === 'order') {
     $id = (int) ($_GET['id'] ?? 0);
+    if ($post && ($_POST['act'] ?? '') === 'check') {
+        $st = $db->prepare('SELECT pay_ref FROM orders WHERE id = ?');
+        $st->execute([$id]);
+        $ref = (string) $st->fetchColumn();
+        try {
+            $o = $ref !== '' ? vc_paystack_confirm($ref) : null;
+            vc_flash($o && $o['status'] === 'paid' ? 'Paystack confirms this order is paid.' : 'Paystack has no successful payment for this order yet.', $o && $o['status'] === 'paid' ? 'ok' : 'err');
+        } catch (Throwable $e) {
+            vc_flash($e->getMessage(), 'err');
+        }
+        vc_redirect('/admin/?p=order&id=' . $id);
+    }
     if ($post) {
         $s = (string) ($_POST['status'] ?? '');
         if (isset(VC_STATUSES[$s])) {
@@ -113,7 +125,10 @@ if ($p === 'order') {
     $wa = preg_replace('/\D/', '', $o['phone']);
     if (str_starts_with($wa, '0')) $wa = '254' . substr($wa, 1);
     echo ' · <a href="https://wa.me/' . h($wa) . '" target="_blank">WhatsApp</a>' . ($o['email'] ? '<br>Email: ' . h($o['email']) : '') . '</p>';
-    echo '<p>Pays by: <b>' . ($o['pay_method'] === 'card' ? 'Card' : 'M-Pesa') . '</b><br>Placed: ' . h(date('j M Y, H:i', strtotime($o['created_at']))) . '</p></div>';
+    echo '<p>Pays by: <b>' . (['card' => 'Card', 'cod' => 'Cash on delivery'][$o['pay_method']] ?? 'M-Pesa') . '</b><br>Placed: ' . h(date('j M Y, H:i', strtotime($o['created_at']))) . '</p>';
+    if (!empty($o['paid_at'])) echo '<p>Paid: ' . h(date('j M Y, H:i', strtotime($o['paid_at']))) . '</p>';
+    if (!empty($o['pay_ref']) && $o['status'] === 'awaiting_payment') echo '<form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="check"><button class="btn sm out">Check payment on Paystack</button></form>';
+    echo '</div>';
     echo '<div class="card"><h2 style="margin-top:0">Delivery</h2><p>' . h($o['zone_name'] ?: 'Vouchers only, no delivery') . '</p><p>' . nl2br(h($o['address'])) . '</p></div></div>';
     echo '<div class="card"><h2 style="margin-top:0">Items</h2><table><tr><th>Item</th><th>Size</th><th>Qty</th><th class="right">Price</th></tr>';
     foreach ($items as $it) {
@@ -412,6 +427,52 @@ if ($p === 'subscribers') {
     foreach ($rows as $r) echo '<tr><td>' . h($r['email']) . '</td><td>' . h($r['created_at']) . '</td></tr>';
     if (!$rows) echo '<tr><td colspan="2" class="muted">No sign-ups yet.</td></tr>';
     echo '</table>';
+    vc_admin_foot();
+    exit;
+}
+
+/* ================= PAYMENTS (PAYSTACK) ================= */
+if ($p === 'payments') {
+    $cur = vc_setting('paystack', []) ?: [];
+    if ($post) {
+        $act = (string) ($_POST['act'] ?? 'save');
+        if ($act === 'save') {
+            $pub = trim((string) ($_POST['public'] ?? ''));
+            $sec = trim((string) ($_POST['secret'] ?? ''));
+            if ($sec === '') $sec = (string) ($cur['secret'] ?? '');
+            if ($pub !== '' && !preg_match('/^pk_(test|live)_[A-Za-z0-9]+$/', $pub)) vc_flash('The public key should start with pk_live_ or pk_test_.', 'err');
+            elseif ($sec !== '' && !preg_match('/^sk_(test|live)_[A-Za-z0-9]+$/', $sec)) vc_flash('The secret key should start with sk_live_ or sk_test_.', 'err');
+            else {
+                vc_set_setting('paystack', ['public' => $pub, 'secret' => $sec]);
+                try {
+                    vc_paystack_call('GET', '/transaction?perPage=1');
+                    vc_flash('Paystack is connected. Customers will now pay on Paystack at checkout.');
+                } catch (Throwable $e) {
+                    vc_flash('Keys saved, but Paystack did not accept them: ' . $e->getMessage(), 'err');
+                }
+            }
+        } elseif ($act === 'cod') {
+            vc_set_setting('cod', !vc_setting('cod', false));
+            vc_flash(vc_setting('cod', false) ? 'Cash on delivery is on.' : 'Cash on delivery is off.');
+        } elseif ($act === 'off') {
+            vc_set_setting('paystack', []);
+            vc_flash('Paystack is switched off. New orders wait for you to send a payment request.');
+        }
+        vc_redirect('/admin/?p=payments');
+    }
+    $mode = !empty($cur['secret']) ? (str_starts_with($cur['secret'], 'sk_live_') ? 'Live (real money)' : 'Test mode (no real money)') : 'Not connected';
+    vc_admin_head('Payments', $admin, 'payments');
+    echo '<h1>Payments (Paystack)</h1><div class="card"><p>Status: <b>' . h($mode) . '</b></p>';
+    echo '<p class="muted">Find your keys in your Paystack dashboard under <b>Settings › API Keys &amp; Webhooks</b>. Use the test keys first to try it, then the live keys. Never share your secret key with anyone.</p>';
+    echo '<form method="post" autocomplete="off">' . vc_csrf_field() . '<input type="hidden" name="act" value="save">';
+    echo '<label for="public">Public key</label><input type="text" id="public" name="public" value="' . h($cur['public'] ?? '') . '" placeholder="pk_live_...">';
+    echo '<label for="secret">Secret key <span class="hint">' . (!empty($cur['secret']) ? 'Saved (ends in ' . h(substr($cur['secret'], -4)) . '). Leave empty to keep it.' : 'Starts with sk_live_ or sk_test_') . '</span></label><input type="password" id="secret" name="secret" autocomplete="new-password">';
+    echo '<p><button class="btn">Save and check</button></p></form>';
+    if (!empty($cur['secret'])) echo '<form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="off"><button class="btn sm out">Switch Paystack off</button></form>';
+    echo '</div><div class="card"><h2 style="margin-top:0">Cash on delivery</h2><p>Status: <b>' . (vc_setting('cod', false) ? 'On' : 'Off') . '</b>. Customers pay the rider, or pay at the shop when they pick up. Not offered for gift vouchers or subscriptions.</p><form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="cod"><button class="btn sm out">' . (vc_setting('cod', false) ? 'Turn cash on delivery off' : 'Turn cash on delivery on') . '</button></form>';
+    echo '</div><div class="card"><h2 style="margin-top:0">Paste these into Paystack</h2><p class="muted">In the same Paystack page (API Keys &amp; Webhooks), paste these two addresses and save. This lets Paystack tell your shop when a payment succeeds.</p>';
+    echo '<label>Callback URL</label><input type="text" readonly value="' . h(vc_site_url() . '/api/paystack-return.php') . '" onclick="this.select()">';
+    echo '<label>Webhook URL</label><input type="text" readonly value="' . h(vc_site_url() . '/api/paystack-webhook.php') . '" onclick="this.select()"></div>';
     vc_admin_foot();
     exit;
 }

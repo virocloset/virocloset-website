@@ -12,7 +12,7 @@ $name = vc_str($in['name'] ?? '', 160);
 $phone = vc_str($in['phone'] ?? '', 40);
 $email = vc_str($in['email'] ?? '', 190);
 $addr = vc_str($in['addr'] ?? '', 255);
-$pay = ($in['pay'] ?? 'mpesa') === 'card' ? 'card' : 'mpesa';
+$pay = in_array($in['pay'] ?? '', ['card', 'cod'], true) ? $in['pay'] : 'mpesa';
 $zoneId = vc_str($in['zone'] ?? '', 40);
 
 if ($name === '') vc_json(['error' => 'Please enter your name.'], 422);
@@ -67,7 +67,9 @@ if ($kind === 'shop') {
     } else {
         $zoneId = '';
     }
+    if ($pay === 'cod' && ($onlyVouchers || !vc_setting('cod', false))) vc_json(['error' => 'Cash on delivery is not available for this order. Please choose M-Pesa or card.'], 422);
 } else {
+    if ($pay === 'cod') vc_json(['error' => 'Subscriptions are paid upfront. Please choose M-Pesa or card.'], 422);
     $s = is_array($in['sub'] ?? null) ? $in['sub'] : [];
     $quoted = (int) ($s['quoted_total'] ?? 0);
     if ($quoted <= 0 || $quoted > 2000000 || empty($s['items'])) vc_json(['error' => 'Please choose what goes in your box.'], 422);
@@ -113,4 +115,12 @@ try {
     error_log('Order failed: ' . $e->getMessage());
     vc_json(['error' => 'We could not save your order. Please try again, or WhatsApp us on 0710 867965.'], 500);
 }
-vc_json(['order_no' => $no, 'total' => $total]);
+$payUrl = null;
+if ($total > 0 && $pay !== 'cod' && vc_paystack()) {
+    try {
+        $payUrl = vc_paystack_start(['id' => $oid, 'order_no' => $no, 'total' => $total, 'email' => $email, 'phone' => $phone, 'name' => $name, 'pay_method' => $pay]);
+    } catch (Throwable $e) {
+        error_log('Paystack start failed for ' . $no . ': ' . $e->getMessage());
+    }
+}
+vc_json(['order_no' => $no, 'total' => $total, 'pay_url' => $payUrl]);
