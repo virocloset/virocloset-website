@@ -10,7 +10,7 @@ function vc_admin_head(string $title, ?array $admin = null, string $active = '')
     header('X-Robots-Tag: noindex');
     $nav = [
         'orders' => 'Orders', 'products' => 'Products', 'categories' => 'Categories', 'zones' => 'Delivery fees',
-        'discounts' => 'Discount codes', 'reviews' => 'Reviews', 'subscribers' => 'Newsletter', 'account' => 'My account',
+        'discounts' => 'Discount codes', 'reviews' => 'Reviews', 'subscribers' => 'Newsletter', 'payments' => 'Payments', 'account' => 'My account',
     ];
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
     echo '<meta name="robots" content="noindex,nofollow"><title>' . h($title) . ' | Viro Closet admin</title>';
