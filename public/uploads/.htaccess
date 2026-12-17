@@ -1,0 +1,5 @@
+# Only photos live here. Never run code from this folder.
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh)$">
+Require all denied
+</FilesMatch>
+Options -Indexes

@@ -5,8 +5,8 @@ set -e
 cd "$HOME/repositories/virocloset-website"
 echo "Getting the latest version from GitHub..."
 git pull --ff-only
-DEST="$HOME/public_html/preview"
-mkdir -p "$DEST"
-cp -R site/. "$DEST/"
-cp -R home/. "$HOME/public_html/"
+mkdir -p "$HOME/virocloset-app" "$HOME/public_html/uploads"
+cp -R app/. "$HOME/virocloset-app/"
+cp -R public/. "$HOME/public_html/"
+rm -f "$HOME/public_html/index.html"
 echo "Done. Refresh your website to see the changes."

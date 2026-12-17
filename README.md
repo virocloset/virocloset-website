@@ -1,7 +1,8 @@
 # ViroCloset website
 
-- `home/` is the "coming soon" page at virocloset.com.
-- `site/` is the website (currently the design preview, no real payments yet).
-- `.cpanel.yml` tells cPanel where to copy the site (home/ to public_html, site/ to public_html/preview).
-- `deploy/update.sh` puts the latest merged version live. In cPanel Terminal run:
-  `bash ~/repositories/virocloset-website/deploy/update.sh`
+- `public/` goes into `public_html` (the shop at virocloset.com and the admin at virocloset.com/admin/login).
+- `app/` goes into `~/virocloset-app`, outside public_html, so nobody can open it in a browser.
+- The database password is saved by the setup page in `~/virocloset-config.php`. It is never in GitHub.
+- `.cpanel.yml` tells cPanel's "Deploy HEAD Commit" button where to copy things.
+
+First time only: open virocloset.com/admin/setup/ and follow the page.

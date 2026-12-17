@@ -2,6 +2,8 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
-    - /bin/mkdir -p ${DEPLOYPATH}preview
-    - /bin/cp -R site/. ${DEPLOYPATH}preview/
-    - /bin/cp -R home/. $DEPLOYPATH
+    - export APPPATH=$HOME/virocloset-app/
+    - /bin/mkdir -p $APPPATH ${DEPLOYPATH}uploads
+    - /bin/cp -R app/. $APPPATH
+    - /bin/cp -R public/. $DEPLOYPATH
+    - /bin/rm -f ${DEPLOYPATH}index.html
