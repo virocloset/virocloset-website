@@ -67,7 +67,7 @@ if ($kind === 'shop') {
     } else {
         $zoneId = '';
     }
-    if ($pay === 'cod' && ($onlyVouchers || !vc_setting('cod', true))) vc_json(['error' => 'Cash on delivery is not available for this order. Please choose M-Pesa or card.'], 422);
+    if ($pay === 'cod' && ($onlyVouchers || !vc_setting('cod', false))) vc_json(['error' => 'Cash on delivery is not available for this order. Please choose M-Pesa or card.'], 422);
 } else {
     if ($pay === 'cod') vc_json(['error' => 'Subscriptions are paid upfront. Please choose M-Pesa or card.'], 422);
     $s = is_array($in['sub'] ?? null) ? $in['sub'] : [];

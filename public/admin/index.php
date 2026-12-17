@@ -452,8 +452,8 @@ if ($p === 'payments') {
                 }
             }
         } elseif ($act === 'cod') {
-            vc_set_setting('cod', !vc_setting('cod', true));
-            vc_flash(vc_setting('cod', true) ? 'Cash on delivery is on.' : 'Cash on delivery is off.');
+            vc_set_setting('cod', !vc_setting('cod', false));
+            vc_flash(vc_setting('cod', false) ? 'Cash on delivery is on.' : 'Cash on delivery is off.');
         } elseif ($act === 'off') {
             vc_set_setting('paystack', []);
             vc_flash('Paystack is switched off. New orders wait for you to send a payment request.');
@@ -469,7 +469,7 @@ if ($p === 'payments') {
     echo '<label for="secret">Secret key <span class="hint">' . (!empty($cur['secret']) ? 'Saved (ends in ' . h(substr($cur['secret'], -4)) . '). Leave empty to keep it.' : 'Starts with sk_live_ or sk_test_') . '</span></label><input type="password" id="secret" name="secret" autocomplete="new-password">';
     echo '<p><button class="btn">Save and check</button></p></form>';
     if (!empty($cur['secret'])) echo '<form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="off"><button class="btn sm out">Switch Paystack off</button></form>';
-    echo '</div><div class="card"><h2 style="margin-top:0">Cash on delivery</h2><p>Status: <b>' . (vc_setting('cod', true) ? 'On' : 'Off') . '</b>. Customers pay the rider, or pay at the shop when they pick up. Not offered for gift vouchers or subscriptions.</p><form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="cod"><button class="btn sm out">' . (vc_setting('cod', true) ? 'Turn cash on delivery off' : 'Turn cash on delivery on') . '</button></form>';
+    echo '</div><div class="card"><h2 style="margin-top:0">Cash on delivery</h2><p>Status: <b>' . (vc_setting('cod', false) ? 'On' : 'Off') . '</b>. Customers pay the rider, or pay at the shop when they pick up. Not offered for gift vouchers or subscriptions.</p><form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="cod"><button class="btn sm out">' . (vc_setting('cod', false) ? 'Turn cash on delivery off' : 'Turn cash on delivery on') . '</button></form>';
     echo '</div><div class="card"><h2 style="margin-top:0">Paste these into Paystack</h2><p class="muted">In the same Paystack page (API Keys &amp; Webhooks), paste these two addresses and save. This lets Paystack tell your shop when a payment succeeds.</p>';
     echo '<label>Callback URL</label><input type="text" readonly value="' . h(vc_site_url() . '/api/paystack-return.php') . '" onclick="this.select()">';
     echo '<label>Webhook URL</label><input type="text" readonly value="' . h(vc_site_url() . '/api/paystack-webhook.php') . '" onclick="this.select()"></div>';

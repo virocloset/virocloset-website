@@ -32,7 +32,7 @@ $data = [
     'open' => $open['id'] ?? null,
     'csrf' => vc_csrf(),
     'paystack' => (bool) vc_paystack(),
-    'cod' => (bool) vc_setting('cod', true),
+    'cod' => (bool) vc_setting('cod', false),
 ];
 
 $html = file_get_contents(VC_APP_DIR . '/shop.html');
