@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Always use the secure https address
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Product pages, e.g. /product/black-ankle-socks/
+RewriteRule ^product/[^/]+/?$ index.php [L]
+</IfModule>
+<Files "vc.php">
+Require all denied
+</Files>

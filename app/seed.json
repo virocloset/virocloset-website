@@ -1,0 +1,1203 @@
+{
+ "cats": [
+  {
+   "id": "socks",
+   "n": "Socks",
+   "s": [
+    {
+     "id": "happy",
+     "n": "Happy socks"
+    },
+    {
+     "id": "boat",
+     "n": "Boat socks"
+    },
+    {
+     "id": "ankle",
+     "n": "Ankle socks"
+    },
+    {
+     "id": "lowcut",
+     "n": "Men's low cut socks"
+    },
+    {
+     "id": "mesh",
+     "n": "Mesh socks"
+    },
+    {
+     "id": "liner",
+     "n": "Liner socks"
+    },
+    {
+     "id": "thigh",
+     "n": "Thigh high socks"
+    },
+    {
+     "id": "plain",
+     "n": "Plain coloured socks"
+    },
+    {
+     "id": "official",
+     "n": "Official socks"
+    }
+   ]
+  },
+  {
+   "id": "neckties",
+   "n": "Neckties",
+   "s": [
+    {
+     "id": "slim",
+     "n": "Slim fit ties"
+    },
+    {
+     "id": "wide8",
+     "n": "8cm wide ties"
+    }
+   ]
+  },
+  {
+   "id": "belts",
+   "n": "Belts",
+   "s": [
+    {
+     "id": "braided",
+     "n": "Braided belts"
+    },
+    {
+     "id": "leather",
+     "n": "Leather belts"
+    }
+   ]
+  },
+  {
+   "id": "boxers",
+   "n": "Boxers",
+   "s": [
+    {
+     "id": "loose",
+     "n": "Loose fit boxers"
+    },
+    {
+     "id": "fitted",
+     "n": "Fitted boxers"
+    },
+    {
+     "id": "shorts",
+     "n": "Boxer shorts"
+    },
+    {
+     "id": "yfront",
+     "n": "Y-front boxers"
+    }
+   ]
+  },
+  {
+   "id": "undershirts",
+   "n": "Undershirts",
+   "s": []
+  },
+  {
+   "id": "vests",
+   "n": "Vests",
+   "s": []
+  },
+  {
+   "id": "caps",
+   "n": "Caps",
+   "s": [
+    {
+     "id": "fedora",
+     "n": "Fedora"
+    },
+    {
+     "id": "kangol",
+     "n": "Kangol"
+    },
+    {
+     "id": "baseball",
+     "n": "Baseball cap"
+    },
+    {
+     "id": "homburg",
+     "n": "Homburg"
+    }
+   ]
+  },
+  {
+   "id": "vouchers",
+   "n": "Gift Vouchers",
+   "s": []
+  }
+ ],
+ "products": [
+  {
+   "id": "a1",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Black patterned print",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#e6e6e6",
+   "pt": "print",
+   "pop": 9,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a black patterned print. One size fits shoe sizes 40 to 45.",
+   "long": [
+    "Add a touch of style to every step with our black patterned print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Black Patterned Print | Viro Closet Kenya",
+   "md": "Buy black patterned print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/ankle-socks-black-patterned-print/",
+   "sort": 0
+  },
+  {
+   "id": "a2",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Black small blocks patterned print",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#c9c9c9",
+   "pt": "blocks",
+   "pop": 7,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a black small blocks patterned print. One size fits shoe sizes 40 to 45.",
+   "long": [
+    "Add a touch of style to every step with our black small blocks patterned print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Black Small Blocks Patterned Print | Viro Closet",
+   "md": "Buy black small blocks patterned print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/ankle-socks-black-small-blocjs-patterned-print/",
+   "sort": 1
+  },
+  {
+   "id": "a3",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Green, cream argyle print",
+   "p": 250,
+   "a": "#2f5d3a",
+   "b": "#efe6cf",
+   "pt": "argyle",
+   "pop": 8,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a green, cream argyle print. One size fits shoe sizes 40 to 45.",
+   "long": [
+    "Add a touch of style to every step with our green, cream argyle print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Green, Cream Argyle Print | Viro Closet Kenya",
+   "md": "Buy green, cream argyle print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/ankle-socks-greencream-argyle-print/",
+   "sort": 2
+  },
+  {
+   "id": "a4",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Red patterned print",
+   "p": 250,
+   "a": "#b3202c",
+   "b": "#f2d0a0",
+   "pt": "print",
+   "pop": 6,
+   "nw": 1,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a red patterned print. One size fits shoe sizes 40 to 45.",
+   "long": [
+    "Add a touch of style to every step with our red patterned print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Red Patterned Print | Viro Closet Kenya",
+   "md": "Buy red patterned print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/ankle-socks-red-patterned-print/",
+   "sort": 3
+  },
+  {
+   "id": "a5",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Grey, green argyle print",
+   "p": 250,
+   "a": "#8a8f93",
+   "b": "#3d6b48",
+   "pt": "argyle",
+   "pop": 6,
+   "nw": 1,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a grey, green argyle print. One size fits shoe sizes 40 to 45.",
+   "long": [
+    "Add a touch of style to every step with our grey, green argyle print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Grey, Green Argyle Print | Viro Closet Kenya",
+   "md": "Buy grey, green argyle print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/ankle-socks-greygreen-argyle-print/",
+   "sort": 4
+  },
+  {
+   "id": "o1",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Navy grey striped print",
+   "p": 250,
+   "a": "#1f2f55",
+   "b": "#9aa0a6",
+   "pt": "stripes",
+   "pop": 7,
+   "nw": 1,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in navy grey striped print that stay hidden in loafers and sneakers. One size 40 to 45.",
+   "long": [
+    "Our navy grey striped print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Navy Grey Striped Print | Viro Closet Kenya",
+   "md": "Navy grey striped print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/boat-socks-navy-grey-striped-print/",
+   "sort": 5
+  },
+  {
+   "id": "o2",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Brown, navy polka dot",
+   "p": 250,
+   "a": "#6b4a2e",
+   "b": "#1f2f55",
+   "pt": "dots",
+   "pop": 6,
+   "nw": 1,
+   "s": [
+    "One size (40–45)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in brown, navy polka dot that stay hidden in loafers and sneakers. One size 40 to 45.",
+   "long": [
+    "Our brown, navy polka dot boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Brown, Navy Polka Dot | Viro Closet Kenya",
+   "md": "Brown, navy polka dot boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 40-45. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/boat-socks-brown-navy-polka-dot/",
+   "sort": 6
+  },
+  {
+   "id": "t1",
+   "c": "ties",
+   "k": "ties",
+   "n": "8cm wide cotton tie – Black",
+   "p": 1200,
+   "a": "#1b1b1b",
+   "b": "#333",
+   "pop": 8,
+   "cat": "neckties/wide8",
+   "short": "Classic 8cm wide cotton tie in black. Knots neatly for the office, weddings and events.",
+   "long": [
+    "Our black cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.",
+    "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.",
+    "Dry clean or gentle hand wash. Hang to keep its shape."
+   ],
+   "tags": [
+    "mens ties",
+    "cotton tie",
+    "8cm tie",
+    "neckties Kenya",
+    "office tie",
+    "wedding tie"
+   ],
+   "mt": "Black Cotton Tie 8cm | Viro Closet Kenya",
+   "md": "Buy a black 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/8cm-wide-cotton-tie-black/",
+   "sort": 7
+  },
+  {
+   "id": "t2",
+   "c": "ties",
+   "k": "ties",
+   "n": "8cm wide cotton tie – Green",
+   "p": 1200,
+   "a": "#2e5b3c",
+   "b": "#244a30",
+   "pop": 6,
+   "cat": "neckties/wide8",
+   "short": "Classic 8cm wide cotton tie in green. Knots neatly for the office, weddings and events.",
+   "long": [
+    "Our green cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.",
+    "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.",
+    "Dry clean or gentle hand wash. Hang to keep its shape."
+   ],
+   "tags": [
+    "mens ties",
+    "cotton tie",
+    "8cm tie",
+    "neckties Kenya",
+    "office tie",
+    "wedding tie"
+   ],
+   "mt": "Green Cotton Tie 8cm | Viro Closet Kenya",
+   "md": "Buy a green 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/8cm-wide-cotton-tie-green/",
+   "sort": 8
+  },
+  {
+   "id": "t3",
+   "c": "ties",
+   "k": "ties",
+   "n": "8cm wide cotton tie – Maroon",
+   "p": 1200,
+   "a": "#6d1a2a",
+   "b": "#561321",
+   "pop": 7,
+   "cat": "neckties/wide8",
+   "short": "Classic 8cm wide cotton tie in maroon. Knots neatly for the office, weddings and events.",
+   "long": [
+    "Our maroon cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.",
+    "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.",
+    "Dry clean or gentle hand wash. Hang to keep its shape."
+   ],
+   "tags": [
+    "mens ties",
+    "cotton tie",
+    "8cm tie",
+    "neckties Kenya",
+    "office tie",
+    "wedding tie"
+   ],
+   "mt": "Maroon Cotton Tie 8cm | Viro Closet Kenya",
+   "md": "Buy a maroon 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/8cm-wide-cotton-tie-maroon/",
+   "sort": 9
+  },
+  {
+   "id": "t4",
+   "c": "ties",
+   "k": "ties",
+   "n": "8cm wide cotton tie – Multicoloured",
+   "p": 1200,
+   "a": "#1f4e8c",
+   "b": "#e0a526",
+   "pop": 6,
+   "stripe": 1,
+   "cat": "neckties/wide8",
+   "short": "Classic 8cm wide cotton tie in multicoloured. Knots neatly for the office, weddings and events.",
+   "long": [
+    "Our multicoloured cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.",
+    "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.",
+    "Dry clean or gentle hand wash. Hang to keep its shape."
+   ],
+   "tags": [
+    "mens ties",
+    "cotton tie",
+    "8cm tie",
+    "neckties Kenya",
+    "office tie",
+    "wedding tie"
+   ],
+   "mt": "Multicoloured Cotton Tie 8cm | Viro Closet Kenya",
+   "md": "Buy a multicoloured 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/8cm-wide-cotton-tie-multicoloured/",
+   "sort": 10
+  },
+  {
+   "id": "t5",
+   "c": "ties",
+   "k": "ties",
+   "n": "8cm wide cotton tie – Navy",
+   "p": 1200,
+   "a": "#1c2b4f",
+   "b": "#15203b",
+   "pop": 8,
+   "cat": "neckties/wide8",
+   "short": "Classic 8cm wide cotton tie in navy. Knots neatly for the office, weddings and events.",
+   "long": [
+    "Our navy cotton tie is a wardrobe essential. At 8cm wide it suits most collars and builds, and the smooth cotton knots neatly and holds its shape all day.",
+    "Wear it to the office, church, weddings and special events. It pairs well with white, light blue and pastel shirts.",
+    "Dry clean or gentle hand wash. Hang to keep its shape."
+   ],
+   "tags": [
+    "mens ties",
+    "cotton tie",
+    "8cm tie",
+    "neckties Kenya",
+    "office tie",
+    "wedding tie"
+   ],
+   "mt": "Navy Cotton Tie 8cm | Viro Closet Kenya",
+   "md": "Buy a navy 8cm wide cotton tie at KSh 1,200. Smart for office, weddings and events. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/8cm-wide-cotton-tie-navy/",
+   "sort": 11
+  },
+  {
+   "id": "l1",
+   "c": "belts",
+   "k": "belts",
+   "n": "2 in 1 soft leather belt – Black/dark brown",
+   "p": 1500,
+   "a": "#1c1c1c",
+   "b": "#4a2f1d",
+   "s": [
+    "32",
+    "34",
+    "36",
+    "38",
+    "40",
+    "42"
+   ],
+   "pop": 8,
+   "cat": "belts/leather",
+   "short": "Reversible 2 in 1 soft leather belt, black/dark brown. One belt for all your shoes. Waist 32 to 42.",
+   "long": [
+    "Get two belts in one with our reversible soft leather belt in black/dark brown. Simply turn the buckle to switch colours and match any pair of shoes.",
+    "The soft leather is comfortable to wear all day and works with both formal and casual trousers.",
+    "Available in waist sizes 32 to 42 inches."
+   ],
+   "tags": [
+    "leather belt",
+    "reversible belt",
+    "2 in 1 belt",
+    "mens belts Kenya",
+    "black and brown belt",
+    "office belt"
+   ],
+   "mt": "2 in 1 Leather Belt Black/Dark Brown | Viro Closet",
+   "md": "Reversible 2 in 1 soft leather belt, black/dark brown, at KSh 1,500. Two colours in one, waist 32-42. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/2-in-1-soft-leather-belts-black-dark-brown/",
+   "sort": 12
+  },
+  {
+   "id": "l2",
+   "c": "belts",
+   "k": "belts",
+   "n": "2 in 1 soft leather belt – Black/light brown",
+   "p": 1500,
+   "a": "#1c1c1c",
+   "b": "#a0703f",
+   "s": [
+    "32",
+    "34",
+    "36",
+    "38",
+    "40",
+    "42"
+   ],
+   "pop": 7,
+   "cat": "belts/leather",
+   "short": "Reversible 2 in 1 soft leather belt, black/light brown. One belt for all your shoes. Waist 32 to 42.",
+   "long": [
+    "Get two belts in one with our reversible soft leather belt in black/light brown. Simply turn the buckle to switch colours and match any pair of shoes.",
+    "The soft leather is comfortable to wear all day and works with both formal and casual trousers.",
+    "Available in waist sizes 32 to 42 inches."
+   ],
+   "tags": [
+    "leather belt",
+    "reversible belt",
+    "2 in 1 belt",
+    "mens belts Kenya",
+    "black and brown belt",
+    "office belt"
+   ],
+   "mt": "2 in 1 Leather Belt Black/Light Brown | Viro Closet",
+   "md": "Reversible 2 in 1 soft leather belt, black/light brown, at KSh 1,500. Two colours in one, waist 32-42. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/2-in-1-soft-leather-belts-black-light-brown/",
+   "sort": 13
+  },
+  {
+   "id": "u1",
+   "c": "undershirts",
+   "k": "undershirts",
+   "n": "3 pack mens round neck undershirts – Mixed colours",
+   "p": 2500,
+   "a": "#2b2b2b",
+   "b": "#8a8f99",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "pop": 9,
+   "cat": "undershirts",
+   "short": "A 3 pack of soft cotton round neck undershirts in mixed colours. Sizes S to XXL.",
+   "long": [
+    "Our 3 pack of round neck undershirts is made from soft, breathable cotton that feels good against your skin.",
+    "Wear them under your shirts to absorb sweat and keep your shirts looking fresh for longer, or on their own around the house.",
+    "Available in sizes S, M, L, XL and XXL. Machine wash warm."
+   ],
+   "tags": [
+    "undershirts",
+    "mens undershirts",
+    "round neck undershirt",
+    "cotton undershirt",
+    "3 pack undershirts",
+    "undershirts Kenya"
+   ],
+   "mt": "3 Pack Round Neck Undershirts | Viro Closet",
+   "md": "3 pack mens round neck cotton undershirts, mixed colours, at KSh 2,500. Sizes S-XXL. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/3-pack-mens-round-neck-undershirts-mixed-colours-4/",
+   "sort": 14
+  },
+  {
+   "id": "u2",
+   "c": "undershirts",
+   "k": "vests",
+   "n": "3 pack mens round neck vest – White",
+   "p": 1500,
+   "a": "#f4f4f4",
+   "b": "#d4d4d4",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "pop": 8,
+   "cat": "vests",
+   "short": "A 3 pack of white cotton round neck vests. Light and cool. Sizes S to XXL.",
+   "long": [
+    "Stay cool with our 3 pack of white round neck vests. Light, sleeveless and made from breathable cotton.",
+    "Ideal under shirts on warm days, for the gym, or for relaxing at home.",
+    "Available in sizes S, M, L, XL and XXL. Machine wash warm."
+   ],
+   "tags": [
+    "mens vests",
+    "white vest",
+    "cotton vest",
+    "sleeveless vest",
+    "3 pack vests",
+    "vests Kenya"
+   ],
+   "mt": "3 Pack White Round Neck Vests | Viro Closet",
+   "md": "3 pack white cotton round neck vests for men at KSh 1,500. Light, cool, sizes S-XXL. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/3-pack-mens-round-neck-vest-white-4/",
+   "sort": 15
+  },
+  {
+   "id": "h1",
+   "c": "happy",
+   "k": "socks",
+   "n": "Happy Socks – Yellow smiley print",
+   "p": 400,
+   "a": "#fbbc34",
+   "b": "#1d1d1d",
+   "pt": "print",
+   "pop": 8,
+   "nw": 1,
+   "cat": "socks/happy",
+   "s": [
+    "One size (40–45)"
+   ],
+   "short": "Bright, fun happy socks with a yellow smiley print. Soft cotton blend, one size 40 to 45.",
+   "long": [
+    "Show off your personality with our yellow smiley print happy socks. Bold colours and playful patterns make any outfit more fun, at work or on the weekend.",
+    "Made from a soft, breathable cotton blend with a reinforced heel and toe, they are as comfortable as they are eye-catching. They also make a great gift.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "happy socks",
+    "fun socks",
+    "colourful socks",
+    "novelty socks",
+    "gift for him",
+    "socks Kenya"
+   ],
+   "mt": "Happy Socks Yellow Smiley Print | Viro Closet Kenya",
+   "md": "Fun yellow smiley print happy socks for men at KSh 400. Bright, comfortable and a great gift. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/happy-socks-yellow-smiley-print/",
+   "sort": 16
+  },
+  {
+   "id": "h2",
+   "c": "happy",
+   "k": "socks",
+   "n": "Happy Socks – Red polka dot",
+   "p": 400,
+   "a": "#b3202c",
+   "b": "#f4f4f4",
+   "pt": "dots",
+   "pop": 7,
+   "nw": 1,
+   "cat": "socks/happy",
+   "s": [
+    "One size (40–45)"
+   ],
+   "short": "Bright, fun happy socks with a red polka dot. Soft cotton blend, one size 40 to 45.",
+   "long": [
+    "Show off your personality with our red polka dot happy socks. Bold colours and playful patterns make any outfit more fun, at work or on the weekend.",
+    "Made from a soft, breathable cotton blend with a reinforced heel and toe, they are as comfortable as they are eye-catching. They also make a great gift.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "happy socks",
+    "fun socks",
+    "colourful socks",
+    "novelty socks",
+    "gift for him",
+    "socks Kenya"
+   ],
+   "mt": "Happy Socks Red Polka Dot | Viro Closet Kenya",
+   "md": "Fun red polka dot happy socks for men at KSh 400. Bright, comfortable and a great gift. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/happy-socks-red-polka-dot/",
+   "sort": 17
+  },
+  {
+   "id": "f1",
+   "c": "official",
+   "k": "socks",
+   "n": "Official Socks – Navy",
+   "p": 500,
+   "a": "#1c2b4f",
+   "b": "#24365f",
+   "pt": "stripes",
+   "pop": 7,
+   "cat": "socks/official",
+   "s": [
+    "One size (40–45)"
+   ],
+   "short": "Smart plain navy official socks for suits and office shoes. Mid-calf, one size 40 to 45.",
+   "long": [
+    "Complete your office look with our navy official socks. Their clean, plain finish goes with suits, trousers and formal shoes.",
+    "Mid-calf length means no skin shows when you sit or cross your legs. The soft, breathable fabric keeps you comfortable through long working days.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold."
+   ],
+   "tags": [
+    "official socks",
+    "dress socks",
+    "office socks",
+    "formal socks",
+    "mens socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Official Socks Navy | Viro Closet Kenya",
+   "md": "Navy official dress socks for men at KSh 500. Plain, mid-calf and comfortable for the office. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/official-socks-navy/",
+   "sort": 18
+  },
+  {
+   "id": "f2",
+   "c": "official",
+   "k": "socks",
+   "n": "Official Socks – Black",
+   "p": 500,
+   "a": "#1b1b1b",
+   "b": "#2a2a2a",
+   "pt": "stripes",
+   "pop": 7,
+   "cat": "socks/official",
+   "s": [
+    "One size (40–45)"
+   ],
+   "short": "Smart plain black official socks for suits and office shoes. Mid-calf, one size 40 to 45.",
+   "long": [
+    "Complete your office look with our black official socks. Their clean, plain finish goes with suits, trousers and formal shoes.",
+    "Mid-calf length means no skin shows when you sit or cross your legs. The soft, breathable fabric keeps you comfortable through long working days.",
+    "One size fits shoe sizes 40 to 45. Machine wash cold."
+   ],
+   "tags": [
+    "official socks",
+    "dress socks",
+    "office socks",
+    "formal socks",
+    "mens socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Official Socks Black | Viro Closet Kenya",
+   "md": "Black official dress socks for men at KSh 500. Plain, mid-calf and comfortable for the office. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/official-socks-black/",
+   "sort": 19
+  },
+  {
+   "id": "x1",
+   "c": "boxers",
+   "k": "boxers",
+   "n": "Fitted Boxers – Charcoal",
+   "p": 850,
+   "a": "#3a3f47",
+   "b": "#1c2b4f",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "pop": 8,
+   "nw": 1,
+   "cat": "boxers/fitted",
+   "short": "Fitted charcoal boxers in soft stretch cotton. Sizes S to XXL.",
+   "long": [
+    "Our charcoal fitted boxers have a close, supportive fit that stays in place all day.",
+    "Made from soft cotton with stretch, with a comfortable waistband that does not dig in or roll down.",
+    "Available in sizes S, M, L, XL and XXL. Machine wash warm with similar colours."
+   ],
+   "tags": [
+    "mens boxers",
+    "fitted boxers",
+    "cotton boxers",
+    "underwear Kenya",
+    "boxers Nairobi",
+    "mens underwear"
+   ],
+   "mt": "Fitted Boxers Charcoal | Viro Closet",
+   "md": "Fitted charcoal boxers for men at KSh 850. Soft stretch cotton, sizes S-XXL. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/fitted-boxers-charcoal/",
+   "sort": 20
+  },
+  {
+   "id": "x2",
+   "c": "boxers",
+   "k": "boxers",
+   "n": "Loose Fit Boxers – Navy",
+   "p": 850,
+   "a": "#1c2b4f",
+   "b": "#8a8f99",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "pop": 7,
+   "nw": 1,
+   "cat": "boxers/loose",
+   "short": "Loose fit navy boxers in soft stretch cotton. Sizes S to XXL.",
+   "long": [
+    "Our navy loose fit boxers have a relaxed, airy cut that keeps you cool all day.",
+    "Made from soft cotton with stretch, with a comfortable waistband that does not dig in or roll down.",
+    "Available in sizes S, M, L, XL and XXL. Machine wash warm with similar colours."
+   ],
+   "tags": [
+    "mens boxers",
+    "loose fit boxers",
+    "cotton boxers",
+    "underwear Kenya",
+    "boxers Nairobi",
+    "mens underwear"
+   ],
+   "mt": "Loose Fit Boxers Navy | Viro Closet",
+   "md": "Loose fit navy boxers for men at KSh 850. Soft stretch cotton, sizes S-XXL. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/loose-fit-boxers-navy/",
+   "sort": 21
+  },
+  {
+   "id": "r1",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Navy & cream cloudy print",
+   "p": 250,
+   "a": "#1c2b4f",
+   "b": "#efe6cf",
+   "pt": "dots",
+   "pop": 10,
+   "nw": 1,
+   "img": "img/p-ankle-navy-cream-cloudy.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a navy & cream cloudy print. One size fits shoe sizes 38 to 44.",
+   "long": [
+    "Add a touch of style to every step with our navy & cream cloudy print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Navy & Cream Cloudy Print | Viro Closet Kenya",
+   "md": "Buy navy & cream cloudy print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/liner-socks/",
+   "sort": 22
+  },
+  {
+   "id": "r2",
+   "c": "ankle",
+   "k": "socks",
+   "n": "Ankle Socks – Red, blue shark print",
+   "p": 250,
+   "a": "#2b5f86",
+   "b": "#b3202c",
+   "pt": "print",
+   "pop": 10,
+   "nw": 1,
+   "img": "img/p-ankle-red-blue-shark.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/ankle",
+   "short": "Comfortable cotton-blend ankle socks in a red, blue shark print. One size fits shoe sizes 38 to 44.",
+   "long": [
+    "Add a touch of style to every step with our red, blue shark print ankle socks. They sit just above the ankle bone, so they look neat with sneakers, loafers and casual shoes.",
+    "Made from a soft, breathable cotton blend with a little stretch, they keep your feet fresh from morning to evening. The reinforced heel and toe make them last longer, and the ribbed cuff stays up without squeezing.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold, inside out."
+   ],
+   "tags": [
+    "ankle socks",
+    "mens ankle socks",
+    "patterned socks",
+    "socks Kenya",
+    "socks Nairobi",
+    "buy socks online Kenya"
+   ],
+   "mt": "Ankle Socks Red, Blue Shark Print | Viro Closet Kenya",
+   "md": "Buy red, blue shark print ankle socks for men at KSh 250. Soft, breathable cotton blend, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/ankle-socks/",
+   "sort": 23
+  },
+  {
+   "id": "r3",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Black & light blue ball flowers",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#9cc3e0",
+   "pt": "dots",
+   "pop": 9,
+   "img": "img/p-boat-black-blue-flowers.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in black & light blue ball flowers that stay hidden in loafers and sneakers. One size 38 to 44.",
+   "long": [
+    "Our black & light blue ball flowers boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Black & Light Blue Ball Flowers | Viro Closet",
+   "md": "Black & light blue ball flowers boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/liner-socks-3/",
+   "sort": 24
+  },
+  {
+   "id": "r4",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Black & blue triangle print",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#3b7fb0",
+   "pt": "blocks",
+   "pop": 9,
+   "img": "img/p-boat-black-blue-triangle.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in black & blue triangle print that stay hidden in loafers and sneakers. One size 38 to 44.",
+   "long": [
+    "Our black & blue triangle print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Black & Blue Triangle Print | Viro Closet Kenya",
+   "md": "Black & blue triangle print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/liner-socks-8/",
+   "sort": 25
+  },
+  {
+   "id": "r5",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Black and white striped print",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#f4f4f4",
+   "pt": "stripes",
+   "pop": 9,
+   "img": "img/p-boat-black-white-striped.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in black and white striped print that stay hidden in loafers and sneakers. One size 38 to 44.",
+   "long": [
+    "Our black and white striped print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Black And White Striped Print | Viro Closet Kenya",
+   "md": "Black and white striped print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/black-and-white-striped-liner-socks/",
+   "sort": 26
+  },
+  {
+   "id": "r6",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Black low battery print",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#e0e0e0",
+   "pt": "print",
+   "pop": 9,
+   "nw": 1,
+   "img": "img/p-boat-low-battery.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in black low battery print that stay hidden in loafers and sneakers. One size 38 to 44.",
+   "long": [
+    "Our black low battery print boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Black Low Battery Print | Viro Closet Kenya",
+   "md": "Black low battery print boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/low-battery-liner-socks/",
+   "sort": 27
+  },
+  {
+   "id": "r7",
+   "c": "boat",
+   "k": "socks",
+   "n": "Boat Socks – Black polka dot",
+   "p": 250,
+   "a": "#1d1d1d",
+   "b": "#9aa0a6",
+   "pt": "dots",
+   "pop": 9,
+   "img": "img/p-boat-black-polka-dot.jpg",
+   "size": "One size (38–44)",
+   "s": [
+    "One size (38–44)"
+   ],
+   "cat": "socks/boat",
+   "short": "Low-cut boat socks in black polka dot that stay hidden in loafers and sneakers. One size 38 to 44.",
+   "long": [
+    "Our black polka dot boat socks are cut low so they stay hidden inside loafers, boat shoes and sneakers, giving you the bare-ankle look while keeping your feet comfortable.",
+    "The soft cotton blend absorbs sweat and stops shoes from rubbing. A snug fit keeps them from slipping down at the heel.",
+    "One size fits shoe sizes 38 to 44. Machine wash cold."
+   ],
+   "tags": [
+    "boat socks",
+    "no show socks",
+    "loafer socks",
+    "low cut socks",
+    "socks Kenya",
+    "socks Nairobi"
+   ],
+   "mt": "Boat Socks Black Polka Dot | Viro Closet Kenya",
+   "md": "Black polka dot boat socks for men at KSh 250. Low cut, hidden in loafers and sneakers, one size 38-44. Pay by M-Pesa, delivery across Kenya.",
+   "url": "/product/liner-socks-2/",
+   "sort": 28
+  },
+  {
+   "id": "g1",
+   "c": "vouchers",
+   "k": "voucher",
+   "n": "Viro Closet Gift Voucher",
+   "p": 1500,
+   "pop": 5,
+   "cat": "vouchers",
+   "short": "Let them choose. A gift voucher from KSh 1,500, valid for 3 months, to spend in our Comet Mall shop.",
+   "long": [
+    "Not sure what to buy? A Viro Closet gift voucher lets them pick their favourite socks, ties, belts, boxers and more.",
+    "You choose the value, from KSh 1,500. We email the voucher on the date you choose, such as a birthday, or you can collect it at our shop.",
+    "Vouchers are valid for 3 months from the day of purchase and can be spent in store only, at Comet Mall, Monrovia St, 2nd floor, room 23, Nairobi. They cannot be used online."
+   ],
+   "tags": [
+    "gift voucher",
+    "gift card",
+    "gift for him",
+    "birthday gift Kenya",
+    "Viro Closet voucher",
+    "Nairobi gift shop"
+   ],
+   "mt": "Gift Voucher from KSh 1,500 | Viro Closet",
+   "md": "Viro Closet gift voucher from KSh 1,500, emailed or collected. Valid 3 months, to spend in our Comet Mall shop in Nairobi.",
+   "url": "/product/viro-closet-gift-voucher/",
+   "sort": 29
+  }
+ ],
+ "zones": [
+  [
+   "cbd",
+   "Nairobi CBD & Upper Hill",
+   250,
+   "Same day",
+   "n"
+  ],
+  [
+   "n1",
+   "Westlands, Parklands, Ngara, Kilimani, Hurlingham, South B & C",
+   350,
+   "Same day",
+   "n"
+  ],
+  [
+   "n2",
+   "Lavington, Kileleshwa, Eastleigh, Buruburu, Lang'ata, Madaraka, Industrial Area",
+   450,
+   "Same day",
+   "n"
+  ],
+  [
+   "n3",
+   "Karen, Runda, Gigiri, Kasarani, Roysambu, Embakasi, Donholm, Umoja",
+   650,
+   "Same day or next day",
+   "n"
+  ],
+  [
+   "n4",
+   "Rongai, Kitengela, Ruaka, Syokimau, Utawala, Kahawa",
+   900,
+   "Next day",
+   "n"
+  ],
+  [
+   "n5",
+   "Ruiru, Juja, Ngong, Kikuyu, Limuru, Athi River",
+   1200,
+   "Next day",
+   "n"
+  ],
+  [
+   "ke",
+   "Outside Nairobi (courier to any town in Kenya)",
+   450,
+   "1 to 3 days",
+   "o"
+  ],
+  [
+   "pick",
+   "Pick up at Comet Mall, room 23",
+   0,
+   "Ready in 2 hours",
+   "p"
+  ]
+ ]
+}
