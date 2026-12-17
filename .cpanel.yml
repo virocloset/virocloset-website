@@ -1,6 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/preview/
-    - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R site/. $DEPLOYPATH
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p ${DEPLOYPATH}preview
+    - /bin/cp -R site/. ${DEPLOYPATH}preview/
+    - /bin/cp -R home/. $DEPLOYPATH

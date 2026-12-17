@@ -8,4 +8,5 @@ git pull --ff-only
 DEST="$HOME/public_html/preview"
 mkdir -p "$DEST"
 cp -R site/. "$DEST/"
+cp -R home/. "$HOME/public_html/"
 echo "Done. Refresh your website to see the changes."
