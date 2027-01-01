@@ -24,10 +24,12 @@ if (preg_match('#^/product/([^/]+)/?$#', $path, $m)) {
     if (!$open) http_response_code(404);
 }
 
+$feesHidden = !vc_setting('show_fees', false);
 $data = [
     'cats' => vc_cats(),
     'products' => $products,
-    'zones' => vc_zones(),
+    'zones' => $feesHidden ? array_map(fn($z) => [$z[0], $z[1], 0, $z[3], $z[4]], vc_zones()) : vc_zones(),
+    'feesHidden' => $feesHidden,
     'reviews' => $reviews,
     'open' => $open['id'] ?? null,
     'csrf' => vc_csrf(),

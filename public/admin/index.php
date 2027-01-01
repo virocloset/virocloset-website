@@ -145,7 +145,8 @@ if ($p === 'order') {
         if (!empty($s['gift']['to'])) echo 'Gift for ' . h($s['gift']['to']) . ', ' . h($s['gift']['phone'] ?? '') . '<br>';
         echo '<span class="muted">Please check this total before you send the payment request.</span></td></tr>';
     }
-    echo '<tr><td colspan="3">Subtotal</td><td class="right">' . ksh($o['subtotal']) . '</td></tr><tr><td colspan="3">Delivery</td><td class="right">' . ksh($o['delivery']) . '</td></tr>';
+    $tbc = !empty((json_decode((string) $o['details'], true) ?: [])['fee_tbc']);
+    echo '<tr><td colspan="3">Subtotal</td><td class="right">' . ksh($o['subtotal']) . '</td></tr><tr><td colspan="3">Delivery</td><td class="right">' . ($tbc ? '<b>To be agreed with the customer</b><br><span class="muted">Not included in the total. Call them to agree the fee.</span>' : ksh($o['delivery'])) . '</td></tr>';
     if ($o['discount']) echo '<tr><td colspan="3">Discount (' . h($o['discount_code']) . ')</td><td class="right">−' . ksh($o['discount']) . '</td></tr>';
     echo '<tr><td colspan="3"><b>Total to pay</b></td><td class="right"><b>' . ksh($o['total']) . '</b></td></tr></table></div>';
     echo '<div class="card"><h2 style="margin-top:0">Update</h2><form method="post">' . vc_csrf_field() . '<label for="status">Status</label><select id="status" name="status">';
@@ -303,6 +304,11 @@ if ($p === 'categories') {
 
 /* ================= DELIVERY FEES ================= */
 if ($p === 'zones') {
+    if ($post && ($_POST['act'] ?? '') === 'showfees') {
+        vc_set_setting('show_fees', !vc_setting('show_fees', false));
+        vc_flash(vc_setting('show_fees', false) ? 'Customers now see delivery fees, and they are added to the order total.' : 'Delivery fees are hidden. Customers are told you will confirm the fee after they order.');
+        vc_redirect('/admin/?p=zones');
+    }
     if ($post) {
         $out = [];
         foreach ((array) ($_POST['areas'] ?? []) as $i => $areas) {
@@ -316,7 +322,8 @@ if ($p === 'zones') {
         vc_redirect('/admin/?p=zones');
     }
     vc_admin_head('Delivery fees', $admin, 'zones');
-    echo '<h1>Delivery fees</h1><p class="muted">Customers pick their area at checkout. Clear the areas box to remove a row. The last row is for adding a new area.</p>';
+    $shown = (bool) vc_setting('show_fees', false);
+    echo '<h1>Delivery fees</h1><div class="card"><p>Customers ' . ($shown ? '<b>see</b> these fees, and the fee is added to the order total.' : '<b>do not see</b> these fees. The fee is not added to the total, and checkout says you will confirm it with them after they order.') . '</p><form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="showfees"><button class="btn sm' . ($shown ? ' out' : '') . '">' . ($shown ? 'Hide fees from customers' : 'Show fees to customers') . '</button></form></div><p class="muted">Customers pick their area at checkout. Clear the areas box to remove a row. The last row is for adding a new area.</p>';
     echo '<form method="post">' . vc_csrf_field() . '<table><tr><th style="width:44%">Areas</th><th>Fee (KSh)</th><th>Delivery time</th><th>Group</th></tr>';
     $zones = vc_zones();
     $zones[] = ['', '', 0, '', 'n'];

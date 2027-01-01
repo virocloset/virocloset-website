@@ -62,8 +62,9 @@ if ($kind === 'shop') {
         $z = vc_zone($zoneId);
         if (!$z) vc_json(['error' => 'Please choose your delivery area.'], 422);
         if ($zoneId !== 'pick' && $addr === '') vc_json(['error' => 'Please tell us where to deliver.'], 422);
-        $delivery = (int) $z[2];
+        $delivery = vc_setting('show_fees', false) ? (int) $z[2] : 0;
         $zoneName = $z[1];
+        if (!vc_setting('show_fees', false) && $zoneId !== 'pick') $details = json_encode(['fee_tbc' => true]);
     } else {
         $zoneId = '';
     }
@@ -78,6 +79,7 @@ if ($kind === 'shop') {
     $zoneName = $z[1];
     $delivery = 0;
     $subtotal = $quoted;
+    if (!vc_setting('show_fees', false)) $s['fee_tbc'] = true;
     $details = json_encode($s, JSON_UNESCAPED_UNICODE);
 }
 
