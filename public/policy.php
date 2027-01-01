@@ -25,7 +25,7 @@ header('Content-Type: text/html; charset=utf-8');
 <ul><li>Tell us within 24 hours of delivery. WhatsApp or call <a href="https://wa.me/254710867965">+254 710 867965</a> with your order number.</li>
 <li>The item must be in the same condition it was delivered in.</li>
 <li>The tags must still be attached.</li>
-<li>We pay the delivery costs of a replacement.</li>
+<li>Viro Closet pays for delivery only if the mistake was made by Viro Closet.</li>
 <li><b>We do not give refunds.</b></li></ul>
 <p class="small">This does not take away rights you have under the laws of Kenya.</p>
 <?php elseif ($page === 'terms'): ?>
