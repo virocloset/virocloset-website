@@ -90,7 +90,7 @@ function vc_migrate(): void
     }
     if ($v < 4) {
         // The owner's delivery times (1 January 2027). Times the owner typed in themselves are kept.
-        $times = ['n' => ['', 'Order 6 am to 6 pm, Monday to Saturday: delivered the same day, in 2 to 3 hours'], 'o' => ['1 to 3 days', 'Sent by courier the same day you order'], 'p' => ['Ready in 2 hours', 'Ready to collect, no waiting']];
+        $times = ['n' => ['', 'Order 6 am to 6 pm, Monday to Saturday: delivered the same day, in 2 to 3 hours. After 6 pm: delivered the next morning. Saturday evening and Sunday orders: delivered on Monday'], 'o' => ['1 to 3 days', 'Sent by courier the same day you order'], 'p' => ['Ready in 2 hours', 'Ready to collect, no waiting']];
         $zones = vc_zones();
         foreach ($zones as &$z) {
             $t = $times[$z[4] ?? 'n'] ?? null;
