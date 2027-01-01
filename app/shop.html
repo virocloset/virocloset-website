@@ -630,6 +630,10 @@ function inner(p){
 function art(p,cls='p'){if(p.img)return '<img class="photo '+cls+'" src="'+p.img+'" alt="'+esc(p.n||'')+'" loading="lazy">';return '<svg class="'+cls+'" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="62" ry="7" fill="'+sh+'"/>'+inner(p)+'</svg>'}
 const byId=id=>P.find(p=>p.id===id);
 async function api(path,body){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':VC.csrf},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error)throw new Error(j.error||'Something went wrong. Please try again, or WhatsApp us on 0710 867965.');return j}
+/* Google Analytics events. Does nothing until the owner adds an ID in admin > Google. Never send names, phones or emails here. */
+const track=(n,d)=>{if(window.gtag)gtag('event',n,d)};
+const gItem=(p,n,size,price)=>Object.assign({item_id:p.id,item_name:p.n,item_category:catLabel(p),price:price??p.p,quantity:n||1},size&&p.k!=='voucher'?{item_variant:size}:{});
+const gVal=items=>({currency:'KES',value:items.reduce((s,i)=>s+i.price*i.quantity,0),items});
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let TREE=VC.cats;
@@ -931,6 +935,7 @@ function openProduct(id){
    '<label>Quantity</label><div class="qty" style="margin-bottom:16px"><button data-pq="-1" aria-label="Less">−</button><span id="pq">1</span><button data-pq="1" aria-label="More">+</button></div>'+
    '<div class="err" id="perr"></div><button class="btn big" data-padd="'+p.id+'">Add to cart</button>'+(p.k==='voucher'?'':'<button class="btn out" data-cmp="'+p.id+'" aria-pressed="'+CMP.includes(p.id)+'" style="width:100%;margin-top:10px">'+(CMP.includes(p.id)?'✓ In compare':'Compare')+'</button>')+
    '<p class="small" style="margin-top:12px">'+(p.k==='voucher'?'Pay with M-Pesa or card at checkout. No delivery fee.':'Pay with M-Pesa or card at checkout. Delivery across Kenya.')+'</p></div></div>'+moreHTML(p);
+  track('view_item',gVal([gItem(p)]));
   rStar=5;show('pm');$('pbox').scrollTop=0;if(SEO[p.id])setMeta(SEO[p.id].title,SEO[p.id].desc);
 }
 $('pbox').addEventListener('change',e=>{if(e.target.name==='gdel')$('g-datew').hidden=e.target.value!=='email'});
@@ -944,13 +949,14 @@ $('pbox').addEventListener('click',e=>{
       const g={to:$('g-to').value.trim(),phone:$('g-phone').value.trim(),email:$('g-email').value.trim(),msg:$('g-msg').value.trim(),del:document.querySelector('input[name=gdel]:checked').value,date:$('g-date').value};
       const err=!amt?'Please enter the voucher value.':amt<VMIN?'The voucher value must be at least KSh 1,500. Please enter KSh 1,500 or more.':!g.to?'Please enter the recipient\'s name.':!phoneOk(g.phone)?'Please enter the recipient\'s Kenyan phone number, e.g. 0712 345 678.':!emailOk(g.email)?'Please enter a valid email address for the recipient.':g.del==='email'&&!g.date?'Please choose the date to send the voucher.':g.del==='email'&&(g.date<ymd(new Date())||g.date>maxSend())?'Please choose a send date between today and '+dNice(maxSend())+'.':'';
       if(err){$('perr').textContent=err;return}
-      cart.push({id:p.id,size:String(amt),n:selQty,gift:g});saveCart();toast('Gift voucher added to your cart');hide();openCart('cart');return}
+      cart.push({id:p.id,size:String(amt),n:selQty,gift:g});track('add_to_cart',gVal([gItem(p,selQty,null,amt)]));saveCart();toast('Gift voucher added to your cart');hide();openCart('cart');return}
     if(multi(p)&&!selSize){$('perr').textContent='Please select a size.';return}
     add(p.id,selSize,selQty);hide();openCart('cart')}
 });
 function add(id,size,n=1){
   const p=byId(id);size=size||(p.s?p.s[0]:null);
   const l=cart.find(x=>x.id===id&&x.size===size);if(l)l.n+=n;else cart.push({id,size,n});
+  track('add_to_cart',gVal([gItem(p,n,size)]));
   saveCart();toast('“'+p.n+'” has been added to your cart');
 }
 function saveCart(){save('vcl_cart',cart);drawCart()}
@@ -996,7 +1002,7 @@ function drawAcct(){
   '<div><h3>Points history</h3>'+(PTS.hist.length?'<ul class="pthist">'+PTS.hist.slice(0,30).map(h=>'<li><span>'+esc(h.why)+'<br><span class="small">'+dNice(h.d)+'</span></span><span class="'+(h.n>0?'plus':'minus')+'">'+(h.n>0?'+':'')+h.n+'</span></li>').join('')+'</ul>':'<p class="small">No points yet. Your first order starts earning.</p>')+'</div></div>';
 }
 function openCheckout(){
-  if(!cart.length)return;hideAll();const ov=onlyV(),hv=cart.some(isV);if(form.pay==='cod'&&(ov||!VC.cod))form.pay='mpesa';
+  if(!cart.length)return;track('begin_checkout',gVal(cart.map(l=>gItem(byId(l.id),l.n,l.size,unit(l)))));hideAll();const ov=onlyV(),hv=cart.some(isV);if(form.pay==='cod'&&(ov||!VC.cod))form.pay='mpesa';
   $('cbox').innerHTML='<button class="x" data-close aria-label="Close">×</button><form class="co" id="cof" novalidate><div>'+
   '<h2>Checkout</h2>'+
   '<fieldset><legend>Billing details</legend><label for="f-name">Full name *</label><input id="f-name" autocomplete="name" value="'+esc(form.name)+'">'+
@@ -1078,7 +1084,7 @@ document.addEventListener('click',e=>{
   const tr=t.closest('[data-track]');if(tr){const el=$(tr.dataset.track);el.scrollBy({left:el.clientWidth*.75*+tr.dataset.d,behavior:'smooth'})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideAll()});
-$('newsf').addEventListener('submit',e=>{e.preventDefault();api('newsletter.php',{email:$('nemail').value}).then(()=>$('nmsg').textContent='Thanks for signing up!').catch(er=>$('nmsg').textContent=er.message);$('nemail').value=''});
+$('newsf').addEventListener('submit',e=>{e.preventDefault();api('newsletter.php',{email:$('nemail').value}).then(()=>{$('nmsg').textContent='Thanks for signing up!';track('sign_up',{method:'newsletter'})}).catch(er=>$('nmsg').textContent=er.message);$('nemail').value=''});
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 
 /* ===== Subscribe & Save ===== */
@@ -1289,7 +1295,7 @@ $('st4').innerHTML='<img src="img/story-subscribe.jpg" alt="Putting on fresh soc
 
 if(innerWidth<620)$('hq').placeholder='Search';
 $('hq').addEventListener('input',e=>{if(!e.target.value&&q){q='';$('q').value='';render()}});
-$('hsearch').addEventListener('submit',e=>{e.preventDefault();q=$('hq').value.trim();$('q').value=q;hideAll();if(location.hash!=='#shop')location.hash='shop';setCat($('hcat').value);window.scrollTo(0,0)});
+$('hsearch').addEventListener('submit',e=>{e.preventDefault();q=$('hq').value.trim();$('q').value=q;if(q)track('search',{search_term:q});hideAll();if(location.hash!=='#shop')location.hash='shop';setCat($('hcat').value);window.scrollTo(0,0)});
 /* ===== Compare products ===== */
 let CMP=load('vcl_cmp',[]).filter(id=>byId(id));
 function cmpCount(){document.querySelectorAll('[data-ccnt]').forEach(e=>e.textContent=CMP.length)}
@@ -1330,7 +1336,7 @@ function route(){
   hideAll();window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-drawMenus();drawCards();drawCart();route();if(VC.open&&byId(VC.open))openProduct(VC.open);
+drawMenus();drawCards();drawCart();route();if(VC.open&&byId(VC.open)){openProduct(VC.open);if(VC.openSize)[...document.querySelectorAll('#sizes .opt')].find(b=>b.dataset.size===VC.openSize)?.click()}
 }
 </script>
 </body>
