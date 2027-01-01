@@ -8,6 +8,8 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # Product pages, e.g. /product/black-ankle-socks/
 RewriteRule ^product/[^/]+/?$ index.php [L]
+# Returns, Terms and Privacy pages
+RewriteRule ^(returns|terms|privacy)/?$ policy.php [L]
 # Product list for Google Merchant Center
 RewriteRule ^google-feed\.xml$ google-feed.php [L]
 </IfModule>
