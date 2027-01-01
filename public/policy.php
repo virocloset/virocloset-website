@@ -21,19 +21,13 @@ header('Content-Type: text/html; charset=utf-8');
 <header><a href="/" aria-label="Viro Closet home"><img src="/img/logo-black.png" alt="Viro Closet"></a><a class="btn" href="/#shop">Shop</a></header>
 <main><h1><?= h($title) ?></h1><p class="small">Last updated: 1 January 2027</p>
 <?php if ($page === 'returns'): ?>
-<p><b>We replace items that are faulty or that we sent by mistake. Tell us within 24 hours of delivery. We do not give refunds.</b></p>
-<h2>What we replace</h2>
-<ul><li>An item that is faulty.</li><li>An item that is not what you ordered.</li><li>An item we sent in the wrong colour or the wrong size.</li></ul>
-<h2>Conditions</h2>
-<ul><li>Tell us within 24 hours of receiving your order.</li><li>The item must be in the same condition it was delivered in: not worn, washed or altered.</li><li>The tags must still be attached.</li></ul>
-<h2>What we do not replace</h2>
-<ul><li>Items reported more than 24 hours after delivery.</li><li>Items that are worn, washed, damaged after delivery or missing their tags.</li><li>Items where we sent exactly what you ordered but you changed your mind or chose the wrong size or colour. Please check the size before you order, or ask us on WhatsApp.</li></ul>
-<h2>How to ask for a replacement</h2>
-<ol><li>WhatsApp or call us on <a href="https://wa.me/254710867965">+254 710 867965</a> within 24 hours of delivery.</li><li>Send your order number and a clear photo of the item, its tags and the problem.</li><li>We check it and arrange the replacement with you. You can also bring the item to our shop at Comet Mall, Monrovia Street, 2nd floor, room 23, Nairobi.</li></ol>
-<p>When the mistake or fault is ours, we pay for the delivery of the replacement and for collecting the first item.</p>
-<h2>No refunds</h2>
-<p>We do not give refunds. This also applies to gift vouchers and subscriptions. If you cancel a subscription, the boxes you have paid for are still delivered, or you can transfer them to someone else.</p>
-<p>Nothing in this policy takes away rights you have under the laws of Kenya.</p>
+<p>We replace an item if it is faulty, is not what you ordered, or was sent in the wrong colour or size.</p>
+<ul><li>Tell us within 24 hours of delivery. WhatsApp or call <a href="https://wa.me/254710867965">+254 710 867965</a> with your order number.</li>
+<li>The item must be in the same condition it was delivered in.</li>
+<li>The tags must still be attached.</li>
+<li>We pay the delivery costs of a replacement.</li>
+<li><b>We do not give refunds.</b></li></ul>
+<p class="small">This does not take away rights you have under the laws of Kenya.</p>
 <?php elseif ($page === 'terms'): ?>
 <p>These terms apply when you buy from Viro Closet at virocloset.com. By placing an order you agree to them.</p>
 <h2>Who we are</h2>
