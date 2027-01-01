@@ -316,21 +316,21 @@ if ($p === 'zones') {
             if ($areas === '') continue;
             $zid = trim((string) ($_POST['zid'][$i] ?? '')) ?: 'z' . bin2hex(random_bytes(3));
             $grp = in_array($_POST['grp'][$i] ?? '', ['n', 'o', 'p'], true) ? $_POST['grp'][$i] : 'n';
-            $out[] = [$zid, mb_substr($areas, 0, 250), max(0, (int) ($_POST['fee'][$i] ?? 0)), mb_substr(trim((string) ($_POST['time'][$i] ?? '')), 0, 60), $grp];
+            $out[] = [$zid, mb_substr($areas, 0, 3000), max(0, (int) ($_POST['fee'][$i] ?? 0)), mb_substr(trim((string) ($_POST['time'][$i] ?? '')), 0, 60), $grp];
         }
         if ($out) { vc_set_setting('zones', $out); vc_flash('Delivery fees saved.'); }
         vc_redirect('/admin/?p=zones');
     }
     vc_admin_head('Delivery fees', $admin, 'zones');
     $shown = (bool) vc_setting('show_fees', false);
-    echo '<h1>Delivery fees</h1><div class="card"><p>Customers ' . ($shown ? '<b>see</b> these fees, and the fee is added to the order total.' : '<b>do not see</b> these fees. The fee is not added to the total, and checkout says you will confirm it with them after they order.') . '</p><form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="showfees"><button class="btn sm' . ($shown ? ' out' : '') . '">' . ($shown ? 'Hide fees from customers' : 'Show fees to customers') . '</button></form></div><p class="muted">Customers pick their area at checkout. Clear the areas box to remove a row. The last row is for adding a new area.</p>';
+    echo '<h1>Delivery fees</h1><div class="card"><p>Customers ' . ($shown ? '<b>see</b> these fees, and the fee is added to the order total.' : '<b>do not see</b> these fees. The fee is not added to the total, and checkout says you will confirm it with them after they order.') . '</p><form method="post">' . vc_csrf_field() . '<input type="hidden" name="act" value="showfees"><button class="btn sm' . ($shown ? ' out' : '') . '">' . ($shown ? 'Hide fees from customers' : 'Show fees to customers') . '</button></form></div><p class="muted">Customers pick their place at checkout. In "Nairobi and nearby", put a comma between places, and each one becomes its own choice in the list. Clear the areas box to remove a row. The last row is for adding a new area.</p>';
     echo '<form method="post">' . vc_csrf_field() . '<table><tr><th style="width:44%">Areas</th><th>Fee (KSh)</th><th>Delivery time</th><th>Group</th></tr>';
     $zones = vc_zones();
     $zones[] = ['', '', 0, '', 'n'];
     foreach ($zones as $i => $z) {
-        echo '<tr><td><input type="hidden" name="zid[' . $i . ']" value="' . h($z[0]) . '"><input type="text" name="areas[' . $i . ']" value="' . h($z[1]) . '" placeholder="New area"></td>';
+        echo '<tr><td><input type="hidden" name="zid[' . $i . ']" value="' . h($z[0]) . '"><textarea name="areas[' . $i . ']" placeholder="New area">' . h($z[1]) . '</textarea></td>';
         echo '<td><input type="number" min="0" name="fee[' . $i . ']" value="' . (int) $z[2] . '"></td><td><input type="text" name="time[' . $i . ']" value="' . h($z[3]) . '"></td><td><select name="grp[' . $i . ']">';
-        foreach (['n' => 'Within Nairobi', 'o' => 'Outside Nairobi', 'p' => 'Pick up'] as $k => $v) echo '<option value="' . $k . '"' . ($z[4] === $k ? ' selected' : '') . '>' . $v . '</option>';
+        foreach (['n' => 'Nairobi and nearby', 'o' => 'Other towns', 'p' => 'Pick up'] as $k => $v) echo '<option value="' . $k . '"' . ($z[4] === $k ? ' selected' : '') . '>' . $v . '</option>';
         echo '</select></td></tr>';
     }
     echo '</table><p><button class="btn">Save delivery fees</button></p></form>';
