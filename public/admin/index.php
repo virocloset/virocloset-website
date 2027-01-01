@@ -439,6 +439,51 @@ if ($p === 'subscribers') {
 }
 
 /* ================= PAYMENTS (PAYSTACK) ================= */
+if ($p === 'google') {
+    require_once VC_APP_DIR . '/google.php';
+    $fields = [
+        'ga' => ['Google Analytics', 'Measurement ID', 'Starts with G-, for example G-AB12CD34EF. You find it in Google Analytics under Admin › Data streams.', 'vc_google_pick_ga', 'That does not look right. The Measurement ID starts with G- and has about 10 letters and numbers after it.'],
+        'ads' => ['Google Ads', 'Purchase event snippet', 'In Google Ads, open your Purchase conversion and copy the whole "event snippet". Paste all of it here and your shop picks out the code it needs.', 'vc_google_pick_ads', 'We could not find your conversion code in that. It looks like AW-123456789/AbCdEfGhIj. Copy the whole "event snippet", not the "Google tag".'],
+        'verify' => ['Google Merchant Center', 'HTML tag', 'Merchant Center gives you this to prove the website is yours. Paste the whole tag.', 'vc_google_pick_verify', 'We could not find the code in that. Copy the whole tag that starts with <meta name="google-site-verification".'],
+    ];
+    if ($post) {
+        $k = (string) ($_POST['field'] ?? '');
+        if (isset($fields[$k])) {
+            $g = vc_google();
+            $v = trim((string) ($_POST['value'] ?? ''));
+            $code = $v === '' ? '' : $fields[$k][3]($v);
+            if ($code === null) vc_flash($fields[$k][4], 'err');
+            else {
+                $g[$k] = $code;
+                vc_set_setting('google', $g);
+                vc_flash($code === '' ? $fields[$k][0] . ' is disconnected.' : $fields[$k][0] . ' saved: ' . $code);
+            }
+        }
+        vc_redirect('/admin/?p=google');
+    }
+    $g = vc_google();
+    vc_admin_head('Google', $admin, 'google');
+    echo '<h1>Google</h1><p class="muted">Connect your shop to your Google accounts. Customers\' names, phone numbers, emails and addresses are never sent to Google.</p>';
+    foreach ($fields as $k => [$title, $label, $hint]) {
+        echo '<div class="card"><h2 style="margin-top:0">' . h($title) . ' <span class="pill' . ($g[$k] !== '' ? ' paid' : '') . '">' . ($g[$k] !== '' ? 'Code saved' : 'Not connected') . '</span></h2>';
+        echo '<form method="post" autocomplete="off">' . vc_csrf_field() . '<input type="hidden" name="field" value="' . $k . '"><label for="g-' . $k . '">' . h($label) . ' <span class="hint">' . h($hint) . '</span></label>';
+        echo $k === 'ads' ? '<textarea id="g-ads" name="value">' . h($g[$k]) . '</textarea>' : '<input type="text" id="g-' . $k . '" name="value" value="' . h($g[$k]) . '">';
+        echo '<p><button class="btn">Save</button> <span class="hint">To disconnect, empty the box and save.</span></p></form></div>';
+    }
+    $rows = '';
+    $sent = 0;
+    foreach (vc_products() as $x) {
+        [$ok, $msg] = vc_google_check($x);
+        $sent += $ok ? 1 : 0;
+        $rows .= '<tr><td><a href="/admin/?p=product&id=' . urlencode($x['id']) . '"><b>' . h($x['n']) . '</b></a></td><td><span class="pill ' . ($msg === 'Ready' ? 'paid' : ($ok ? 'awaiting_payment' : 'cancelled')) . '">' . ($ok ? 'Sent' : 'Not sent') . '</span></td><td>' . h($msg) . '</td></tr>';
+    }
+    echo '<div class="card"><h2 style="margin-top:0">Your product list for Merchant Center</h2><p>Give Merchant Center this address. It reads your products and prices from it every day, so changes you make here reach Google by themselves.</p>';
+    echo '<label>Product list address</label><input type="text" readonly value="' . h(vc_site_url() . '/google-feed.xml') . '" onclick="this.select()"><p><b>' . $sent . '</b> of your products are on the list.</p>';
+    echo '<table><tr><th>Product</th><th>Google</th><th>What to do</th></tr>' . $rows . '</table></div>';
+    vc_admin_foot();
+    exit;
+}
+
 if ($p === 'payments') {
     $cur = vc_setting('paystack', []) ?: [];
     if ($post) {

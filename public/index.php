@@ -2,6 +2,7 @@
 // The shop. Products, categories and delivery fees come from the database.
 declare(strict_types=1);
 require __DIR__ . '/vc.php';
+require_once VC_APP_DIR . '/google.php';
 
 if (!vc_installed()) {
     readfile(VC_APP_DIR . '/coming-soon.html');
@@ -32,6 +33,7 @@ $data = [
     'feesHidden' => $feesHidden,
     'reviews' => $reviews,
     'open' => $open['id'] ?? null,
+    'openSize' => is_string($_GET['size'] ?? null) ? $_GET['size'] : null,
     'csrf' => vc_csrf(),
     'paystack' => (bool) vc_paystack(),
     'cod' => (bool) vc_setting('cod', false),
@@ -46,5 +48,6 @@ if ($open) {
     $html = preg_replace('#<title>.*?</title>#s', '<title>' . h($t) . '</title>', $html, 1);
     $html = preg_replace('#<meta name="description" content="[^"]*">#', '<meta name="description" content="' . h($d) . '">', $html, 1);
 }
+$html = str_replace('</head>', vc_google_head() . ($open ? vc_product_jsonld($open) : '') . '</head>', $html);
 header('Content-Type: text/html; charset=utf-8');
 echo $html;
