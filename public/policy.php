@@ -69,8 +69,6 @@ header('Content-Type: text/html; charset=utf-8');
 <p>Cookies are small files saved in your browser. We use them to keep the shop working, and Google uses them to count visits and measure advertising. Your cart and wishlist are saved in your own browser. You can delete or block cookies in your browser settings, or stop Google Analytics with <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's opt-out tool</a>.</p>
 <h2>How long we keep it, and how we protect it</h2>
 <p>We keep order records for as long as we need them for your order, replacements and our business and tax records. We keep your newsletter email until you ask us to remove it. The website uses a secure connection, and only people who run the shop can log in to see orders.</p>
-<h2>Your rights</h2>
-<p>You can ask to see the information we hold about you, correct it, have it deleted, or stop us using it for marketing. WhatsApp or call +254 710 867965. If you are not happy with our answer, you can complain to the <a href="https://www.odpc.go.ke/" rel="noopener">Office of the Data Protection Commissioner</a> of Kenya.</p>
 <?php endif; ?>
 </main>
 <footer><a href="/returns/">Returns</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/#contact">Contact us</a></footer>
