@@ -1144,50 +1144,85 @@
  ],
  "zones": [
   [
-   "cbd",
-   "Nairobi CBD & Upper Hill",
-   250,
-   "Same day",
+   "zA1",
+   "CBD",
+   100,
+   "",
    "n"
   ],
   [
-   "n1",
-   "Westlands, Parklands, Ngara, Kilimani, Hurlingham, South B & C",
+   "zA2",
+   "Kamukunji",
+   150,
+   "",
+   "n"
+  ],
+  [
+   "zB",
+   "Gikomba, Milimani, Upper Hill, Highway Mall, Valley Road, Hurlingham, Ngara, Kariakor, Fig Tree, Jamhuri Sec School, City Stadium",
+   300,
+   "",
+   "n"
+  ],
+  [
+   "zC",
+   "Parklands, Westlands, Museum Hill, Sarit Center, The Oval, Safaricom, ABC Place, Traffic Area, KNH, Nairobi Hospital, Daystar University, Coptic Hospital, Prestige, Adams Arcade, Nyayo Stadium, South B, Capital Center, South C, Belle Vue, Airtel, DTB, Sameer Park, Panari, GM, Industrial Area, Nairobi West, Madaraka, T-Mall, Yaya, Kilimani, Kileleshwa, Valley Arcade, Lavington, Pangani, Muthaiga, NYS, Survey, Utalii, Allsops, Roasters, Stima Plaza, Highridge, City Park, Muthaiga Mini, Burma, Shauri Moyo, Bahati, Huruma",
    350,
-   "Same day",
+   "",
    "n"
   ],
   [
-   "n2",
-   "Lavington, Kileleshwa, Eastleigh, Buruburu, Lang'ata, Madaraka, Industrial Area",
-   450,
-   "Same day",
+   "zD",
+   "Kangemi, Junction Mall, Jamhuri, Kibera, Dagoretti, Show Ground, Race Course, Imara Daima, Cabanas, Pipeline, Wilson Airport, Carnivore, Lang'ata, Kariobangi, Eastleigh, Baba Dogo, Kawangware, Ridgeways, Fourways, Garden City, Safari Park, TRM, Roysambu, Zimmerman, Buruburu, Donholm, Karura Forest, UN Gigiri, Village Market",
+   400,
+   "",
    "n"
   ],
   [
-   "n3",
-   "Karen, Runda, Gigiri, Kasarani, Roysambu, Embakasi, Donholm, Umoja",
+   "zE",
+   "Loresho, Mountain View, Upper Kabete, Uthiru, Nyayo Estate, St Mary's Hospital, Otiende, Bomas, Kasarani, Runda (Ridgeways), Umoja, Kayole, Komarock, Saika, Dandora, Paradise Lost, Quick Mart",
+   500,
+   "",
+   "n"
+  ],
+  [
+   "zF",
+   "Kinoo, The Hub, Utawala to Benedicta, Galleria Mall, Runda (Paradise Lost), Thindigua, Githurai 44/45, Kahawa West, Kahawa Sukari, Kahawa Wendani, Ruiru, JKIA, Syokimau, SGR, Ruaka, Ruiru Bypass",
+   550,
+   "",
+   "n"
+  ],
+  [
+   "zG",
+   "Karen, Shade Hotel, Mlolongo, Ruiru Town",
+   600,
+   "",
+   "n"
+  ],
+  [
+   "zH",
+   "Gitaru, Kiambu, Utawala Githunguri, Athi River (up to Devki), Giraffe Park, JKUAT Karen, Hardy, Karen Hospital, Juja Ruai, Chokaa",
    650,
-   "Same day or next day",
+   "",
    "n"
   ],
   [
-   "n4",
-   "Rongai, Kitengela, Ruaka, Syokimau, Utawala, Kahawa",
-   900,
-   "Next day",
+   "zI",
+   "Kikuyu, Buibui, Athi River (past Devki), Ongata Rongai, Kamulu",
+   750,
+   "",
    "n"
   ],
   [
-   "n5",
-   "Ruiru, Juja, Ngong, Kikuyu, Limuru, Athi River",
-   1200,
-   "Next day",
+   "zJ",
+   "Ngong Town, Kiserian, Kitengela, Thika Town, Joska",
+   850,
+   "",
    "n"
   ],
   [
    "ke",
-   "Outside Nairobi (courier to any town in Kenya)",
+   "Any other town in Kenya (by courier)",
    450,
    "1 to 3 days",
    "o"

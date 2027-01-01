@@ -75,6 +75,19 @@ function vc_migrate(): void
         if (!in_array('pay_ref', $cols, true)) $db->exec("ALTER TABLE orders ADD pay_ref VARCHAR(80) NOT NULL DEFAULT '', ADD paid_at DATETIME NULL, ADD INDEX (pay_ref)");
         vc_set_setting('schema_version', 2);
     }
+    if ($v < 3) {
+        // Replace the example delivery areas with the owner's rider fare chart (1 January 2027) and show fees.
+        // Skipped if the owner has already typed in their own areas.
+        foreach (vc_zones() as $z) {
+            if ($z[0] === 'n1' && $z[1] === 'Westlands, Parklands, Ngara, Kilimani, Hurlingham, South B & C') {
+                $seed = json_decode((string) file_get_contents(__DIR__ . '/seed.json'), true);
+                vc_set_setting('zones', $seed['zones']);
+                vc_set_setting('show_fees', true);
+                break;
+            }
+        }
+        vc_set_setting('schema_version', 3);
+    }
 }
 
 function h($s): string
@@ -215,6 +228,16 @@ function vc_zone(string $id): ?array
 {
     foreach (vc_zones() as $z) if ($z[0] === $id) return $z;
     return null;
+}
+
+// Customers pick one place, sent as "zone|place". Returns [zone row, place name], or null if it is not on the list.
+function vc_zone_pick(string $pick): ?array
+{
+    [$id, $place] = array_pad(explode('|', $pick, 2), 2, '');
+    $z = vc_zone($id);
+    if (!$z) return null;
+    if (($z[4] ?? 'n') !== 'n') return [$z, $z[1]];
+    return in_array($place, array_map('trim', explode(',', $z[1])), true) && $place !== '' ? [$z, $place] : null;
 }
 
 /* ---------- Discounts ---------- */

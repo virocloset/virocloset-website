@@ -13,7 +13,8 @@ $phone = vc_str($in['phone'] ?? '', 40);
 $email = vc_str($in['email'] ?? '', 190);
 $addr = vc_str($in['addr'] ?? '', 255);
 $pay = in_array($in['pay'] ?? '', ['card', 'cod'], true) ? $in['pay'] : 'mpesa';
-$zoneId = vc_str($in['zone'] ?? '', 40);
+$zonePick = vc_str($in['zone'] ?? '', 200);
+$zoneId = explode('|', $zonePick, 2)[0];
 
 if ($name === '') vc_json(['error' => 'Please enter your name.'], 422);
 if (!vc_phone_ok($phone)) vc_json(['error' => 'Please enter a Kenyan phone number, e.g. 0712 345 678.'], 422);
@@ -59,11 +60,11 @@ if ($kind === 'shop') {
     $delivery = 0;
     $zoneName = '';
     if (!$onlyVouchers) {
-        $z = vc_zone($zoneId);
+        [$z, $place] = vc_zone_pick($zonePick) ?? [null, ''];
         if (!$z) vc_json(['error' => 'Please choose your delivery area.'], 422);
         if ($zoneId !== 'pick' && $addr === '') vc_json(['error' => 'Please tell us where to deliver.'], 422);
         $delivery = vc_setting('show_fees', false) ? (int) $z[2] : 0;
-        $zoneName = $z[1];
+        $zoneName = mb_substr($place, 0, 250);
         if (!vc_setting('show_fees', false) && $zoneId !== 'pick') $details = json_encode(['fee_tbc' => true]);
     } else {
         $zoneId = '';
@@ -74,9 +75,9 @@ if ($kind === 'shop') {
     $s = is_array($in['sub'] ?? null) ? $in['sub'] : [];
     $quoted = (int) ($s['quoted_total'] ?? 0);
     if ($quoted <= 0 || $quoted > 2000000 || empty($s['items'])) vc_json(['error' => 'Please choose what goes in your box.'], 422);
-    $z = vc_zone($zoneId);
+    [$z, $place] = vc_zone_pick($zonePick) ?? [null, ''];
     if (!$z || $addr === '') vc_json(['error' => 'Please tell us where to deliver.'], 422);
-    $zoneName = $z[1];
+    $zoneName = mb_substr($place, 0, 250);
     $delivery = 0;
     $subtotal = $quoted;
     if (!vc_setting('show_fees', false)) $s['fee_tbc'] = true;
