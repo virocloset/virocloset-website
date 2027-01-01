@@ -473,10 +473,6 @@ label{display:block;font-size:14px;font-weight:600;color:#333;margin:10px 0 4px}
       <a class="btn light" href="#shop" data-cat="vouchers">Buy a gift voucher</a></div>
   </div></section>
 
-  <section class="sec news"><div class="wrap">
-    <div class="head"><span class="scr">Testimonials</span><h2>Clients Reviews</h2></div>
-    <div class="revs" id="revs"></div>
-  </div></section>
 </main>
 
 <main id="shop">
@@ -691,8 +687,6 @@ const CL=[['#f2d7b6','a4'],['#d7e3d9','a3'],['#d9d9de','o1'],['#efe1c6','o2'],['
 $('closer').innerHTML=CL.map((c,i)=>'<div>'+bg(c[0],c[0],put({...byId(c[1]),id:'cl'+i},150,20,1.8,i%2?8:-8))+'</div>').join('');
 const PO=[['Guides','The Ultimate Guide to Choosing the Right Socks for Every Occasion','#e9e3dc','t3'],['Style','Socks in Kenya: The Complete Guide to Types, Prices, Sizes & Buying Online','#e3e7ec','a3'],['Tips','Styling Socks: 7 Easy Ways to Upgrade Your Outfit','#efe3d6','a4']];
 $('posts').innerHTML=PO.map((x,i)=>'<article class="post"><div class="pi">'+bg(x[2],x[2],put({...byId(x[3]),id:'po'+i},190,0,1.6,-6))+'<span class="pc">'+x[0]+'</span></div><h3>'+x[1]+'</h3><a class="more" href="#home" data-jump="blog">Continue reading</a></article>').join('');
-const RV=[['I absolutely love the quality of these socks! They’re super comfortable, stylish, and last wash after wash. My favorite purchase so far!','Michelle K'],['Finally found socks that don’t slip and feel amazing all day. Whether I’m at work or working out, these socks never disappoint!','Brian O'],['I love the trendy and unique designs! The Happy Socks collection is my go-to for adding personality to my outfits. Plus, fast delivery!','Sandra M']];
-$('revs').innerHTML=RV.map(r=>'<div class="rev"><div class="stars">★★★★★</div><p>“'+r[0]+'”</p><b>'+r[1]+'</b><small>Happy Client</small></div>').join('');
 function drawMenus(){
   const mini=(id,el)=>{const c=TREE.find(t=>t.id===id);if(!$(el))return;$(el).innerHTML=c?'<li><a href="#shop" data-cat="'+c.id+'">All '+esc(c.n.toLowerCase())+'</a></li>'+c.s.map(x=>'<li><a href="#shop" data-cat="'+c.id+'/'+x.id+'">'+esc(x.n)+'</a></li>').join(''):''};mini('boxers','subB');mini('socks','subS');
   if($('hcat')){const v=$('hcat').value;$('hcat').innerHTML='<option value="all">All Categories</option>'+TREE.map(t=>'<option value="'+t.id+'">'+esc(t.n)+'</option>').join('');$('hcat').value=TREE.some(t=>t.id===v)?v:'all'}
@@ -877,17 +871,6 @@ const INFO={
  vests:[['Material','Cotton'],['Pack','3 vests'],['Sizes','S, M, L, XL, XXL'],['Care','Machine wash warm.']],
  caps:[['Fit','One size, adjustable'],['Care','Spot clean only.']],
  voucher:[['Value','From KSh 1,500, you choose'],['Valid for','3 months from the day of purchase'],['Where to use it','In store only, at our Comet Mall shop. Not valid for online orders.'],['Delivery','By email on your chosen date, or collect at the shop']]
-};
-const RNAMES=['Brian O.','Kevin M.','Dennis K.','Wanjiru N.','Collins O.','Faith W.','Peter K.','Mercy A.','James M.','Ian G.','Grace N.','Victor O.'];
-const RTXT={
- socks:['Very comfortable and the colours have not faded after many washes.','Fit well and stay up all day. Will order more.','Great quality for the price. Delivery was quick.'],
- ties:['Looks very smart and knots nicely. Got compliments at work.','Good quality cotton, exactly like the picture.','Bought for my husband, he loves it.'],
- belts:['Two belts in one, great value. The leather is soft.','Fits perfectly and the buckle feels solid.','I wear it to work almost every day.'],
- boxers:['Soft and the waistband does not roll. Very comfortable.','True to size. Ordering a few more.','Good fabric, keeps cool in the heat.'],
- undershirts:['Good thick cotton, not see through.','Great value for a 3 pack. Fit is true to size.','Keeps my shirts fresh all day.'],
- vests:['Light and cool, perfect for Nairobi weather.','Good value for 3. Washes well.','Comfortable and fits well under shirts.'],
- caps:['Fits well and looks sharp.','Good quality, exactly as pictured.','My new favourite cap.'],
- voucher:['Bought one for my brother\'s birthday, he was very happy.','Easy to buy and it arrived on the exact date I picked.','Perfect last minute gift.']
 };
 let REVS=VC.reviews||{},rStar=5;
 const hsh=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
