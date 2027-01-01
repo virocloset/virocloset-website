@@ -40,6 +40,7 @@ header('Content-Type: text/html; charset=utf-8');
 <?php else: ?>
 <p>We deliver across Kenya. The delivery fee depends on your area. It is not included in the total at checkout, and we confirm it with you by phone after you order. You can also pick up your order free of charge at our Comet Mall shop.</p>
 <?php endif; ?>
+<ul><li><b>Nairobi and nearby:</b> orders placed from 6 am to 6 pm, Monday to Saturday, are delivered the same day, within 2 to 3 hours.</li><li><b>Other towns:</b> we send your parcel by courier the same day you order.</li><li><b>Pick up:</b> your order is ready to collect, with no waiting.</li></ul>
 <h2>Replacements and refunds</h2>
 <p>We replace items that are faulty, not what you ordered, or sent in the wrong colour or size, if you tell us within 24 hours of delivery. We do not give refunds. Please read our <a href="/returns/">Returns &amp; Replacement Policy</a>.</p>
 <h2>Gift vouchers</h2>

@@ -316,7 +316,7 @@ if ($p === 'zones') {
             if ($areas === '') continue;
             $zid = trim((string) ($_POST['zid'][$i] ?? '')) ?: 'z' . bin2hex(random_bytes(3));
             $grp = in_array($_POST['grp'][$i] ?? '', ['n', 'o', 'p'], true) ? $_POST['grp'][$i] : 'n';
-            $out[] = [$zid, mb_substr($areas, 0, 3000), max(0, (int) ($_POST['fee'][$i] ?? 0)), mb_substr(trim((string) ($_POST['time'][$i] ?? '')), 0, 60), $grp];
+            $out[] = [$zid, mb_substr($areas, 0, 3000), max(0, (int) ($_POST['fee'][$i] ?? 0)), mb_substr(trim((string) ($_POST['time'][$i] ?? '')), 0, 200), $grp];
         }
         if ($out) { vc_set_setting('zones', $out); vc_flash('Delivery fees saved.'); }
         vc_redirect('/admin/?p=zones');
@@ -329,7 +329,7 @@ if ($p === 'zones') {
     $zones[] = ['', '', 0, '', 'n'];
     foreach ($zones as $i => $z) {
         echo '<tr><td><input type="hidden" name="zid[' . $i . ']" value="' . h($z[0]) . '"><textarea name="areas[' . $i . ']" placeholder="New area">' . h($z[1]) . '</textarea></td>';
-        echo '<td><input type="number" min="0" name="fee[' . $i . ']" value="' . (int) $z[2] . '"></td><td><input type="text" name="time[' . $i . ']" value="' . h($z[3]) . '"></td><td><select name="grp[' . $i . ']">';
+        echo '<td><input type="number" min="0" name="fee[' . $i . ']" value="' . (int) $z[2] . '"></td><td><textarea name="time[' . $i . ']">' . h($z[3]) . '</textarea></td><td><select name="grp[' . $i . ']">';
         foreach (['n' => 'Nairobi and nearby', 'o' => 'Other towns', 'p' => 'Pick up'] as $k => $v) echo '<option value="' . $k . '"' . ($z[4] === $k ? ' selected' : '') . '>' . $v . '</option>';
         echo '</select></td></tr>';
     }

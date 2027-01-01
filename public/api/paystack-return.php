@@ -23,7 +23,7 @@ header('Cache-Control: no-store');
 <img src="/img/logo-black.png" alt="Viro Closet">
 <?php if ($paid): ?>
 <h1>Thank you, payment received</h1>
-<p>Order <b><?= h($o['order_no']) ?></b> is paid (<?= ksh($o['total']) ?>). We are packing it now and will call or text <?= h($o['phone']) ?> when it is on the way.</p>
+<p>Order <b><?= h($o['order_no']) ?></b> is paid (<?= ksh($o['total']) ?>). <?= $o['zone'] === 'pick' ? 'It is ready to collect at our shop: Comet Mall, Monrovia Street, 2nd floor, room 23. Please bring your order number.' : 'We are packing it now and will call or text ' . h($o['phone']) . ' when it is on the way.' ?></p>
 <script>try{localStorage.removeItem('vcl_cart')}catch(e){}</script>
 <a class="btn" href="/#shop">Continue shopping</a>
 <?php elseif ($o): ?>
